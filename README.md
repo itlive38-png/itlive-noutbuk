@@ -23,3 +23,6 @@ So'ng http://localhost:3000 . (Kamera faqat HTTPS yoki localhost'da ishlaydi.)
 | SESSION_SECRET | Sessiya kaliti (render.yaml o'zi yaratadi) |
 
 Render'ga ulash: **RENDER.md** ni o'qing.
+
+## Fayllar tartibi
+Sayt fayllari faqat **public/** papkasida turadi (index.html, kitoblar.html, sw.js, manifestlar, ikonkalar). O'zgartirish kiritganda shu papkadagi faylni yangilang. Ildizdagi faqat server.js, package.json, render.yaml.
