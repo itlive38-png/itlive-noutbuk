@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!--build:2026112604-->
+<!--build:2026120101-->
 <html lang="uz">
 <head>
 <meta charset="utf-8">
@@ -7,8 +7,8 @@
 <title>IT Live — Noutbuk nazorati</title>
 <meta name="theme-color" content="#0969da">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="/icon-192.png">
-<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png?v=3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="IT Live">
@@ -22,6 +22,7 @@ body:before{content:"";position:fixed;inset:0;background-image:radial-gradient(v
 header.side{position:sticky;top:env(safe-area-inset-top,0px);height:100vh;overflow-y:auto;background:var(--card);border-right:1px solid var(--bd);display:flex;flex-direction:column;gap:6px;padding:16px 12px;z-index:5}
 .logo{display:flex;align-items:center;gap:10px;padding:2px 6px 10px;font-weight:700;font-size:16px;letter-spacing:-.01em}
 .logo i{width:32px;height:32px;border-radius:8px;background:var(--pri2);color:var(--pri);border:1px solid color-mix(in srgb,var(--pri) 40%,transparent);display:grid;place-items:center;font:700 13px var(--mono);font-style:normal}
+.logo .mark{width:34px;height:34px;border-radius:9px;flex:none;box-shadow:0 2px 6px rgba(9,105,218,.3)}
 .logo small{display:block;font-weight:400;color:var(--mut);font-size:12px;font-family:var(--mono);margin-top:-2px}
 nav{display:flex;flex-direction:column;gap:2px;flex:1}
 .ng{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--mut);padding:14px 10px 4px}
@@ -97,7 +98,7 @@ body.lock{display:block}
 body.lock #gate{display:grid}
 .gbox{width:min(380px,100%);background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:30px 26px;text-align:center;display:grid;gap:12px;box-shadow:0 24px 60px rgba(1,4,9,.25);animation:up .4s backwards}
 .gbox h1{margin:0;font-size:24px;letter-spacing:-.02em}.gbox p{margin:0 0 6px;color:var(--mut)}.gbox small{color:var(--mut);font-family:var(--mono);font-size:12px}
-.glogo{width:52px;height:52px;margin:0 auto;border-radius:12px;background:var(--pri2);color:var(--pri);border:1px solid color-mix(in srgb,var(--pri) 40%,transparent);display:grid;place-items:center;font:700 20px var(--mono)}
+.glogo{width:64px;height:64px;margin:0 auto;border-radius:16px;display:block;box-shadow:0 8px 20px rgba(9,105,218,.35)}
 .gbox .btn{padding:10px;font-size:14px}
 #ge{color:var(--er);min-height:20px;font-size:13px}.shake{animation:shake .4s}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
@@ -151,11 +152,11 @@ body.lock #bb{display:none!important}
 </style>
 </head>
 <body class="lock">
-<div id="gate"><div class="gbox" id="gbox"><div class="glogo">&gt;_</div><h1>IT Live</h1><p>Noutbuk nazorati tizimiga kirish</p>
+<div id="gate"><div class="gbox" id="gbox"><img class="glogo" src="/icon-192.png?v=3" alt="IT Live"><h1>IT Live</h1><p>Noutbuk nazorati tizimiga kirish</p>
 <input id="gu" placeholder="Login" autocomplete="username" onkeydown="if(event.key==='Enter'){event.preventDefault();gp.focus()}"><input id="gp" type="password" placeholder="Parol" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
 <div id="ge"></div><button class="btn" onclick="doLogin()">Kirish →</button><small id="gh"></small></div></div>
 <header class="side">
- <div class="logo"><i>&gt;_</i><div>IT Live<small>noutbuk · kutubxona</small></div></div>
+ <div class="logo"><img class="mark" src="/icon-192.png?v=3" alt=""><div>IT Live<small>noutbuk · kutubxona</small></div></div>
  <nav id="nav">
   <button data-t="home" class="on">Bosh sahifa</button>
   <span class="ng">Noutbuklar</span>
