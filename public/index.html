@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!--build:2026121614-->
+<!--build:2026121616-->
 <html lang="uz">
 <head>
 <meta charset="utf-8">
@@ -177,7 +177,7 @@ body.lock #gate{display:grid}
 .gbox .btn{padding:10px;font-size:14px}
 #ge{color:var(--er);min-height:20px;font-size:13px}
 #gwait{display:none;gap:6px;justify-items:center;padding:14px 0 6px}#gwait b{font-size:15px}#gwait small{color:var(--mut);font-family:inherit;font-size:13px;max-width:280px}
-body.booting #gwait{display:grid}body.booting #gu,body.booting #gp,body.booting #ge,body.booting #gbtn,body.booting #gh{display:none}
+body.booting #gwait{display:grid}body.booting #gu,body.booting .pwb,body.booting #ge,body.booting #gbtn,body.booting #gh{display:none}
 .spin{width:26px;height:26px;border-radius:50%;border:3px solid color-mix(in srgb,var(--pri) 22%,transparent);border-top-color:var(--pri);animation:spin .8s linear infinite;flex:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 .wbar{width:100%;max-width:240px;height:4px;border-radius:4px;background:var(--hov);overflow:hidden;margin-top:6px;opacity:0;transition:opacity .3s}.wbar i{display:block;height:100%;width:0;background:var(--pri);border-radius:4px}
@@ -260,6 +260,54 @@ body.lock #bb{display:none!important}
  table.cards tr:has(td[colspan]){display:block}
 }
 @media print{#bb{display:none!important}}
+
+/* ===================== SAYQAL: tugmalar, kartalar, mobil tartib (2026-12) ===================== */
+.btn,.lo,.chip{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;line-height:1.2;transition:filter .15s,background .15s,border-color .15s,box-shadow .15s,transform .08s}
+.btn .ic,.chip .ic{flex:none}
+.btn:focus-visible,.chip:focus-visible,.lo:focus-visible,nav button:focus-visible,.lp:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.btn:disabled{opacity:.55;cursor:not-allowed;filter:none}
+.btn:not(.ghost):not(.er){box-shadow:0 1px 2px rgba(1,4,9,.12),inset 0 1px 0 rgba(255,255,255,.14)}
+.btn.ghost{box-shadow:0 1px 1px rgba(1,4,9,.04)}
+.card{transition:border-color .15s,box-shadow .15s}
+.lp{transition:border-color .15s,background .15s,transform .12s,box-shadow .15s}.lp:hover{box-shadow:0 4px 14px -6px rgba(1,4,9,.18)}.lp:active{transform:scale(.985)}
+td>b:first-child{font-family:inherit;font-size:inherit}td>b.mono,td>b:first-child.mono{font-family:var(--mono);font-size:.95em}
+.grid>*,.rg>*{animation-delay:calc(var(--i,0)*16ms)}
+/* yon panel pastidagi tugmalar sig‘sin */
+.sfb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.sfb .lo{padding:6px 4px;gap:4px;font-size:12.5px;overflow:hidden;text-overflow:ellipsis}.sfb .lo[hidden]{display:none}
+.sfb:has(.lo[hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}.sfb:has(.xtgl:not([hidden])){grid-template-columns:38px minmax(0,1fr) minmax(0,1fr)}
+/* kirish oynasi */
+#ge:empty{display:none}#ge{min-height:0}
+.pwb{position:relative}.pwb input{padding-right:44px}.pwe{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:none;color:var(--mut);border-radius:8px;display:grid;place-items:center;cursor:pointer}.pwe:hover{background:var(--hov);color:var(--tx)}.pwe svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gbox input{padding:11px 12px}.gbox .btn{padding:11px;font-size:14.5px}
+/* ogohlantirish: qaytmagan noutbuklar */
+.alrt{border-color:color-mix(in srgb,var(--er) 55%,var(--bd))!important;background:linear-gradient(0deg,color-mix(in srgb,var(--er) 4%,var(--card)),var(--card))}
+.alrt>b{display:flex;align-items:center;gap:6px;color:var(--er)}.alrt .chs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.alrt .chs button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--bd);background:var(--card);border-radius:8px;padding:5px 10px;font:500 13px inherit;font-family:inherit;color:var(--tx);cursor:pointer}.alrt .chs button:hover{border-color:var(--er)}
+.alrt .chs button b{font-family:var(--mono);font-size:12.5px}.alrt .chs small{color:var(--mut);font-size:12px}
+.auto{font:13px/1.5 inherit;font-family:inherit;color:var(--tx);background:color-mix(in srgb,var(--tx) 4%,var(--card));border:1px solid var(--bd);border-left:3px solid color-mix(in srgb,var(--pri) 70%,var(--bd));border-radius:10px;padding:10px 12px}
+.auto b{font-weight:650}
+.hero .hk{font-size:12.5px;color:var(--mut);font-weight:500;margin-bottom:2px}
+.hero .hm{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.hero .hm span{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--card) 80%,transparent);border:1px solid var(--bd);font-size:12.5px;color:var(--mut)}.hero .hm b{color:var(--tx);font-variant-numeric:tabular-nums}.hero .hm .er b{color:var(--er)}
+@media (max-width:880px){
+ /* jadval-kartalar: matnli maydonlar to‘liq kenglikda */
+ table.cards td:has(>input:not([type=checkbox]):not([type=date])),table.cards td:has(>textarea){grid-column:1/-1}
+ table.cards td input,table.cards td select{width:100%}
+ table.cards td.ct{font-family:inherit}
+ table.cards td.ca .btn{min-height:40px}
+ table.cards td.ca .btn.ion:after{content:attr(aria-label)}
+ /* filtrlar qatori */
+ .row>select,.row>input:not([type=checkbox]):not([type=date]){flex:1 1 calc(50% - 8px);min-width:0}
+ .row>#q,.row>#lqi,.row>input[placeholder^="Qidir"]{flex:1 1 100%}
+ .row>input[type=date]{flex:1 1 140px;min-width:0}
+ .row>.btn,.row>.chip{flex:0 1 auto}
+ h2{row-gap:10px}h2>.btn{min-height:34px;padding:5px 11px;font-size:13px}
+}
+@media (max-width:560px){
+ .ltool{flex-wrap:wrap}.ltool>#lqi{flex:1 1 100%}.ltool>.btn{flex:1 1 100%}
+ .grid:not(.g2)>.stat:last-child:nth-child(odd){grid-column:1/-1}
+ .grid.g5,.grid.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stat{padding:13px 14px}.stat b{font-size:26px}
+}
 </style>
 </head>
 <body class="lock booting">
@@ -277,7 +325,7 @@ body.lock #bb{display:none!important}
  </g>
  <mask id="emG"><rect width="378" height="116" fill="#fff"/><rect x="322" y="79" width="40" height="9" fill="#000"/></mask><path mask="url(#emG)" d="M343 73.5A28 28.8 0 1 0 342.4 83" fill="none" stroke="currentColor" stroke-width="12.6"/>
 </svg><h1 class="sr">IT Live</h1><p>Noutbuk va kutubxona nazorati tizimiga kirish</p>
-<input id="gu" placeholder="Login" autocomplete="username" onkeydown="if(event.key==='Enter'){event.preventDefault();gp.focus()}"><input id="gp" type="password" placeholder="Parol" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+<input id="gu" placeholder="Login" autocomplete="username" onkeydown="if(event.key==='Enter'){event.preventDefault();gp.focus()}"><div class="pwb"><input id="gp" type="password" placeholder="Parol" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"><button type="button" class="pwe" aria-label="Parolni ko‘rsatish" onclick="const p=gp,v=p.type==='password';p.type=v?'text':'password';this.setAttribute('aria-label',v?'Parolni yashirish':'Parolni ko‘rsatish');this.innerHTML=v?'<svg viewBox=&quot;0 0 24 24&quot;><path d=&quot;M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8M9.9 5.1A9.8 9.8 0 0112 5c5 0 9 4.5 10 7-.4 1-1.2 2.3-2.4 3.5M6.2 6.2C4 7.6 2.6 9.7 2 12c1 2.5 5 7 10 7 1.6 0 3-.4 4.3-1.1&quot;/></svg>':'<svg viewBox=&quot;0 0 24 24&quot;><path d=&quot;M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z&quot;/><circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;3&quot;/></svg>'"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
 <div id="gwait"><span class="spin"></span><b id="gwt">Tekshirilmoqda…</b><small id="gws">Bir zum</small><div class="wbar"><i></i></div></div><div id="ge"></div><button class="btn" id="gbtn" onclick="doLogin()">Kirish →</button><small id="gh"></small></div></div>
 <header class="side">
  <div class="logo"><svg class="wm " viewBox="0 0 378 116" role="img" aria-label="IT Live">
@@ -455,7 +503,7 @@ function ust(){const P=(S.persons||[]).map((p,i)=>[p,i]).sort(byName),R=roles(),
  return`<h2>Xodimlar ro‘yxati <button class="btn ghost sm keep" onclick="pdfStaff()"><i class="ic ic-pdf"></i> PDF</button> <button class="btn ghost sm keep" onclick="csvStaff()"><i class="ic ic-xls"></i> Excel</button></h2>
  <p class="mut" style="margin-top:-6px">Hamma xodim shu yerda — lavozimi bilan. Noutbuki biriktirilgan xodim ham kerak bo‘lsa xonadan <b>QR orqali qo‘shimcha</b> noutbuk oladi: skanerda ismi lavozimi bo‘yicha guruhlangan holda chiqadi.</p>
  <div class="grid g4">${st(P.length,'Jami xodimlar')}${st(Object.keys(cnt).length,'Lavozimlar')}${st(withA,'Noutbuk biriktirilgan','var(--wa)')}${st(outNow,'Hozir xonadan olgan','var(--pri)')}</div>
- <div class="card" style="margin-top:12px"><b>+ Xodim qo‘shish</b><div class="padd"><input id="pn" placeholder="Ism familiya (masalan: Pardayev Hasan)" onkeydown="if(event.key==='Enter')addP()"><select id="pr" onchange="roleNew(this)">${ropt('O‘qituvchi')}</select><input id="pd" placeholder="Bo‘lim / fan (ixtiyoriy)" onkeydown="if(event.key==='Enter')addP()"><button class="btn" onclick="addP()">Qo‘shish</button></div></div>
+ <div class="card" style="margin-top:12px"><b>+ Xodim qo‘shish</b><div class="padd"><input id="pn" placeholder="Ism familiya (masalan: Pardayev Hasan)" onkeydown="if(event.key==='Enter')addP()"><select id="pr" onchange="roleNew(this)">${ropt('O‘qituvchi')}</select><input id="pd" placeholder="Bo‘lim / fan" onkeydown="if(event.key==='Enter')addP()"><button class="btn" onclick="addP()">Qo‘shish</button></div></div>
  <div class="row" style="margin-top:14px"><input id="uqi" placeholder="Qidirish: ism, lavozim, bo‘lim…" value="${esc(uq)}" oninput="uq=this.value;const p=this.selectionStart;render();const n=document.getElementById('uqi');n.focus();n.setSelectionRange(p,p)"></div>
  <div class="row lchips" style="margin:0 0 10px">${chips}</div>
  <div class="card tw" style="padding:6px"><table><tr><th>№</th><th>Ism familiya</th><th>Lavozim</th><th>Biriktirilgan noutbuk</th><th>Hozir xonadan olgan</th><th></th></tr>${rows||'<tr><td colspan="6" class="mut">Topilmadi</td></tr>'}</table></div>`}
@@ -564,7 +612,7 @@ function lib(){
  let body='';if(lt==='books')body=libBooks();else if(lt==='day')body=libDay();else if(lt==='hist')body=libHist();else body=libQR();
  const t=today(),o=LIB.loans.filter(l=>!l.bdate).length,late=LIB.loans.filter(l=>!l.bdate&&l.due&&l.due<t).length;
  return`<div class="noprint"><h2>Kutubxona <button class="btn sm keep" onclick="scanOpen('lib')"><i class="ic ic-cam"></i> Skaner</button> <button class="btn ghost sm" onclick="bookForm()">+ Kitob qo‘shish</button></h2>
- <div class="hero lhero"><div class="lh1"><h1>IT Live Kutubxonasi</h1><p>$ kitoblar ${LIB.books.length} · javonda ${LIB.books.length-o} · o‘quvchida ${o}${late?' · muddati o‘tgan '+late:''}</p>
+ <div class="hero lhero"><div class="lh1"><h1>IT Live Kutubxonasi</h1><div class="hm"><span>Kitoblar <b>${LIB.books.length}</b></span><span>Javonda <b>${LIB.books.length-o}</b></span><span>O‘quvchida <b>${o}</b></span>${late?`<span class="er">Muddati o‘tgan <b>${late}</b></span>`:''}</div>
  <div class="lnote"><i class="ic ic-lock"></i> Kitob faqat <b>QR skaner</b> orqali beriladi va qabul qilinadi. Sana va vaqt avtomatik yoziladi, har harakatga dalolatnoma olinadi.</div></div>
  <div class="lcat"><div class="qrc"><div data-q="${BASE}kitoblar"></div></div><div><b><i class="ic ic-globe"></i> Ommaviy katalog</b><div class="mut">Parolsiz, o‘quvchi ismlari ko‘rinmaydi</div><div class="lcb"><a class="btn sm" href="/kitoblar" target="_blank" rel="noopener">Ochish</a><button class="btn ghost sm" onclick="navigator.clipboard&&navigator.clipboard.writeText(BASE+'kitoblar').then(()=>toast('✔ Havola nusxalandi'))">Havolani nusxalash</button></div></div></div></div>
  ${libStat()}<div class="row ltabs">${sub}</div></div>${body}`}
@@ -695,7 +743,7 @@ function day(){const d=dayD,E=dayEv(d),O=dayOut(d),o=E.filter(e=>e.k==='out').le
  const st=(v,t,c)=>`<div class="card stat"><b style="color:${c||'inherit'}">${v}</b><span>${t}</span></div>`;
  const rows=E.map((e,i)=>`<tr><td>${i+1}</td><td><b>${e.t||'—'}</b></td><td>${e.k==='out'?'<span class="tag t-wa"><i class="ic ic-up"></i> Chiqdi</span>':'<span class="tag t-ok"><i class="ic ic-down"></i> Kirdi</span>'}</td><td><b>${e.id}</b></td><td>${esc(e.p)}${rl(e.p,e.r)}</td><td class="mut">${esc(e.x)}</td><td class="docno">${esc(e.n)}</td></tr>`).join('');
  return`<h2>Kunlik tarix — kirdi / chiqdi <button class="btn ghost sm keep noprint" onclick="window.print()"><i class="ic ic-print"></i> Chop etish</button> <button class="btn sm keep noprint" onclick="pdfDayLog()"><i class="ic ic-pdf"></i> PDF</button> <button class="btn ghost sm keep noprint" onclick="csvDayLog()"><i class="ic ic-xls"></i> Excel</button></h2>
- <div class="row noprint"><button class="btn ghost sm keep" onclick="dayD=stepD(dayD,-1);render()">◀ Oldingi kun</button><input class="keep" type="date" value="${d}" onchange="dayD=this.value||today();render()"><button class="btn ghost sm keep" onclick="dayD=stepD(dayD,1);render()">Keyingi kun ▶</button><button class="chip keep" onclick="dayD=today();render()">Bugun</button></div>
+ <div class="row noprint"><button class="btn ghost sm keep" onclick="dayD=stepD(dayD,-1);render()">‹ Oldingi kun</button><input class="keep" type="date" value="${d}" onchange="dayD=this.value||today();render()"><button class="btn ghost sm keep" onclick="dayD=stepD(dayD,1);render()">Keyingi kun ›</button><button class="chip keep" onclick="dayD=today();render()">Bugun</button></div>
  ${ds.length?`<div class="row noprint">${ds.map(x=>`<button class="chip keep ${x===d?'on':''}" onclick="dayD='${x}';render()">${fd(x).slice(0,5)} · ${cnt[x]}</button>`).join('')}</div>`:''}
  <p style="font-weight:700;font-size:16px;margin:4px 0 12px">${fd(d)} · ${wd}</p>
  <div class="grid g4">${st(o,'Xonadan chiqdi','var(--wa)')}${st(n,'Xonaga kirdi','var(--ok)')}${st(O.length,'Kun oxirida tashqarida','var(--er)')}${st(E.length,'Jami voqea')}</div>
@@ -779,7 +827,9 @@ function people(){
  <div class="row lchips" style="margin:14px 0 12px">${chips}</div>
  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(290px,1fr))">${cards||'<p class="mut">Bu filtr bo‘yicha xodim yo‘q</p>'}</div>
  ${free.length?`<h2 style="margin-top:22px;font-size:16px">Biriktirilmagan noutbuklar · ${free.length}</h2><div class="card"><div class="pnb">${frows}</div><p class="mut" style="font-size:12.5px;margin:8px 0 0">Noutbukni bosib, kimga berilganini tanlang.</p></div>`:''}`}
-function anim(){document.querySelectorAll('.grid,.rg').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--i',Math.min(i,20))));
+function polish(){document.querySelectorAll('#app td>b:first-child').forEach(b=>{if(/^(NP\s?\d|K\d{2,}|[A-Z]{1,2}-\d)/.test(b.textContent.trim()))b.classList.add('mono')});
+ document.querySelectorAll('#app .btn').forEach(b=>{if(!b.textContent.trim()&&!b.getAttribute('aria-label')){const e=b.querySelector('.ic-edit'),t=b.querySelector('.ic-trash'),p=b.querySelector('.ic-pdf');const l=e?'Tahrirlash':t?'O‘chirish':p?'PDF':'';if(l){b.setAttribute('aria-label',l);b.title=l;b.classList.add('ion')}}})}
+function anim(){polish();document.querySelectorAll('.grid,.rg').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--i',Math.min(i,20))));
  document.querySelectorAll('.stat b').forEach(b=>{const t=parseInt(b.textContent);if(isNaN(t)||t<1)return;const s=performance.now();(function f(n){const p=Math.min(1,(n-s)/800);b.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(s)})}
 
 function home(){
@@ -789,9 +839,9 @@ function home(){
  const bars=['room','t1','t2','emp'].map(g=>`<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between"><span>${esc(gname(g))}</span><b>${c(g)} ta</b></div><div class="bar"><div style="width:${c(g)/L.length*100}%"></div></div></div>`).join('');
  const todayL=S.loans.filter(l=>l.date===today()).length;
  const late=S.loans.filter(l=>!l.back&&(l.date<today()||new Date().getHours()>=18));
- return`<div class="xslot"></div><div class="hero"><h1>Boshqaruv paneli</h1><p>$ it-live status --date ${today()}</p><p style="margin-top:8px">${MODELS.map(m=>m+': <b>'+L.filter(x=>x.model===m).length+'</b>').join(' &nbsp;·&nbsp; ')}</p></div><h2>Umumiy holat</h2>
+ return`<div class="xslot"></div><div class="hero"><div class="hk">${(()=>{const d=nd(),h=d.getHours();return(h<5?'Xayrli tun':h<11?'Xayrli tong':h<18?'Xayrli kun':'Xayrli kech')+' · '+DAY[d.getDay()]+', '+d.getDate()+'-'+MON[d.getMonth()]})()}</div><h1>Boshqaruv paneli</h1><div class="hm">${MODELS.map(m=>`<span>${esc(m)} <b>${L.filter(x=>x.model===m).length}</b></span>`).join('')}<span>Jami <b>${L.length}</b></span></div></div><h2>Umumiy holat</h2>
  <div class="grid g4">${stat(L.length,'Jami noutbuk')}${stat(c('room')-S.loans.filter(l=>!l.back&&L.find(x=>x.id===l.id&&x.group==='room')).length,'Xonada hozir mavjud','var(--ok)')}${stat(out,'Xonadan berilgan (qaytmagan)','var(--wa)')}${stat(todayL,'Bugun berilganlar')}${stat(bad,'Ta’mir / nosoz','var(--er)')}</div>
- ${late.length?`<div class="card" style="margin-top:12px;border-color:var(--er)"><b style="color:var(--er)">⚠ Qaytmagan noutbuklar:</b> ${late.map(l=>`${esc(l.id)} (${esc(l.person)}, ${l.date})`).join(', ')}</div>`:''}
+ ${late.length?`<div class="card alrt" style="margin-top:12px"><b>⚠ Qaytmagan noutbuklar · ${late.length}</b><div class="chs">${late.map(l=>`<button onclick="roomAct('${l.id}')"><b>${esc(l.id)}</b> ${esc(l.person)} <small>${l.date===today()?'bugun '+l.t:fd(l.date)}</small></button>`).join('')}</div></div>`:''}
  <div class="two" style="margin-top:14px"><div class="card"><h2 style="font-size:16px">Taqsimot</h2>${bars}</div>
  <div class="card"><h2 style="font-size:16px">Tezkor harakatlar</h2>
  <div class="grid"><button class="btn" onclick="scanOpen()"><i class="ic ic-cam"></i> QR skaner: chiqarish / qabul</button><button class="btn ghost" onclick="setTab('day')"><i class="ic ic-cal"></i> Kunlik tarix (kirdi / chiqdi)</button><button class="btn ghost" onclick="setTab('room')"><i class="ic ic-key"></i> Xona (QR bilan berish / qabul)</button><button class="btn ghost" onclick="setTab('rep')"><i class="ic ic-clip"></i> Bugungi hisobotni ochish</button><button class="btn ghost" onclick="setTab('list')"><i class="ic ic-laptop"></i> Barcha noutbuklar</button></div>
@@ -1195,6 +1245,6 @@ load();migResp();fixLaptops();loadLib();render();tick();setInterval(tick,1000);b
 setTimeout(()=>{if(!window.jsQR&&!('BarcodeDetector' in window))loadJsQR()},3000);
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 </script>
-<script src="/xmas.js?v=5" defer></script>
+<script src="/xmas.js?v=6" defer></script>
 </body>
 </html>

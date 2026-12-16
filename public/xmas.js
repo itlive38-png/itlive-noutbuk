@@ -90,14 +90,14 @@
     else { var pool = S.c.filter(function (s) { return d === 1 ? s.sz <= 14 : d === 2 ? s.sz >= 14 && s.sz <= 28 : s.sz >= 28; }); p = pool[Math.floor(Math.random() * pool.length)]; }
     var sp = [.35, .7, 1.15, 1.7][d];
     return { d: d, p: p, x: Math.random() * W, y: top ? -p.sz - Math.random() * 40 : Math.random() * Hh, v: sp * (.75 + Math.random() * .5), sw: Math.random() * 6.28, sws: .006 + Math.random() * .012, amp: (.2 + Math.random() * .5) * (d + 1) * .35,
-      rot: Math.random() * 6.28, vr: (Math.random() - .5) * (d >= 2 ? .02 : .01), a: [.55, .75, .85, .38][d] * (.7 + Math.random() * .3), dark: isDark() };
+      rot: Math.random() * 6.28, vr: (Math.random() - .5) * (d >= 2 ? .02 : .01), a: [.55, .75, .85, .26][d] * (.7 + Math.random() * .3), dark: isDark() };
   }
   function fill() {
     var area = innerWidth * innerHeight, m = innerWidth < 700 ? .9 : 1, B = L[0], F = L[1];
     B.f = []; F.f = [];
     var n0 = Math.round(area / 9000 * m), n1 = Math.round(area / 22000 * m), n2 = Math.round(area / 60000 * m), n3 = Math.max(2, Math.round(area / 260000 * m));
     for (var i = 0; i < Math.min(n0, 140); i++) B.f.push(mk(0)); for (i = 0; i < Math.min(n1, 70); i++) B.f.push(mk(1)); for (i = 0; i < Math.min(n2, 28); i++) B.f.push(mk(2));
-    for (i = 0; i < Math.min(n3, 7); i++) F.f.push(mk(3));
+    for (i = 0; i < Math.min(n3, 4); i++) F.f.push(mk(3));
   }
   function frame(t) {
     var dt = Math.min(3, last ? (t - last) / 16.67 : 1); last = t;
