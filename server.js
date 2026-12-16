@@ -11,7 +11,9 @@ const mem = {}; let pool = null;
 async function storeInit() {
   if (DB_URL) {
     const { Pool } = require('pg');
-    pool = new Pool({ connectionString: DB_URL, ssl: /localhost|127\.0\.0\.1/.test(DB_URL) ? false : { rejectUnauthorized: false } });
+    // sslmode=... parametri olib tashlanadi: SSL sozlamasi pastda aniq beriladi (pg ogohlantirishi va kelajakdagi semantika o'zgarishining oldi olinadi)
+    const cs = DB_URL.replace(/([?&])sslmode=[^&]*&?/i, '$1').replace(/[?&]$/, '');
+    pool = new Pool({ connectionString: cs, ssl: /localhost|127\.0\.0\.1/.test(DB_URL) ? false : { rejectUnauthorized: false } });
     pool.on('error', e => console.error('pg (e‘tiborsiz):', e.message));   // Neon uyqudan uyg‘onganda ulanish uzilsa server qulamasin
     await pool.query('create table if not exists kv(key text primary key, val text not null, ver int not null default 0)');
     for (const r of (await pool.query('select key,val,ver from kv')).rows) mem[r.key] = { ver: r.ver, data: JSON.parse(r.val) };
