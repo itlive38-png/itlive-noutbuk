@@ -1,5 +1,5 @@
 // IT Live — server (faqat Node o'rnatilgan modullari; Postgres uchun ixtiyoriy "pg")
-const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto');
+const http = require('http'), https = require('https'), fs = require('fs'), path = require('path'), crypto = require('crypto');
 const PORT = +process.env.PORT || 3000;
 const PUB = path.join(__dirname, 'public');
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
@@ -16,6 +16,7 @@ async function storeInit() {
     pool = new Pool({ connectionString: cs, ssl: /localhost|127\.0\.0\.1/.test(DB_URL) ? false : { rejectUnauthorized: false } });
     pool.on('error', e => console.error('pg (e‘tiborsiz):', e.message));   // Neon uyqudan uyg‘onganda ulanish uzilsa server qulamasin
     await pool.query('create table if not exists kv(key text primary key, val text not null, ver int not null default 0)');
+    await pool.query('create table if not exists photos(id text primary key, data bytea not null, ts bigint not null)');
     for (const r of (await pool.query('select key,val,ver from kv')).rows) mem[r.key] = { ver: r.ver, data: JSON.parse(r.val) };
     console.log('Baza: Postgres');
   } else {
@@ -117,7 +118,7 @@ function exportAll(host) {
 // Har qanday zaxirani taniydi: to'liq ko'chirish fayli, faqat noutbuk (S), faqat kutubxona (LIB), kunlik server zaxirasi {nb,lib}
 function parseImport(x) {
   if (!x || typeof x !== 'object') return null;
-  if (x.app === 'itlive' || ('nb' in x && 'lib' in x)) return { nb: KEYS.nb(x.nb) ? x.nb : null, lib: KEYS.lib(x.lib) ? x.lib : null };
+  if (x.app === 'itlive' || ('nb' in x && 'lib' in x)) return { nb: KEYS.nb(x.nb) ? x.nb : null, lib: KEYS.lib(x.lib) ? x.lib : null, photos: x.photos && typeof x.photos === 'object' ? x.photos : null };
   if (KEYS.nb(x)) return { nb: x, lib: null };
   if (KEYS.lib(x)) return { nb: null, lib: x };
   return null;
@@ -127,6 +128,7 @@ async function importAll(p, who) {
   if (mem.nb || mem.lib) { const b = mem.bak ? mem.bak.data : {}; b[new Date().toISOString().slice(0, 10) + '-oldin'] = { nb: mem.nb ? mem.nb.data : null, lib: mem.lib ? mem.lib.data : null };
     Object.keys(b).sort().slice(0, -20).forEach(k => delete b[k]); mem.bak = { ver: (mem.bak ? mem.bak.ver : 0) + 1, data: b }; await persist('bak'); }
   for (const k of ['nb', 'lib']) if (p[k]) { delete p[k].auth; mem[k] = { ver: (mem[k] ? mem[k].ver : 0) + 1, data: p[k] }; await persist(k); }
+  for (const [id, b64] of Object.entries(p.photos || {})) if (PHID.test(id)) await phPut(id, Buffer.from(String(b64), 'base64'));
   pub.key = ''; console.log('Import:', who, JSON.stringify(counts(p.nb, p.lib)));
 }
 
@@ -142,6 +144,74 @@ async function autoImport() {
     await importAll(x, 'avto-import'); mem._import = { ver: 1, data: sig }; await persist('_import'); console.log('Avto-import bajarildi: ' + f, JSON.stringify(counts(x.nb, x.lib)));
   } catch (e) { console.error('Avto-import xatosi (' + f + '):', e.message); }
 }
+
+
+/* ---------- Rasmlar: alohida saqlanadi (asosiy ma'lumot sinxronini og'irlashtirmaydi) ---------- */
+const PH_DIR = path.join(DATA_DIR, 'photos');
+async function phPut(id, buf) {
+  if (pool) await pool.query('insert into photos(id,data,ts) values($1,$2,$3) on conflict(id) do nothing', [id, buf, Date.now()]);
+  else { fs.mkdirSync(PH_DIR, { recursive: true }); fs.writeFileSync(path.join(PH_DIR, id + '.jpg'), buf); }
+}
+async function phGet(id) {
+  if (pool) { const r = await pool.query('select data from photos where id=$1', [id]); return r.rows[0] ? r.rows[0].data : null; }
+  try { return fs.readFileSync(path.join(PH_DIR, id + '.jpg')); } catch (e) { return null; }
+}
+async function phAll() {
+  if (pool) return (await pool.query('select id,data from photos')).rows.map(r => [r.id, r.data]);
+  try { return fs.readdirSync(PH_DIR).filter(f => f.endsWith('.jpg')).map(f => [f.slice(0, -4), fs.readFileSync(path.join(PH_DIR, f))]); } catch (e) { return []; }
+}
+const PHID = /^[a-z0-9]{8,40}$/;
+
+/* ---------- Telegram: kunlik zaxira va eslatmalar ---------- */
+const TZ = 5 * 3600e3;                                                  // Toshkent vaqti (UTC+5)
+const local = () => { const d = new Date(Date.now() + TZ); return { day: d.toISOString().slice(0, 10), hm: d.toISOString().slice(11, 16), wd: d.getUTCDay() }; };
+const tgCfg = () => (mem._tg && mem._tg.data) || {};
+function tgCall(method, payload, file) {
+  const c = tgCfg(); if (!c.token) return Promise.reject(new Error('Bot tokeni kiritilmagan'));
+  return new Promise((ok, no) => {
+    let body, headers;
+    if (file) {
+      const b = '----itlive' + crypto.randomBytes(8).toString('hex'), parts = [];
+      for (const [k, v] of Object.entries(payload)) parts.push(Buffer.from(`--${b}\r\nContent-Disposition: form-data; name="${k}"\r\n\r\n${v}\r\n`));
+      parts.push(Buffer.from(`--${b}\r\nContent-Disposition: form-data; name="document"; filename="${file.name}"\r\nContent-Type: application/json\r\n\r\n`), file.buf, Buffer.from(`\r\n--${b}--\r\n`));
+      body = Buffer.concat(parts); headers = { 'Content-Type': 'multipart/form-data; boundary=' + b, 'Content-Length': body.length };
+    } else { body = Buffer.from(JSON.stringify(payload)); headers = { 'Content-Type': 'application/json', 'Content-Length': body.length }; }
+    const base = new URL(process.env.TG_API || 'https://api.telegram.org'), mod = base.protocol === 'http:' ? http : https;   // TG_API — faqat sinov uchun
+    const rq = mod.request({ hostname: base.hostname, port: base.port || undefined, path: `/bot${c.token}/${method}`, method: 'POST', headers, timeout: 20000 }, rs => {
+      let d = ''; rs.on('data', x => d += x); rs.on('end', () => { try { const j = JSON.parse(d); j.ok ? ok(j.result) : no(new Error(j.description || 'Telegram xatosi')); } catch (e) { no(new Error('Telegram javobi tushunarsiz')); } });
+    });
+    rq.on('timeout', () => rq.destroy(new Error('Telegram javob bermadi'))); rq.on('error', no); rq.end(body);
+  });
+}
+const tgSend = text => tgCall('sendMessage', { chat_id: tgCfg().chat, text, parse_mode: 'HTML', disable_web_page_preview: true });
+const H = s => String(s == null ? '' : s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+const fdd = d => d ? d.split('-').reverse().join('.') : '';
+async function tgBackup(why) {
+  const ex = exportAll(process.env.RENDER_EXTERNAL_HOSTNAME || 'server'); ex.photos = Object.fromEntries((await phAll()).map(([k, v]) => [k, v.toString('base64')]));
+  const c = ex.counts, d = local().day, buf = Buffer.from(JSON.stringify(ex));
+  await tgCall('sendDocument', { chat_id: tgCfg().chat, caption: `🗄 IT Live — to'liq zaxira (${fdd(d)})\n${c.noutbuklar} noutbuk · ${c.berishlar} berish · ${c.xodimlar} xodim · ${c.kitoblar} kitob · ${Object.keys(ex.photos).length} rasm\n${why === 'auto' ? 'Avtomatik kunlik zaxira.' : 'Qo‘lda yuborildi.'} Tiklash: Sozlamalar → Zaxiradan tiklash` }, { name: `itlive-kochirish-${d}.json`, buf });
+}
+function remindText() {
+  const nb = mem.nb ? mem.nb.data : {}, lib = mem.lib ? mem.lib.data : {}, d = local().day;
+  const open = (nb.loans || []).filter(l => !l.back), late = (lib.loans || []).filter(l => !l.bdate && l.due && l.due < d);
+  if (!open.length && !late.length) return '';
+  let t = `🔔 <b>IT Live — kun yakuni (${fdd(d)})</b>\n`;
+  if (open.length) { t += `\n💻 <b>Qaytarilmagan noutbuklar: ${open.length} ta</b>\n` + open.slice(0, 40).map(l => `• ${H(l.id)} — ${H(l.person)} (${l.date === d ? 'bugun ' + H(l.t) : fdd(l.date)})`).join('\n') + (open.length > 40 ? `\n… yana ${open.length - 40} ta` : ''); }
+  if (late.length) { t += `\n\n📚 <b>Muddati o'tgan kitoblar: ${late.length} ta</b>\n` + late.slice(0, 40).map(l => `• ${H(l.code)} «${H(l.title)}» — ${H(l.person)} (muddat ${fdd(l.due)})`).join('\n') + (late.length > 40 ? `\n… yana ${late.length - 40} ta` : ''); }
+  return t;
+}
+let tgBusy = false;
+async function tgTick() {                       // har daqiqada va har so'rovda: vaqti kelgan, bugun yuborilmagan ishni bajaradi (uyqudan keyin ham yetkazadi)
+  const c = tgCfg(); if (tgBusy || !c.token || !c.chat) return; const L = local(); tgBusy = true;
+  try {
+    const last = c.last || {}; let ch = false;
+    if (c.remind !== false && L.hm >= (c.rtime || '17:30') && last.remind !== L.day && L.wd !== 0) { const t = remindText(); if (t) await tgSend(t); last.remind = L.day; ch = true; }
+    if (c.backup !== false && L.hm >= (c.btime || '21:00') && last.backup !== L.day) { await tgBackup('auto'); last.backup = L.day; ch = true; }
+    if (ch) { c.last = last; delete c.err; mem._tg = { ver: (mem._tg.ver || 0) + 1, data: c }; await persist('_tg'); }
+  } catch (e) { c.err = new Date().toISOString().slice(0, 16) + ' — ' + e.message; console.error('Telegram:', e.message); }
+  finally { tgBusy = false; }
+}
+const tgPub = () => { const c = tgCfg(); return { set: !!(c.token && c.chat), token: c.token ? c.token.slice(0, 6) + '…' + c.token.slice(-4) : '', chat: c.chat || '', backup: c.backup !== false, remind: c.remind !== false, rtime: c.rtime || '17:30', btime: c.btime || '21:00', last: c.last || {}, err: c.err || '' }; };
 
 /* ---------- Ochiq katalog (loginsiz). O'quvchi ismlari HECH QACHON chiqmaydi ---------- */
 let pub = { key: '', t: 0, body: '' };
@@ -209,15 +279,47 @@ async function api(req, res, url) {
     mem.auth = { ver: mem.auth.ver + 1, data: np ? mkAuth(nu, np) : { ...a, u: nu } }; await persist('auth');
     return send(res, 200, { ok: 1 }, { 'Set-Cookie': mkCookie(nu, secure) });
   }
+  if (p === '/api/tg' && req.method === 'GET') return send(res, 200, tgPub());
+  if (p === '/api/tg' && req.method === 'POST') {
+    const b = await body(req), c = { ...tgCfg() };
+    if (typeof b.token === 'string' && b.token.trim()) { if (!/^\d{5,}:[\w-]{20,}$/.test(b.token.trim())) return send(res, 400, { error: 'Token noto‘g‘ri ko‘rinishda (masalan: 123456:ABC-...)' }); c.token = b.token.trim(); }
+    if (b.clear) { mem._tg = { ver: (mem._tg ? mem._tg.ver : 0) + 1, data: {} }; await persist('_tg'); return send(res, 200, tgPub()); }
+    if (b.chat !== undefined) c.chat = String(b.chat).trim();
+    for (const k of ['backup', 'remind']) if (b[k] !== undefined) c[k] = !!b[k];
+    for (const k of ['rtime', 'btime']) if (/^\d\d:\d\d$/.test(b[k] || '')) c[k] = b[k];
+    mem._tg = { ver: (mem._tg ? mem._tg.ver : 0) + 1, data: c }; await persist('_tg'); return send(res, 200, tgPub());
+  }
+  if (p === '/api/tg/find' && req.method === 'POST') {
+    try { const up = await tgCall('getUpdates', { limit: 50 }); const seen = new Map();
+      for (const x of up) { const m = x.message || x.channel_post || x.my_chat_member; const ch = m && m.chat; if (ch) seen.set(ch.id, { id: String(ch.id), name: ch.title || [ch.first_name, ch.last_name].filter(Boolean).join(' ') || ch.username || String(ch.id), type: ch.type }); }
+      return send(res, 200, { chats: [...seen.values()] }); } catch (e) { return send(res, 400, { error: e.message }); }
+  }
+  if (p === '/api/tg/test' && req.method === 'POST') {
+    const b = await body(req);
+    try { if (b.what === 'backup') await tgBackup('manual'); else if (b.what === 'remind') await tgSend(remindText() || '✅ IT Live: hozir qaytarilmagan noutbuk va muddati o‘tgan kitob yo‘q.'); else await tgSend('✅ <b>IT Live</b> ulanishi ishlayapti. Bu chatga kunlik zaxira va eslatmalar keladi.'); return send(res, 200, { ok: 1 }); }
+    catch (e) { return send(res, 400, { error: e.message }); }
+  }
+  if (p === '/api/photo' && req.method === 'POST') {
+    const b = await body(req, 4e6), m = /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(String(b.data || ''));
+    if (!m) return send(res, 400, { error: 'Rasm JPEG bo‘lishi kerak' });
+    const buf = Buffer.from(m[1], 'base64'); if (buf.length > 2.5e6) return send(res, 413, { error: 'Rasm juda katta' });
+    const id = crypto.randomBytes(10).toString('hex'); await phPut(id, buf); return send(res, 200, { id });
+  }
+  if (p.startsWith('/api/photo/') && req.method === 'GET') {
+    const id = p.slice(11); if (!PHID.test(id)) return send(res, 404, { error: 'yo‘q' });
+    const buf = await phGet(id); if (!buf) return send(res, 404, { error: 'yo‘q' });
+    res.writeHead(200, { 'Content-Type': 'image/jpeg', 'Content-Length': buf.length, 'Cache-Control': 'private, max-age=31536000, immutable' }); return res.end(buf);
+  }
   if (p === '/api/export' && req.method === 'GET') {
     const d = new Date().toISOString().slice(0, 10);
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Content-Disposition': `attachment; filename="itlive-kochirish-${d}.json"`, 'Cache-Control': 'no-store' });
-    return res.end(JSON.stringify(exportAll(req.headers.host)));
+    const ex = exportAll(req.headers.host); ex.photos = Object.fromEntries((await phAll()).map(([k, v]) => [k, v.toString('base64')]));
+    return res.end(JSON.stringify(ex));
   }
   if (p === '/api/import' && req.method === 'POST') {
     const b = await body(req, 40e6), x = parseImport(b && b.file);
     if (!x || (!x.nb && !x.lib)) return send(res, 400, { error: 'Fayl IT Live zaxirasi emas yoki buzilgan' });
-    if (b.only === 'nb') x.lib = null; if (b.only === 'lib') x.nb = null;
+    if (b.only === 'nb') x.lib = null; if (b.only === 'lib') { x.nb = null; x.photos = null; }
     await importAll(x, u);
     return send(res, 200, { ok: 1, counts: counts(x.nb, x.lib), nb: mem.nb ? mem.nb.ver : 0, lib: mem.lib ? mem.lib.ver : 0 });
   }
@@ -265,7 +367,7 @@ const cli = process.argv[2];
 if (cli === '--import' || cli === '--export' || cli === '--verify') {
   storeInit().then(async () => {
     const f = process.argv[3]; if (!f) throw new Error('Fayl nomini kiriting: node server.js ' + cli + ' zaxira.json');
-    if (cli === '--export') { fs.writeFileSync(f, JSON.stringify(exportAll('cli'))); console.log('Eksport tayyor:', f, JSON.stringify(exportAll().counts)); }
+    if (cli === '--export') { const ex = exportAll('cli'); ex.photos = Object.fromEntries((await phAll()).map(([k, v]) => [k, v.toString('base64')])); fs.writeFileSync(f, JSON.stringify(ex)); console.log('Eksport tayyor:', f, JSON.stringify(exportAll().counts)); }
     else if (cli === '--verify') { const x = parseImport(JSON.parse(fs.readFileSync(f, 'utf8'))); if (!x) throw new Error('Fayl IT Live zaxirasi emas');
       const want = counts(x.nb, x.lib), have = counts(mem.nb && x.nb ? mem.nb.data : null, mem.lib && x.lib ? mem.lib.data : null); let ok = true;
       console.log('Tekshiruv (fayl → baza):'); for (const k of Object.keys(want)) { const m = want[k] === have[k]; ok = ok && m; console.log((m ? '  ✔ ' : '  ✘ ') + k.padEnd(16) + String(want[k]).padStart(6) + ' → ' + have[k]); }
@@ -275,4 +377,4 @@ if (cli === '--import' || cli === '--export' || cli === '--verify') {
     process.exit(0);
   }).catch(e => { console.error('Xato:', e.message); process.exit(1); });
 } else
-storeInit().then(autoImport).then(() => { authInit(); setTimeout(snapDaily, 5000); setInterval(snapDaily, 3600e3); server.listen(PORT, () => console.log('IT Live: http://localhost:' + PORT)); }).catch(e => { console.error('Boshlanmadi:', e); process.exit(1); });
+storeInit().then(autoImport).then(() => { authInit(); setTimeout(snapDaily, 5000); setInterval(snapDaily, 3600e3); setTimeout(tgTick, 15000); setInterval(tgTick, 60e3); server.listen(PORT, () => console.log('IT Live: http://localhost:' + PORT)); }).catch(e => { console.error('Boshlanmadi:', e); process.exit(1); });

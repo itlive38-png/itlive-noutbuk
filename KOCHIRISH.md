@@ -7,7 +7,7 @@ Ko'chiriladigan ikki narsa bor:
 | Nima | Qayerda | Qanday ko'chadi |
 |---|---|---|
 | **Kod** (sayt fayllari) | GitHub yoki zip arxiv | Yangi serverga shu fayllarni qo'yasiz |
-| **Ma'lumot** (noutbuklar, berish tarixi, xodimlar, ta'mir, hisobotlar, kutubxona) | Bazada (Postgres) | Bitta `.json` fayl bilan: eski serverdan yuklab olinadi, yangisiga tiklanadi |
+| **Ma'lumot** (noutbuklar, berish tarixi, xodimlar, ta'mir, hisobotlar, kutubxona, rasmlar) | Bazada (Postgres) | Bitta `.json` fayl bilan: eski serverdan yuklab olinadi, yangisiga tiklanadi |
 
 ---
 
@@ -81,6 +81,8 @@ Shu buyruq bilan teskarisini ham qilish mumkin: `node server.js --export zaxira.
 > Eski formatdagi alohida "noutbuk-zaxira" va "kutubxona-zaxira" fayllari ham qabul qilinadi.
 
 ## 4-qadam. Tekshirish ro'yxati
+
+- [ ] Telegram ishlatilgan bo'lsa: Sozlamalar → Telegram'da bot tokeni va chatni qayta kiriting (xavfsizlik uchun ular zaxira fayliga kirmaydi)
 
 - [ ] Bosh sahifada noutbuklar soni eski saytdagi bilan bir xil
 - [ ] **Kunlik tarix** va **Harakatlar jurnali**da eski yozuvlar bor
