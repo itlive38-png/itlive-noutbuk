@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!--build:2026121612-->
+<!--build:2026121613-->
 <html lang="uz">
 <head>
 <meta charset="utf-8">
@@ -146,6 +146,7 @@ table.imp td:nth-child(2),table.imp td:nth-child(3),table.imp th:nth-child(2),ta
 .accw{border-color:color-mix(in srgb,var(--wa) 50%,var(--bd));margin-bottom:14px}.accl{display:grid;gap:8px;margin-top:10px}.accl>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:8px;border-top:1px dashed var(--bd)}
 .tgv{margin-top:18px;padding-top:14px;border-top:1px solid var(--bd)}.tgvr{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--bd);flex-wrap:wrap}
 .tginvb{display:flex;gap:12px;align-items:flex-start;margin-top:12px;background:var(--hov);border-radius:10px;padding:12px}.tginvb .qrc>div svg{width:110px;height:auto;display:block}
+.asgbox{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:16px;padding:12px;border:1px dashed var(--bd);border-radius:12px;background:var(--hov)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}@media(max-width:420px){.grid2{grid-template-columns:1fr}}
 .okhead{display:flex;align-items:center;gap:12px;margin-bottom:12px}.okhead>span{width:42px;height:42px;border-radius:50%;background:var(--ok2);color:var(--ok);display:grid;place-items:center;flex:none}.okhead svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .nbq{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;max-height:46vh;overflow:auto}.nbq .qrc{border:1px solid var(--bd);border-radius:12px;padding:12px 10px;text-align:center;background:#fff;color:#141414}.nbq .qrc svg{width:100%;height:auto;max-width:140px;display:block;margin:0 auto 6px}.nbq .qrc b{display:block;font:700 15px var(--mono)}.nbq .qrc small{color:#68686f;font-size:11.5px}
 .nbq.one{grid-template-columns:1fr;justify-items:center}.nbq.one .qrc{width:220px;padding:16px}.nbq.one .qrc svg{max-width:180px}.nbq.one .qrc b{font-size:19px}
@@ -850,7 +851,34 @@ function roomAct(id){const o=open(id),x=S.laptops.find(l=>l.id===id);if(inRepair
   <div class="acts"><button class="btn ghost" onclick="closeD()">Bekor</button><button class="btn ok" onclick="giveBack('${id}')">Qaytarib olindi</button></div>`);
  else dlg(`<h2>${id} — berish</h2><p class="auto"><i class="ic ic-clock"></i> Berilish vaqti tugma bosilganda <b>avtomatik</b> yoziladi</p><label>Kimga (ro‘yxatdan tanlang)</label><select id="f1">${nopt('')}</select>${(S.persons||[]).some(p=>!p.resp)?'':'<p class="auto">⚠ Ro‘yxat bo‘sh. Avval “Ustozlar (QR bilan oladi)” bo‘limiga ism qo‘shing.</p>'}
   <label>Maqsad / sinf (ixtiyoriy)</label><input id="f2" placeholder="Masalan: 3-dars, 9-A sinf">
-  <div class="acts"><button class="btn ghost" onclick="closeD()">Bekor</button><button class="btn" onclick="giveOut('${id}')">Berish</button></div>`)}
+  <div class="acts"><button class="btn ghost" onclick="closeD()">Bekor</button><button class="btn" onclick="giveOut('${id}')">Berish</button></div>
+  <div class="asgbox"><div><b>Doimiy foydalanishga berasizmi?</b><div class="mut" style="font-size:12.5px">Xodimga mas’ul shaxs sifatida biriktiriladi — noutbuk xonadan chiqadi.</div></div><button class="btn ghost" onclick="asgS('${id}')"><i class="ic ic-user"></i> Xodimga biriktirish</button></div>`)}
+/* ================= XONADAGI NOUTBUKNI XODIMGA MAS’UL QILIB BIRIKTIRISH ================= */
+function asgS(id){const x=S.laptops.find(l=>l.id===id);if(open(id)){toast('⚠ '+id+' hozir berilgan — avval qaytarib oling');return}if(inRepair(id)){toast('⚠ '+id+' ta’mirda');return}
+ delete phPend.as;
+ dlg(`<h2><i class="ic ic-user"></i> ${id} — xodimga biriktirish</h2><p class="auto">Noutbuk xodimga <b>mas’ul shaxs</b> sifatida doimiy beriladi, Xona bo‘limidan chiqadi va “Topshirish dalolatnomasi” tayyorlanadi.</p>
+ <label>Mas’ul xodim</label><select id="as1" onchange="if(this.value)as3.value=roleOf(this.value)||as3.value">${popt('')}</select><div class="mut" style="font-size:12px;margin-top:4px">Ro‘yxatda yo‘q bo‘lsa — avval “Xodimlar ro‘yxati”ga qo‘shing.</div>
+ <div class="grid2"><div><label>Bo‘lim / fan</label><input id="as2" placeholder="Masalan: Buxgalteriya"></div><div><label>Lavozimi</label><input id="as3" placeholder="Masalan: Call operator"></div></div>
+ <div class="grid2"><div><label>Berilgan sana</label><input type="date" id="as4" value="${today()}"></div><div><label>Topshirilgandagi holati</label><select id="as5">${CONDS.map(c=>`<option ${c===x.cond?'selected':''}>${c}</option>`).join('')}</select></div></div>
+ <label>Bo‘lim (ro‘yxatda qayerda turadi)</label><select id="as6">${['emp','t1','t2'].map(g=>`<option value="${g}">${esc(gname(g))}</option>`).join('')}</select>
+ ${accs().length?`<label>Birga berilmoqda</label><div class="accs" id="asa">${accs().map(a=>`<label><input type="checkbox" checked value="${esc(a)}"> <span>${esc(a)}</span></label>`).join('')}</div>`:''}
+ <label>Izoh (ixtiyoriy)</label><input id="as7" placeholder="Masalan: ish joyida foydalanish uchun">
+ <div style="margin-top:12px"><button class="btn ghost sm" type="button" id="asph" onclick="phPick('as')"><i class="ic ic-photo"></i> Rasm biriktirish</button> <span class="mut" style="font-size:12.5px">— topshirishdagi holati (ixtiyoriy)</span></div>
+ <div class="acts"><button class="btn ghost" onclick="roomAct('${id}')">Orqaga</button><button class="btn" onclick="doAsg('${id}')">Biriktirish</button></div>`)}
+function doAsg(id){const x=S.laptops.find(l=>l.id===id),p=as1.value.trim();if(!p){as1.style.outline='3px solid var(--er)';as1.focus();toast('⚠ Mas’ul xodimni tanlang');return}
+ const d=as4.value||today(),t=nowT(),acc=[...document.querySelectorAll('#asa input:checked')].map(i=>i.value),ph=phTake('as');
+ x.group=as6.value;x.holder=p;x.dept=as2.value.trim();x.pos=as3.value.trim()||roleOf(p)||'';x.since=d;x.cond=as5.value;if(as7.value.trim())x.note=as7.value.trim();
+ phLog(x,ph,'Xodimga berishda: '+p);x.assigns=x.assigns||[];x.assigns.push({to:p,dept:x.dept,pos:x.pos,date:d,t,cond:x.cond,acc,note:as7.value.trim(),ph,by:who()});
+ S.hist.push({id,d:today(),t,ev:'Xodimga mas’ul qilib biriktirildi: '+p+(x.pos?' ('+x.pos+')':''),by:who()});x.mt=Date.now();lastC[id]={c:x.cond,h:p};save();render();
+ const i=x.assigns.length-1;
+ dlg(`<div class="okhead"><div class="okic">✓</div><div><h2 style="margin:0">${id} biriktirildi</h2><div class="mut">${esc(p)}${x.pos?' · '+esc(x.pos):''} — mas’ul shaxs</div></div></div>
+ <p class="auto">Noutbuk Xona bo‘limidan chiqdi va “${esc(gname(x.group))}” ro‘yxatida turadi. Xodim qaytarsa — noutbukni ochib “Xonaga kiritish” tugmasini bosasiz, QR yana avtomatik tayyor bo‘ladi.</p>
+ <div class="acts"><button class="btn ghost" onclick="closeD()">Yopish</button><button class="btn" onclick="pdfAsg('${id}',${i})"><i class="ic ic-pdf"></i> Topshirish dalolatnomasi</button></div>`);
+ toast('✔ '+id+' — '+p+'ga biriktirildi')}
+function pdfAsg(id,i){const x=S.laptops.find(l=>l.id===id)||{},h=(x.assigns||[])[i];if(!h)return;
+ pdf('topshirish-dalolatnoma-'+id.replace(' ','')+'-'+h.date+'.pdf','Noutbukni xodimga topshirish dalolatnomasi','Noutbuk: '+id+'    Sana: '+fd(h.date)+' '+h.t,['Maydon','Qiymat'],
+  [['Noutbuk',id+(x.model?' ('+x.model+')':'')],['Seriya raqami (S/N)',x.sn||'-'],['Mas’ul xodim',h.to],['Bo‘lim / lavozim',[h.dept,h.pos].filter(Boolean).join(' / ')||'-'],['Topshirilgan sana',fd(h.date)+' '+h.t],['Topshirilgandagi holati',h.cond],['Birga berildi',(h.acc||[]).join(', ')||'-'],['Izoh',h.note||'-'],['Rasmiylashtirgan',h.by||'-']],
+  ['Qabul qildi (mas’ul): '+h.to+'          Imzo: ______________',...sg()])}
 function giveOut(id){const p=f1.value.trim();if(!p){f1.focus();return}
  S.loans.push({id,no:docNo(today()),by:who(),person:p,role:roleOf(p),acc:accs(),purpose:f2.value.trim(),date:today(),t:nowT(),back:null,bdate:null});save();closeD();render();toast('✔ '+id+' — '+p+'ga berildi · '+nowT())}
 function giveBack(id){const o=open(id);o.back=nowT();o.bdate=today();S.laptops.find(l=>l.id===id).cond=f1.value;o.miss=[...document.querySelectorAll('#gba input:not(:checked)')].map(i=>i.value);if(o.miss.length)S.hist.push({id,d:today(),t:nowT(),ev:'Aksessuar qaytmadi: '+o.miss.join(', ')+' ('+o.person+')',by:who()});save();closeD();render();toast(o.miss.length?'⚠ '+id+' qaytdi, lekin '+o.miss.join(', ')+' yo‘q':'✔ '+id+' qaytarib olindi · '+o.back)}
