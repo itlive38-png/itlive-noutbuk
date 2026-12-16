@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!--build:2026121608-->
+<!--build:2026121609-->
 <html lang="uz">
 <head>
 <meta charset="utf-8">
@@ -118,6 +118,8 @@ table.imp td:nth-child(2),table.imp td:nth-child(3),table.imp th:nth-child(2),ta
 .vb{display:flex;align-items:flex-end;gap:5px;height:150px;margin-top:12px;padding-top:14px}.vbc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0;position:relative}.vbc i{display:block;width:100%;max-width:34px;background:color-mix(in srgb,var(--pri) 30%,var(--hov));border-radius:5px 5px 2px 2px;transition:height .5s}.vbc.cur i{background:var(--btn)}.vbc em{font:10.5px var(--mono);font-style:normal;color:var(--mut);margin-top:5px;white-space:nowrap}.vbv{font:600 11px var(--mono);color:var(--tx);margin-bottom:3px}
 .hb{display:grid;gap:8px;margin-top:12px}.hbr{display:grid;grid-template-columns:minmax(0,40%) 1fr 34px;gap:10px;align-items:center;font-size:13px}.hbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hbt{height:10px;background:var(--hov);border-radius:6px;overflow:hidden}.hbt i{display:block;height:100%;background:var(--btn);border-radius:6px}.hbr b{font:600 12.5px var(--mono);text-align:right}
 .stat small{display:block;font-size:11.5px;color:var(--mut)}.grid.g5{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.tgok{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px}.tgdot{width:10px;height:10px;border-radius:50%;background:var(--ok);margin-top:6px;flex:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 20%,transparent)}
+.tgwait{display:flex;gap:12px;align-items:flex-start;background:var(--hov);border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.5}.tgwait .spin{width:20px;height:20px;margin-top:2px}.tgwait code{background:var(--card);padding:1px 5px;border-radius:5px}
 .tgs{margin:10px 0 4px;padding-left:20px;font-size:13.5px;line-height:1.55}.tgs code{background:var(--hov);padding:1px 5px;border-radius:5px;font-size:12px}.tgch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .tgo{display:grid;grid-template-columns:1fr 132px;gap:8px 12px;align-items:center;margin-top:14px}.tgo label{margin:0}.tgo input[type=time]{min-height:36px}
 .grid.g6{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
@@ -688,7 +690,7 @@ function cardify(){document.querySelectorAll('#app table:not(.cards)').forEach(t
  document.querySelectorAll('#app table.cards').forEach(t=>{const h=[...t.querySelector('tr.hr').children].map(x=>x.textContent.trim());const ti=h[0]==='№'?1:0;
   t.querySelectorAll('tr:not(.hr):not([data-c])').forEach(r=>{r.dataset.c=1;[...r.children].forEach((c,i)=>{if(c.colSpan>1)return;if(i===ti)c.classList.add('ct');else if(h[0]==='№'&&i===0)c.classList.add('cn');else if(!h[i])c.classList.add('ca');else c.dataset.l=h[i]})})})}
 new MutationObserver(()=>{if(!cardify.p){cardify.p=1;requestAnimationFrame(()=>{cardify.p=0;cardify()})}}).observe(document.getElementById('app'),{childList:true,subtree:true});
-function render(){const a=document.getElementById('app');a.innerHTML=({home,list,room,common,staff:people,hist,day,lib,repair,ust,mas,qr,rep,set,stat})[tab]();if(tab==='list')bindList();if(tab==='home')a.insertAdjacentHTML('beforeend',feed());anim();if(tab==='qr'||tab==='lib')fillQR();if(tab==='set')tgLoad()}
+function render(){const a=document.getElementById('app');a.innerHTML=({home,list,room,common,staff:people,hist,day,lib,repair,ust,mas,qr,rep,set,stat})[tab]();if(tab==='list')bindList();if(tab==='home')a.insertAdjacentHTML('beforeend',feed());anim();if(tab==='qr'||tab==='lib')fillQR();if(tab==='set')tgLoad().then(()=>{if(tgS&&tgS.hasTok&&!tgS.set)tgPoll()})}
 const MODELS=['HP — Oq','HP — Qora','Lenovo'];
 const mopt=cur=>'<option value="">— Modelni tanlang —</option>'+MODELS.map(m=>`<option ${m===cur?'selected':''}>${m}</option>`).join('');
 function mtag(m){if(!m)return'<span class="tag t-er">Model tanlanmagan</span>';const c=m==='HP — Oq'?'#f3f4f6':m==='HP — Qora'?'#1b1f2a':'#e2231a';return`<span class="mdl"><i style="background:${c}"></i>${esc(m)}</span>`}
@@ -1033,25 +1035,29 @@ function stat(){const from=statFrom(),L=S.loans.filter(l=>l.date>=from),R=(S.rep
 let tgS=null;
 async function tgLoad(){try{tgS=await api('GET','/api/tg')}catch(e){tgS={err:e.message}}const c=document.getElementById('tgc');if(c)c.innerHTML=tgCard()}
 function tgCard(){const c=tgS;if(!c)return'<p class="mut">Yuklanmoqda…</p>';
- return`<p class="mut" style="margin:0 0 10px">Har kuni <b>to‘liq zaxira</b> fayli va kun oxirida <b>qaytarilmagan noutbuklar / muddati o‘tgan kitoblar</b> ro‘yxati Telegram’ga keladi.</p>
- ${c.set?`<p class="auto" style="margin-bottom:10px">Ulangan: bot ${esc(c.token)} → chat ${esc(c.chat)}${c.last&&c.last.backup?' · oxirgi zaxira '+fd(c.last.backup):''}${c.last&&c.last.remind?' · oxirgi eslatma '+fd(c.last.remind):''}</p>`:''}
- ${c.err?`<p class="auto" style="border-left-color:var(--er);margin-bottom:10px">⚠ ${esc(c.err)}</p>`:''}
- <details ${c.set?'':'open'}><summary style="cursor:pointer;font-weight:600">${c.set?'Botni almashtirish':'Botni ulash (3 qadam)'}</summary>
- <ol class="tgs"><li>Telegram’da <b>@BotFather</b> ga <code>/newbot</code> yozing va bot yarating. U bergan <b>token</b>ni quyiga qo‘ying.</li><li>Yaratilgan botingizga (yoki bot qo‘shilgan guruhga) <code>/start</code> deb yozing.</li><li><b>“Chatni topish”</b>ni bosing va chatni tanlang.</li></ol>
- <label>Bot tokeni</label><input id="tg1" placeholder="${c.token?esc(c.token)+' (o‘zgartirish uchun yangisini kiriting)':'123456789:AA…'}" autocomplete="off" spellcheck="false">
- <label>Chat ID</label><div class="row" style="margin:0;flex-wrap:nowrap"><input id="tg2" value="${esc(c.chat||'')}" placeholder="Masalan: 123456789 yoki -100…" style="flex:1;min-width:0"><button class="btn ghost" onclick="tgFind()">Chatni topish</button></div><div id="tgch"></div></details>
- <div class="tgo"><label><input type="checkbox" id="tg3" ${c.backup!==false?'checked':''}> <span>Kunlik to‘liq zaxira, soat</span></label><input id="tg4" type="time" value="${c.btime||'21:00'}">
+ const opts=`<div class="tgo"><label><input type="checkbox" id="tg3" ${c.backup!==false?'checked':''}> <span>Kunlik to‘liq zaxira, soat</span></label><input id="tg4" type="time" value="${c.btime||'21:00'}">
  <label><input type="checkbox" id="tg5" ${c.remind!==false?'checked':''}> <span>Kun yakuni eslatmasi, soat</span></label><input id="tg6" type="time" value="${c.rtime||'17:30'}"></div>
- <p class="mut" style="font-size:12px;margin:6px 0 0">Toshkent vaqti. Server uxlab qolgan bo‘lsa, u uyg‘onishi bilan kechikkan xabar yuboriladi.</p>
- <div class="acts" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn" onclick="tgSave()">Saqlash</button>${c.set?`<button class="btn ghost" onclick="tgTest('ping')">Sinov xabari</button><button class="btn ghost" onclick="tgTest('remind')">Eslatmani hozir</button><button class="btn ghost" onclick="tgTest('backup')">Zaxirani hozir</button><button class="btn ghost" style="color:var(--er)" onclick="tgOff()">O‘chirish</button>`:''}</div>`}
-async function tgSave(){const b={chat:tg2.value.trim(),backup:tg3.checked,btime:tg4.value,remind:tg5.checked,rtime:tg6.value};if(tg1.value.trim())b.token=tg1.value.trim();
- if(!b.chat){toast('⚠ Chat ID kiriting yoki “Chatni topish”ni bosing');return}
- try{tgS=await api('POST','/api/tg',b);tgc.innerHTML=tgCard();toast('✔ Telegram sozlamalari saqlandi');if(tgS.set)tgTest('ping')}catch(e){toast('⚠ '+e.message)}}
+ <p class="mut" style="font-size:12px;margin:6px 0 0">Toshkent vaqti. Server uxlab qolgan bo‘lsa, uyg‘onishi bilan kechikkan xabar yuboriladi.</p>`;
+ const err=c.err?`<p class="auto" style="border-left-color:var(--er);margin-bottom:10px">⚠ ${esc(c.err)}</p>`:'';
+ if(c.set)return`<p class="tgok"><span class="tgdot"></span><span><b>Ulangan</b> — ${esc(c.chatName||('chat '+c.chat))}<br><small class="mut">bot ${esc(c.token)}${c.env?' (Render sozlamasidan)':''}${c.last&&c.last.backup?' · oxirgi zaxira '+fd(c.last.backup):''}${c.last&&c.last.remind?' · oxirgi eslatma '+fd(c.last.remind):''}</small></span></p>${err}
+ ${opts}<div class="acts" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn" onclick="tgSave()">Saqlash</button><button class="btn ghost" onclick="tgTest('ping')">Sinov xabari</button><button class="btn ghost" onclick="tgTest('remind')">Eslatmani hozir</button><button class="btn ghost" onclick="tgTest('backup')">Zaxirani hozir</button><button class="btn ghost" style="color:var(--er)" onclick="tgOff()">Chatni uzish</button></div>`;
+ if(c.hasTok)return`${err}<div class="tgwait"><span class="spin"></span><div><b>Bot tayyor — chat kutilmoqda</b><br>Telegram’da botingizni oching va <code>/start</code> deb yozing. Ulanish o‘zi bo‘ladi va botdan tasdiq xabari keladi.</div></div>
+ <div class="acts" style="justify-content:flex-start"><button class="btn" onclick="tgLinkNow()">Tekshirish</button>${c.env?'':'<button class="btn ghost" onclick="tgReset()">Boshqa bot</button>'}</div>`;
+ return`<p class="mut" style="margin:0 0 10px">Har kuni <b>to‘liq zaxira</b> fayli va kun oxirida <b>qaytarilmagan noutbuklar / muddati o‘tgan kitoblar</b> ro‘yxati Telegram’ga keladi.</p>${err}
+ <ol class="tgs"><li>Telegram’da <b>@BotFather</b> ga <code>/newbot</code> yozing, bot nomini bering. U bergan <b>token</b>ni nusxalang.</li><li>Tokenni quyiga qo‘yib <b>“Ulash”</b>ni bosing <span class="mut">(yoki Render → Environment’ga <code>TG_TOKEN</code> nomi bilan qo‘shing)</span>.</li><li>Botingizga <code>/start</code> deb yozing — chat <b>avtomatik</b> ulanadi.</li></ol>
+ <label>Bot tokeni</label><div class="row" style="margin:0;flex-wrap:nowrap"><input id="tg1" placeholder="123456789:AA…" autocomplete="off" spellcheck="false" style="flex:1;min-width:0"><button class="btn" onclick="tgTok()">Ulash</button></div>
+ <details style="margin-top:12px"><summary class="mut" style="cursor:pointer;font-size:13px">Chat ID’ni qo‘lda kiritish (guruh uchun)</summary><label>Chat ID</label><input id="tg2" placeholder="Masalan: 123456789 yoki -100…"><p class="mut" style="font-size:12px;margin:4px 0 0">Guruhga botni qo‘shing, guruhda /start yozing — avtomatik ulanadi. Qo‘lda kiritish shart emas.</p></details>`}
+async function tgTok(){const t=tg1.value.trim(),ch=(document.getElementById('tg2')||{}).value;if(!t){tg1.focus();toast('⚠ Tokenni kiriting');return}
+ try{tgS=await api('POST','/api/tg',ch&&ch.trim()?{token:t,chat:ch.trim()}:{token:t});tgc.innerHTML=tgCard();if(tgS.set){toast('✔ Ulandi');tgTest('ping')}else{toast('✔ Token saqlandi. Endi botga /start yozing');tgPoll()}}catch(e){toast('⚠ '+e.message)}}
+let tgPT=0;function tgPoll(){clearTimeout(tgPT);let n=0;const go=async()=>{if(tab!=='set'||++n>40)return;try{const j=await api('POST','/api/tg/link',{});tgS=j;if(j.set){const c=document.getElementById('tgc');if(c)c.innerHTML=tgCard();toast('✔ Telegram ulandi: '+(j.chatName||j.chat));return}}catch(e){}tgPT=setTimeout(go,4000)};tgPT=setTimeout(go,3000)}
+async function tgReset(){try{tgS=await api('POST','/api/tg',{clear:'all'});tgc.innerHTML=tgCard()}catch(e){toast('⚠ '+e.message)}}
+async function tgLinkNow(){try{const j=await api('POST','/api/tg/link',{});tgS=j;tgc.innerHTML=tgCard();toast(j.set?'✔ Ulandi: '+(j.chatName||j.chat):'Hali /start yozilmagan — botga /start deb yozing');if(!j.set)tgPoll()}catch(e){toast('⚠ '+e.message)}}
+async function tgSave(){try{tgS=await api('POST','/api/tg',{backup:tg3.checked,btime:tg4.value,remind:tg5.checked,rtime:tg6.value});tgc.innerHTML=tgCard();toast('✔ Telegram sozlamalari saqlandi')}catch(e){toast('⚠ '+e.message)}}
 async function tgFind(){const t=tg1.value.trim();try{if(t)tgS=await api('POST','/api/tg',{token:t});const j=await api('POST','/api/tg/find',{});
   tgch.innerHTML=j.chats.length?'<div class="tgch">'+j.chats.map(c=>`<button class="chip" onclick="tg2.value='${esc(c.id)}';this.parentNode.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));this.classList.add('on')">${esc(c.name)} <span class="mut">${c.type==='private'?'shaxsiy':'guruh'}</span></button>`).join('')+'</div>':'<p class="mut" style="font-size:13px">Chat topilmadi. Botga /start yozib, qayta bosing.</p>'}
  catch(e){toast('⚠ '+e.message)}}
 async function tgTest(w){toast(w==='backup'?'Zaxira yuborilmoqda…':'Yuborilmoqda…');try{await api('POST','/api/tg/test',{what:w});toast('✔ Telegram’ga yuborildi')}catch(e){toast('⚠ '+e.message)}}
-async function tgOff(){if(!(await ask('Telegram ulanishi o‘chirilsinmi?',{sub:'Kunlik zaxira va eslatmalar to‘xtaydi.',ok:'O‘chirish',danger:1})))return;try{tgS=await api('POST','/api/tg',{clear:1});tgc.innerHTML=tgCard();toast('Telegram o‘chirildi')}catch(e){toast('⚠ '+e.message)}}
+async function tgOff(){if(!(await ask('Telegram chati uzilsinmi?',{sub:'Kunlik zaxira va eslatmalar to‘xtaydi. Qayta ulash uchun botga yana /start yozasiz.',ok:'Uzish',danger:1})))return;try{tgS=await api('POST','/api/tg',{clear:1});tgc.innerHTML=tgCard();toast('Telegram o‘chirildi')}catch(e){toast('⚠ '+e.message)}}
 function exp(){dlRaw('noutbuk-zaxira-'+today()+'.json',JSON.stringify(S))}
 function imp(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.laptops)throw 0;d.loans=d.loans||[];d.hist=d.hist||[];d.repairs=d.repairs||[];d.reports=d.reports||[];d.persons=d.persons||[];d.names=d.names||{t1:'1-o‘qituvchi',t2:'2-o‘qituvchi'};S=d;migResp();fixLaptops();save();render();toast('✔ Zaxira yuklandi')}catch(e){toast('⚠ Fayl noto‘g‘ri')}};r.readAsText(f)}
 

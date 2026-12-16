@@ -165,7 +165,20 @@ const PHID = /^[a-z0-9]{8,40}$/;
 /* ---------- Telegram: kunlik zaxira va eslatmalar ---------- */
 const TZ = 5 * 3600e3;                                                  // Toshkent vaqti (UTC+5)
 const local = () => { const d = new Date(Date.now() + TZ); return { day: d.toISOString().slice(0, 10), hm: d.toISOString().slice(11, 16), wd: d.getUTCDay() }; };
-const tgCfg = () => (mem._tg && mem._tg.data) || {};
+const tgRaw = () => (mem._tg && mem._tg.data) || {};
+const tgCfg = () => { const c = { ...tgRaw() }; if (!c.token && process.env.TG_TOKEN) { c.token = process.env.TG_TOKEN.trim(); c.envTok = 1; } if (!c.chat && process.env.TG_CHAT) c.chat = process.env.TG_CHAT.trim(); return c; };
+const tgSave = async c => { const keep = { ...c }; delete keep.envTok; if (keep.envTok === undefined && tgCfg().envTok && keep.token === (process.env.TG_TOKEN || '').trim()) delete keep.token; mem._tg = { ver: (mem._tg ? mem._tg.ver : 0) + 1, data: keep }; await persist('_tg'); };
+/* Avto-ulash: chat hali tanlanmagan bo'lsa, botga birinchi /start yozgan chat ulanadi va tasdiq xabari yuboriladi */
+async function tgLink() {
+  const c = tgCfg(); if (!c.token || c.chat) return null;
+  const up = await tgCall('getUpdates', { offset: (c.off || 0), limit: 50, timeout: 0 }); let hit = null, off = c.off || 0;
+  for (const x of up) { off = Math.max(off, x.update_id + 1); const m = x.message; if (!hit && m && m.chat && /^\/start\b/.test(m.text || '')) hit = m.chat; }
+  const raw = { ...tgRaw(), off };
+  if (hit) { raw.chat = String(hit.id); raw.chatName = hit.title || [hit.first_name, hit.last_name].filter(Boolean).join(' ') || hit.username || raw.chat; delete raw.err; }
+  await tgSave(raw);
+  if (hit) { await tgSend('✅ <b>IT Live ulandi!</b>\nBu chatga har kuni to‘liq zaxira (' + (c.btime || '21:00') + ') va kun yakuni eslatmasi (' + (c.rtime || '17:30') + ') keladi.\nSozlash: sayt → Sozlamalar → Telegram.'); console.log('Telegram: chat ulandi', raw.chat); }
+  return hit;
+}
 function tgCall(method, payload, file) {
   const c = tgCfg(); if (!c.token) return Promise.reject(new Error('Bot tokeni kiritilmagan'));
   return new Promise((ok, no) => {
@@ -202,16 +215,18 @@ function remindText() {
 }
 let tgBusy = false;
 async function tgTick() {                       // har daqiqada va har so'rovda: vaqti kelgan, bugun yuborilmagan ishni bajaradi (uyqudan keyin ham yetkazadi)
-  const c = tgCfg(); if (tgBusy || !c.token || !c.chat) return; const L = local(); tgBusy = true;
+  let c = tgCfg(); if (tgBusy || !c.token) return; tgBusy = true;
+  if (!c.chat) { try { await tgLink(); } catch (e) { console.error('Telegram (ulash):', e.message); } tgBusy = false; return; }
+  const L = local();
   try {
     const last = c.last || {}; let ch = false;
     if (c.remind !== false && L.hm >= (c.rtime || '17:30') && last.remind !== L.day && L.wd !== 0) { const t = remindText(); if (t) await tgSend(t); last.remind = L.day; ch = true; }
     if (c.backup !== false && L.hm >= (c.btime || '21:00') && last.backup !== L.day) { await tgBackup('auto'); last.backup = L.day; ch = true; }
-    if (ch) { c.last = last; delete c.err; mem._tg = { ver: (mem._tg.ver || 0) + 1, data: c }; await persist('_tg'); }
-  } catch (e) { c.err = new Date().toISOString().slice(0, 16) + ' — ' + e.message; console.error('Telegram:', e.message); }
+    if (ch) { const raw = { ...tgRaw(), last }; delete raw.err; await tgSave(raw); }
+  } catch (e) { const raw = { ...tgRaw(), err: new Date(Date.now() + TZ).toISOString().slice(0, 16).replace('T', ' ') + ' — ' + e.message }; mem._tg = { ver: (mem._tg ? mem._tg.ver : 0) + 1, data: raw }; console.error('Telegram:', e.message); }
   finally { tgBusy = false; }
 }
-const tgPub = () => { const c = tgCfg(); return { set: !!(c.token && c.chat), token: c.token ? c.token.slice(0, 6) + '…' + c.token.slice(-4) : '', chat: c.chat || '', backup: c.backup !== false, remind: c.remind !== false, rtime: c.rtime || '17:30', btime: c.btime || '21:00', last: c.last || {}, err: c.err || '' }; };
+const tgPub = () => { const c = tgCfg(); return { set: !!(c.token && c.chat), hasTok: !!c.token, env: !!c.envTok, token: c.token ? c.token.slice(0, 6) + '…' + c.token.slice(-4) : '', chat: c.chat || '', chatName: c.chatName || '', backup: c.backup !== false, remind: c.remind !== false, rtime: c.rtime || '17:30', btime: c.btime || '21:00', last: c.last || {}, err: c.err || '' }; };
 
 /* ---------- Ochiq katalog (loginsiz). O'quvchi ismlari HECH QACHON chiqmaydi ---------- */
 let pub = { key: '', t: 0, body: '' };
@@ -281,13 +296,17 @@ async function api(req, res, url) {
   }
   if (p === '/api/tg' && req.method === 'GET') return send(res, 200, tgPub());
   if (p === '/api/tg' && req.method === 'POST') {
-    const b = await body(req), c = { ...tgCfg() };
+    const b = await body(req), c = { ...tgRaw() };
     if (typeof b.token === 'string' && b.token.trim()) { if (!/^\d{5,}:[\w-]{20,}$/.test(b.token.trim())) return send(res, 400, { error: 'Token noto‘g‘ri ko‘rinishda (masalan: 123456:ABC-...)' }); c.token = b.token.trim(); }
-    if (b.clear) { mem._tg = { ver: (mem._tg ? mem._tg.ver : 0) + 1, data: {} }; await persist('_tg'); return send(res, 200, tgPub()); }
+    if (b.clear) { const k0 = b.clear === 'all' ? {} : { ...tgRaw() }; delete k0.chat; delete k0.chatName; delete k0.last; delete k0.err; await tgSave(k0); return send(res, 200, tgPub()); }
     if (b.chat !== undefined) c.chat = String(b.chat).trim();
     for (const k of ['backup', 'remind']) if (b[k] !== undefined) c[k] = !!b[k];
     for (const k of ['rtime', 'btime']) if (/^\d\d:\d\d$/.test(b[k] || '')) c[k] = b[k];
-    mem._tg = { ver: (mem._tg ? mem._tg.ver : 0) + 1, data: c }; await persist('_tg'); return send(res, 200, tgPub());
+    if (b.chat !== undefined && c.chat !== tgRaw().chat) delete c.chatName;
+    await tgSave(c); return send(res, 200, tgPub());
+  }
+  if (p === '/api/tg/link' && req.method === 'POST') {
+    try { const h = await tgLink(); return send(res, 200, { linked: !!h, ...tgPub() }); } catch (e) { return send(res, 400, { error: e.message }); }
   }
   if (p === '/api/tg/find' && req.method === 'POST') {
     try { const up = await tgCall('getUpdates', { limit: 50 }); const seen = new Map();

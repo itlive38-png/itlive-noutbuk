@@ -31,7 +31,7 @@ Hamma ma'lumot bitta fayl bilan ko'chadi: **Sozlamalar → To'liq zaxira (.json)
 Sayt fayllari faqat **public/** papkasida turadi (index.html, kitoblar.html, sw.js, manifestlar, ikonkalar). O'zgartirish kiritganda shu papkadagi faylni yangilang. Ildizdagi faqat server.js, package.json, render.yaml.
 
 ## Telegram, statistika, rasmlar
-- **Telegram** (Sozlamalar): har kuni to'liq zaxira fayli (rasmlar bilan) va kun oxirida qaytarilmagan noutbuklar / muddati o'tgan kitoblar ro'yxati. Bot @BotFather orqali yaratiladi, token va chat Sozlamalarda kiritiladi. Server uxlagan bo'lsa, uyg'ongach kechikkan xabar yuboriladi.
+- **Telegram** (Sozlamalar): har kuni to'liq zaxira fayli (rasmlar bilan) va kun oxirida qaytarilmagan noutbuklar / muddati o'tgan kitoblar ro'yxati. Bot @BotFather orqali yaratiladi. Tokenni Render → Environment'ga `TG_TOKEN` nomi bilan qo'ying (yoki Sozlamalarda kiriting), so'ng botga `/start` yozing — chat avtomatik ulanadi. Server uxlagan bo'lsa, uyg'ongach kechikkan xabar yuboriladi.
 - **Statistika** bo'limi: oylik berishlar, faol o'qituvchilar, ko'p ishlatilgan va ko'p ta'mirlangan noutbuklar, kutubxona.
 - **Seriya raqamlari**: Noutbuklar → "S/N kiritish" (ro'yxatdan joylashtirish mumkin).
 - **Rasmlar**: noutbuk oynasi, ta'mir va hodimdan qabul qilishda. Alohida jadvalda saqlanadi, to'liq zaxiraga kiradi.
