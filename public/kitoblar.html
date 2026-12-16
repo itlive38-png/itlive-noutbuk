@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!--build:2026121603-->
+<!--build:2026121608-->
 <html lang="uz">
 <head>
 <meta charset="utf-8">
@@ -95,10 +95,43 @@ footer button{background:none;border:0;color:var(--pri);cursor:pointer;text-deco
 @media(max-width:700px){.hh{grid-template-columns:1fr}.sc{justify-content:space-between}kbd{display:none}dialog{margin:auto 0 0;width:100vw;max-width:100vw;border-radius:22px 22px 0 0}dialog[open]{animation:sheet .38s cubic-bezier(.2,.9,.3,1)}}
 @keyframes sheet{from{transform:translateY(100%)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== Asosiy ilova uslubi (IT Live dizayn tizimi) ===== */
+:root{--pri2:#ffeaea;--hov:#efeff1;--btn:#e10600;--mono:ui-monospace,"JetBrains Mono","SF Mono",Menlo,Consolas,"Liberation Mono",monospace;--sh:none}
+:root[data-theme=dark]{--pri2:#2c1414;--hov:#25252a;--btn:#e10600}
+body{font-size:15px}
+.tb{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--bd);padding-top:env(safe-area-inset-top)}
+.tb nav{padding:10px 0}.brand{gap:3px}.brand .wm{height:28px;color:var(--tx)}.brand small{color:var(--mut);font:500 11px var(--mono);letter-spacing:.02em}
+#th{width:38px;height:38px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}#th:hover{background:var(--hov);transform:none}
+.hero{background:linear-gradient(135deg,var(--pri2),var(--card) 65%);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:20px 22px 16px;margin-top:18px}
+.hh{padding:0 0 16px;gap:18px;align-items:center}
+h1{font:700 clamp(22px,3.4vw,28px)/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.02em}
+.sub{color:var(--mut);font:13px/1.5 var(--mono);margin-top:6px}
+.sc{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 16px;gap:18px}
+.ring{width:70px;height:70px}.tr{stroke:var(--hov)}.pg{stroke:var(--pri)}.ring b{font:700 17px var(--mono)}
+.nums{gap:18px}.nums b{font:600 26px/1.1 var(--mono);color:var(--tx);letter-spacing:-.02em}.nums span{color:var(--mut);font-size:12px}.nums .f b{color:var(--okt)}.nums .o b{color:var(--wat)}
+#shelf{border-bottom:3px solid var(--bd);height:54px}.hint{color:var(--mut);font-size:12px}
+.tools{top:calc(57px + env(safe-area-inset-top));background:color-mix(in srgb,var(--bg) 94%,transparent)}
+input,select{border-radius:8px;min-height:42px;font-size:15px;padding:9px 12px}#q{padding-left:40px}
+input:focus,select:focus{border-color:color-mix(in srgb,var(--tx) 55%,var(--bd));box-shadow:0 0 0 3px color-mix(in srgb,var(--tx) 10%,transparent)}
+:focus-visible{outline:2px solid color-mix(in srgb,var(--tx) 70%,transparent)}
+.chip{border-radius:6px;padding:5px 12px;min-height:34px;font-weight:500;font-size:13px;color:var(--mut)}.chip:hover{border-color:var(--mut)}
+.chip.on{background:var(--pri2);color:var(--pri);border-color:color-mix(in srgb,var(--pri) 45%,transparent)}
+.grid{gap:12px}
+.bk{border-radius:10px;box-shadow:none;padding:14px;gap:14px}.bk:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--tx) 25%,var(--bd));box-shadow:0 10px 22px -14px rgba(0,0,0,.3)}
+.bk h3{font:650 15.5px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em}
+.au{font-size:13.5px}.code{font-family:var(--mono);font-size:12px}
+.cv{font:700 18px var(--mono);border-radius:3px 7px 7px 3px}.cv.lg{font-size:23px}
+.st{border-radius:6px;font-size:12px;font-weight:600;padding:3px 9px}
+.tags span{border-radius:5px}.sk{border-radius:10px}
+dialog{border-radius:14px;border-top-width:4px}.dh h2{font:700 20px/1.25 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.015em}
+.acts button{border-radius:8px;font-size:14.5px;font-weight:600;min-height:44px}.close{background:var(--btn);color:#fff}
+#clr,footer button{color:var(--pri)}
+@media(max-width:700px){.hero{padding:16px}.sc{padding:12px}dialog{border-radius:16px 16px 0 0}}
 </style>
 </head>
 <body>
-<div class="hero"><div class="wrap">
+<header class="tb"><div class="wrap">
 <nav><div class="brand"><svg class="wm" viewBox="0 0 378 116" role="img" aria-label="IT Live">
  <g fill="#F80000">
   <rect x="8" y="9" width="25.5" height="24"/><rect x="8" y="44.25" width="25.5" height="63.75"/>
@@ -112,16 +145,17 @@ footer button{background:none;border:0;color:var(--pri);cursor:pointer;text-deco
   <rect x="288" y="68" width="61.6" height="11"/>
  </g>
  <mask id="emK"><rect width="378" height="116" fill="#fff"/><rect x="322" y="79" width="40" height="9" fill="#000"/></mask><path mask="url(#emK)" d="M343 73.5A28 28.8 0 1 0 342.4 83" fill="none" stroke="currentColor" stroke-width="12.6"/>
-</svg><small>Onlayn kutubxona katalogi</small></div>
+</svg><small>kutubxona · onlayn katalog</small></div>
 <button id="th" aria-label="Rejimni almashtirish"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg></button></nav>
-<div class="hh"><div><h1 id="ttl">IT Live Kutubxonasi</h1><p class="sub">Qaysi kitob javonda turibdi, qaysi biri o‘quvchida — shu yerda ko‘rasiz.</p></div>
+</div></header>
+<div class="wrap">
+<section class="hero"><div class="hh"><div><h1 id="ttl">IT Live Kutubxonasi</h1><p class="sub">Qaysi kitob javonda turibdi, qaysi biri o‘quvchida — shu yerda ko‘rasiz.</p></div>
 <div class="sc"><div class="ring"><svg viewBox="0 0 64 64"><circle class="tr" cx="32" cy="32" r="26"/><circle class="pg" id="ring" cx="32" cy="32" r="26" stroke-dasharray="0 163.4" transform="rotate(-90 32 32)"/></svg><b id="pc">0</b></div>
 <div class="nums"><div><b id="n1">–</b><span>jami</span></div><div class="f"><b id="n2">–</b><span>javonda</span></div><div class="o"><b id="n3">–</b><span>berilgan</span></div></div></div></div>
 <div id="shelf" aria-label="Kitoblar javoni"></div>
 <p class="hint">Har bir qator — bitta kitob. Pastroq qatorlar hozir berilgan kitoblar. Bosib ko‘ring.</p>
-</div></div>
-<div class="wrap">
-<div class="xslot" style="margin-top:18px"></div>
+</section>
+<div class="xslot" style="margin-top:16px"></div>
 <div class="tools">
 <div class="sbox"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Kitob nomi, muallif yoki janr" autocomplete="off" aria-label="Qidirish"><kbd>/</kbd></div>
 <div class="chips" id="chips"><button class="chip on" data-s="all">Hammasi <small id="c1"></small></button><button class="chip" data-s="free">Javonda <small id="c2"></small></button><button class="chip" data-s="out">Berilgan <small id="c3"></small></button></div>
@@ -196,6 +230,6 @@ setInterval(()=>{if(!document.hidden)load()},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 </script>
-<script src="/xmas.js?v=3" defer></script>
+<script src="/xmas.js?v=4" defer></script>
 </body>
 </html>
