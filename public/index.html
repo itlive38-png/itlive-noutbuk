@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!--build:2026121611-->
+<!--build:2026121612-->
 <html lang="uz">
 <head>
 <meta charset="utf-8">
@@ -536,7 +536,7 @@ function scanHit(txt){txt=String(txt);try{txt=decodeURIComponent(txt)}catch(e){}
  const code=(nb?'NP ':'KT ')+m[1],now=Date.now();if(scLast.c===code){const gap=now-(scLast.seen||scLast.t);scLast.seen=now;if(gap<1500||now-scLast.t<2500)return}scLast={c:code,t:now,seen:now};scProcess(code)}
 function scProcess(code){libLast=null;const r=scKind==='nb'?nbScan(code):libScan(code);scSay(r[0],r[1]);beep();const dc=document.getElementById('scdoc');if(dc)dc.innerHTML=(scKind==='lib'&&r[0]==='ok'&&libLast!=null&&LIB.loans[libLast])?`<button class="btn ghost sm" onclick="pdfBookAkt(${libLast})"><i class="ic ic-pdf"></i> Dalolatnoma · ${esc(LIB.loans[libLast].no||'')}</button>`:''}
 function nbScan(id){const x=S.laptops.find(l=>l.id===id);if(!x)return['er','⚠ Noutbuk topilmadi: '+id];
- if(x.group!=='room')return['er','⚠ '+id+' hodimga biriktirilgan — xona nazoratida emas'];
+ if(x.group!=='room'){setTimeout(()=>{scanStop();retS(id)},700);return['wa','⬇ '+id+(x.holder?' — '+x.holder+'da':'')+'. Xonaga qabul qilish oynasi ochilmoqda…']}
  const o=open(id);
  if(o){if(scM==='out')return['wa','⚠ '+id+' allaqachon berilgan ('+o.person+')'];o.back=nowT();o.bdate=today();o.miss=[];save();render();setTimeout(()=>accBox(S.loans.indexOf(o)),0);return['ok','⬇ '+id+' qabul qilindi · '+o.back+' ('+o.person+')']}
  if(scM==='in')return['wa','⚠ '+id+' xonada turibdi, berilmagan'];
@@ -846,7 +846,7 @@ const docNo=d=>'NB-'+d.replace(/-/g,'')+'-'+String(S.loans.filter(l=>l.date===d)
 function roomAct(id){const o=open(id),x=S.laptops.find(l=>l.id===id);if(inRepair(id)&&!o){toast('⚠ '+id+' ta’mirda — berib bo‘lmaydi');return}
  if(o)dlg(`<h2>${id} — qaytarib olish</h2><p class="auto"><i class="ic ic-clock"></i> Qaytarish vaqti tugma bosilganda <b>avtomatik</b> yoziladi</p><p>Kimda: <b>${esc(o.person)}</b><br><span class="mut">${esc(o.purpose||'')} · ${o.date} ${o.t}</span></p>
   <label>Qaytgandagi holati</label><select id="f1">${CONDS.map(c=>`<option ${c===x.cond?'selected':''}>${c}</option>`).join('')}</select>
-  ${(o.acc||accs()).length?`<label>Aksessuarlar qaytdimi?</label><div class="accs" id="gba">${(o.acc||accs()).map(a=>`<label><input type="checkbox" checked value="${esc(a)}"> <span>${esc(a)}</span></label>`).join('')}</div>`:''}
+  ${accs().length?`<label>Aksessuarlar qaytdimi?</label><div class="accs" id="gba">${accs().map(a=>`<label><input type="checkbox" checked value="${esc(a)}"> <span>${esc(a)}</span></label>`).join('')}</div>`:''}
   <div class="acts"><button class="btn ghost" onclick="closeD()">Bekor</button><button class="btn ok" onclick="giveBack('${id}')">Qaytarib olindi</button></div>`);
  else dlg(`<h2>${id} — berish</h2><p class="auto"><i class="ic ic-clock"></i> Berilish vaqti tugma bosilganda <b>avtomatik</b> yoziladi</p><label>Kimga (ro‘yxatdan tanlang)</label><select id="f1">${nopt('')}</select>${(S.persons||[]).some(p=>!p.resp)?'':'<p class="auto">⚠ Ro‘yxat bo‘sh. Avval “Ustozlar (QR bilan oladi)” bo‘limiga ism qo‘shing.</p>'}
   <label>Maqsad / sinf (ixtiyoriy)</label><input id="f2" placeholder="Masalan: 3-dars, 9-A sinf">
@@ -964,6 +964,8 @@ function staff(){
  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">${cards||'<div class="card mut">Hodimlarga biriktirilgan noutbuk yo‘q. “Noutbuklar” bo‘limida joylashuvni o‘zgartiring.</div>'}</div>`}
 function editS(id){const x=S.laptops.find(l=>l.id===id);
  dlg(`<h2>${id} — hodim ma’lumoti</h2>
+ <button class="btn ok" style="width:100%;justify-content:center;margin:0 0 6px;padding:12px" onclick="retS('${id}')"><i class="ic ic-down"></i> ${x.holder?esc(x.holder)+'dan qabul qilib, xonaga kiritish':'Xonaga kiritish'} · QR avtomatik</button>
+ <div class="mut" style="font-size:12px;margin-bottom:6px">Xodim noutbukni topshirsa — shu tugmani bosing: noutbuk Xona bo‘limiga o‘tadi va QR yorliq darhol tayyor bo‘ladi.</div>
  <label>Kimga biriktirilgan</label><select id="f1" onchange="if(this.value&&!f3.value)f3.value=roleOf(this.value)">${popt(x.holder)}</select><div class="mut" style="font-size:12px;margin-top:4px">Ro‘yxatda yo‘q bo‘lsa — avval “Xodimlar ro‘yxati”ga qo‘shing.</div>
  <label>Bo‘lim / fan</label><input id="f2" value="${esc(x.dept||'')}" placeholder="Masalan: Buxgalteriya">
  <label>Lavozimi</label><input id="f3" value="${esc(x.pos||roleOf(x.holder)||'')}" placeholder="Masalan: Bosh buxgalter">
@@ -973,8 +975,9 @@ function editS(id){const x=S.laptops.find(l=>l.id===id);
  <label>Izoh</label><textarea id="f7" rows="2">${esc(x.note)}</textarea>
  <div class="acts">${x.holder?`<button class="btn er" onclick="retS('${id}')">Qabul qilish</button>`:`<button class="btn ghost" onclick="retS('${id}')">Xonaga o‘tkazish</button>`}<button class="btn ghost" onclick="closeD()">Bekor</button><button class="btn" onclick="saveS('${id}')">Saqlash</button></div>`)}
 function saveS(id){const x=S.laptops.find(l=>l.id===id);
+ if(x.holder&&!f1.value.trim()){x.cond=f6.value;x.model=f5.value;retS(id);return}
  x.holder=f1.value.trim();x.dept=f2.value.trim();x.pos=f3.value.trim();x.since=f4.value;x.model=f5.value;x.cond=f6.value;x.note=f7.value.trim();save();closeD();render()}
-async function clearS(id){if(!(await ask('Noutbuk hodimdan qaytarib olinsinmi?',{ok:'Qaytarib olish'})))return;const x=S.laptops.find(l=>l.id===id);x.holder='';x.dept='';x.pos='';x.since='';save();closeD();render()}
+async function clearS(id){retS(id);return;const x=S.laptops.find(l=>l.id===id);x.holder='';x.dept='';x.pos='';x.since='';save();closeD();render()}
 function rep(){
  const d=S.loans.filter(l=>l.date===repDate),ret=d.filter(l=>l.back).length,saved=S.reports.find(r=>r.date===repDate);
  const rows=d.map(l=>`<tr><td><b>${l.id}</b></td><td>${esc(l.person)}${rl(l.person,l.role)}</td><td>${esc(l.purpose||'—')}</td><td>${l.t}</td><td>${l.back?l.back:'—'}</td><td>${l.back?'<span class="tag t-ok">Qaytgan</span>':'<span class="tag t-er">Qaytmagan</span>'}</td><td class="docno">${l.no||''}</td></tr>`).join('');
@@ -1122,8 +1125,8 @@ async function tgTest(w){toast(w==='backup'?'Zaxira yuborilmoqda…':'Yuborilmoq
 async function tgOff(){if(!(await ask('Telegram chati uzilsinmi?',{sub:'Kunlik zaxira va eslatmalar to‘xtaydi. Qayta ulash uchun botga yana /start yozasiz.',ok:'Uzish',danger:1})))return;try{tgS=await api('POST','/api/tg',{clear:1});tgc.innerHTML=tgCard();toast('Telegram o‘chirildi')}catch(e){toast('⚠ '+e.message)}}
 
 /* ================= AKSESSUARLAR (qaytarishda tekshirish) ================= */
-const accs=()=>Array.isArray(S.accs)?S.accs:['Zaryadlovchi','Sichqoncha','Sumka'];
-function accBox(i){const b=document.getElementById('scacc'),l=S.loans[i];if(!b||!l)return;const A=l.acc||accs();if(!A.length){b.innerHTML='';return}
+const accs=()=>Array.isArray(S.accs)?S.accs:['Zaryadlovchi'];
+function accBox(i){const b=document.getElementById('scacc'),l=S.loans[i];if(!b||!l)return;const A=accs();if(!A.length){b.innerHTML='';return}
  b.innerHTML=`<div class="accq"><div><b>${l.id}</b> qaytdi — aksessuarlar joyidami? <span class="mut">Yo‘q bo‘lsa bosing</span></div><div class="accs">${A.map(a=>`<button type="button" class="acct ${(l.miss||[]).includes(a)?'no':''}" onclick="accTog(${i},'${esc(a).replace(/'/g,'’')}',this)">${esc(a)}</button>`).join('')}</div></div>`}
 function accTog(i,a,el){const l=S.loans[i];l.miss=l.miss||[];const k=l.miss.indexOf(a);if(k<0)l.miss.push(a);else l.miss.splice(k,1);el.classList.toggle('no',k<0);
  S.hist=S.hist.filter(h=>!(h.acc===i));if(l.miss.length)S.hist.push({id:l.id,d:today(),t:nowT(),ev:'Aksessuar qaytmadi: '+l.miss.join(', ')+' ('+l.person+')',by:who(),acc:i});
@@ -1135,7 +1138,7 @@ function accCard(){const M=missList();if(!M.length)return'';
 function accSet(){const A=accs();return`<div class="card"><b><i class="ic ic-laptop"></i> Aksessuarlar</b><p class="mut" style="margin:4px 0 10px">Noutbuk bilan birga beriladigan narsalar. Qaytarishda shular tekshiriladi.</p>
  <div class="accs">${A.map((a,k)=>`<span class="accchip">${esc(a)}<button onclick="accDel(${k})" aria-label="O‘chirish">×</button></span>`).join('')||'<span class="mut">Ro‘yxat bo‘sh — tekshiruv o‘chiq</span>'}</div>
  <div class="row" style="margin:10px 0 0;flex-wrap:nowrap"><input id="accn" placeholder="Masalan: Sichqoncha" style="flex:1;min-width:0" onkeydown="if(event.key==='Enter')accAdd()"><button class="btn ghost" onclick="accAdd()">+ Qo‘shish</button></div>
- <div class="mut" style="font-size:12px;margin-top:6px">Tavsiya: Zaryadlovchi, Sichqoncha, Sumka</div></div>`}
+ <div class="mut" style="font-size:12px;margin-top:6px">Hozir faqat zaryadlovchi tekshiriladi. Kerak bo‘lsa boshqasini qo‘shing.</div></div>`}
 function accAdd(){const v=accn.value.trim().replace(/\s+/g,' ');if(!v)return;if(accs().some(a=>a.toLowerCase()===v.toLowerCase())){toast('⚠ Bu ro‘yxatda bor');return}S.accs=[...accs(),v];save();render();toast('✔ '+v+' qo‘shildi')}
 function accDel(k){S.accs=accs().filter((_,i)=>i!==k);save();render()}
 
