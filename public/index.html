@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!--build:2026121610-->
+<!--build:2026121611-->
 <html lang="uz">
 <head>
 <meta charset="utf-8">
@@ -138,6 +138,14 @@ table.imp td:nth-child(2),table.imp td:nth-child(3),table.imp th:nth-child(2),ta
 .pnb{display:flex;flex-wrap:wrap;gap:6px}.pnbi{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:8px;padding:6px 10px;cursor:pointer;min-width:84px;text-align:left}.pnbi b{font:700 13px var(--mono)}.pnbi span{font-size:11px;color:var(--mut)}.pnbi:hover{border-color:var(--mut)}
 .pnbi.out{border-color:color-mix(in srgb,var(--wa) 55%,var(--bd));background:color-mix(in srgb,var(--wa) 10%,var(--card))}.pnbi .bad{position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--er)}
 @media(max-width:880px){.padd{grid-template-columns:1fr 1fr}.padd input:first-child{grid-column:1/-1}.padd .btn{grid-column:1/-1}}
+.accq{background:var(--hov);border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:13.5px}.accq .accs{margin-top:8px}
+.accs{display:flex;flex-wrap:wrap;gap:6px}.accs label{display:inline-flex!important;align-items:center;gap:6px;margin:0!important;border:1px solid var(--bd);border-radius:8px;padding:6px 10px;background:var(--card);font-size:13.5px}
+.acct{border:1px solid color-mix(in srgb,var(--ok) 45%,var(--bd));background:color-mix(in srgb,var(--ok) 12%,var(--card));color:var(--tx);border-radius:8px;padding:7px 12px;font:600 13px system-ui;cursor:pointer}.acct:before{content:"✓ ";color:var(--ok)}
+.acct.no{border-color:color-mix(in srgb,var(--er) 55%,var(--bd));background:color-mix(in srgb,var(--er) 12%,var(--card));text-decoration:line-through}.acct.no:before{content:"✕ ";color:var(--er)}
+.accchip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--bd);border-radius:8px;padding:4px 4px 4px 10px;font-size:13.5px;background:var(--bg)}.accchip button{border:0;background:none;color:var(--mut);font-size:16px;cursor:pointer;padding:0 6px;line-height:1}
+.accw{border-color:color-mix(in srgb,var(--wa) 50%,var(--bd));margin-bottom:14px}.accl{display:grid;gap:8px;margin-top:10px}.accl>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:8px;border-top:1px dashed var(--bd)}
+.tgv{margin-top:18px;padding-top:14px;border-top:1px solid var(--bd)}.tgvr{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--bd);flex-wrap:wrap}
+.tginvb{display:flex;gap:12px;align-items:flex-start;margin-top:12px;background:var(--hov);border-radius:10px;padding:12px}.tginvb .qrc>div svg{width:110px;height:auto;display:block}
 .okhead{display:flex;align-items:center;gap:12px;margin-bottom:12px}.okhead>span{width:42px;height:42px;border-radius:50%;background:var(--ok2);color:var(--ok);display:grid;place-items:center;flex:none}.okhead svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .nbq{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;max-height:46vh;overflow:auto}.nbq .qrc{border:1px solid var(--bd);border-radius:12px;padding:12px 10px;text-align:center;background:#fff;color:#141414}.nbq .qrc svg{width:100%;height:auto;max-width:140px;display:block;margin:0 auto 6px}.nbq .qrc b{display:block;font:700 15px var(--mono)}.nbq .qrc small{color:#68686f;font-size:11.5px}
 .nbq.one{grid-template-columns:1fr;justify-items:center}.nbq.one .qrc{width:220px;padding:16px}.nbq.one .qrc svg{max-width:180px}.nbq.one .qrc b{font-size:19px}
@@ -491,6 +499,7 @@ function scanOpen(kind){scKind=kind==='lib'?'lib':'nb';scLog=[];scLast={c:'',t:0
  <p class="auto" id="sm">Kamera ochilmoqda…</p>
  <div class="mut" id="sd" style="font-size:11px;text-align:center;margin:-4px 0 8px"></div>
  <div id="scdoc" style="text-align:center;margin:-2px 0 8px"></div>
+ <div id="scacc"></div>
  <div class="sc" id="scm"></div>
  <p class="mut" style="margin:0;font-size:13px">${nb?'Avto: xonada bo‘lsa — beradi, tashqarida bo‘lsa — qabul qiladi.':'Avto: javonda bo‘lsa — beradi, o‘quvchida bo‘lsa — qabul qiladi.'} Skaner yopilmaydi — ketma-ket skaner qilavering.</p>
  <label>${nb?'Kimga (chiqarishda)':'Kim oladi (berishda)'}</label>
@@ -529,12 +538,12 @@ function scProcess(code){libLast=null;const r=scKind==='nb'?nbScan(code):libScan
 function nbScan(id){const x=S.laptops.find(l=>l.id===id);if(!x)return['er','⚠ Noutbuk topilmadi: '+id];
  if(x.group!=='room')return['er','⚠ '+id+' hodimga biriktirilgan — xona nazoratida emas'];
  const o=open(id);
- if(o){if(scM==='out')return['wa','⚠ '+id+' allaqachon berilgan ('+o.person+')'];o.back=nowT();o.bdate=today();save();render();return['ok','⬇ '+id+' qabul qilindi · '+o.back+' ('+o.person+')']}
+ if(o){if(scM==='out')return['wa','⚠ '+id+' allaqachon berilgan ('+o.person+')'];o.back=nowT();o.bdate=today();o.miss=[];save();render();setTimeout(()=>accBox(S.loans.indexOf(o)),0);return['ok','⬇ '+id+' qabul qilindi · '+o.back+' ('+o.person+')']}
  if(scM==='in')return['wa','⚠ '+id+' xonada turibdi, berilmagan'];
  if(inRepair(id))return['er','⚠ '+id+' ta’mirda — berib bo‘lmaydi'];
  const p=(document.getElementById('scp')||{}).value||'';const e0=document.getElementById('scp');if(e0)e0.style.outline='';if(!p.trim()){if(e0){e0.style.outline='3px solid var(--er)';e0.focus()}return['er','⚠ Avval “Kimga” ismini tanlang — '+id+' berilmadi']}
  const u=(document.getElementById('scu')||{}).value||'';
- S.loans.push({id,no:docNo(today()),by:who(),person:p.trim(),role:roleOf(p.trim()),purpose:u.trim(),date:today(),t:nowT(),back:null,bdate:null});save();render();return['ok','⬆ '+id+' → '+p.trim()+(roleOf(p.trim())?' ('+roleOf(p.trim())+')':'')+' · '+nowT()+' · '+S.loans[S.loans.length-1].no]}
+ S.loans.push({id,no:docNo(today()),by:who(),person:p.trim(),role:roleOf(p.trim()),acc:accs(),purpose:u.trim(),date:today(),t:nowT(),back:null,bdate:null});save();render();return['ok','⬆ '+id+' → '+p.trim()+(roleOf(p.trim())?' ('+roleOf(p.trim())+')':'')+' · '+nowT()+' · '+S.loans[S.loans.length-1].no]}
 
 /* ================= KUTUBXONA (noutbuklardan alohida) ================= */
 const LK='itlive_lib_v1';let LIB={books:[],loans:[]},lt='books',lq='',lf={from:'',to:'',p:'',s:''};
@@ -676,7 +685,7 @@ function pdfLabels(){try{const{jsPDF}=window.jspdf,d=new jsPDF({unit:'mm',format
 let dayD=today();
 const stepD=(d,n)=>{const t=new Date(d+'T12:00:00');t.setDate(t.getDate()+n);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
 function dayEv(d){const e=[];S.loans.forEach(l=>{if(l.date===d)e.push({k:'out',r:l.role,t:l.t||'',id:l.id,p:l.person,x:l.purpose||'',n:l.no||''});
- if(l.back&&(l.bdate||l.date)===d)e.push({k:'in',t:l.back,id:l.id,p:l.person,n:l.no||'',x:l.date!==d?fd(l.date)+' da chiqqan':'Ushlab turgan: '+dur(tsx(l.date,l.t),tsx(l.bdate||l.date,l.back))})});
+ if(l.back&&(l.bdate||l.date)===d)e.push({k:'in',r:l.role,t:l.back,id:l.id,p:l.person,n:l.no||'',x:(l.date!==d?fd(l.date)+' da chiqqan':'Ushlab turgan: '+dur(tsx(l.date,l.t),tsx(l.bdate||l.date,l.back)))+((l.miss||[]).length?' · ⚠ yo‘q: '+l.miss.join(', '):'')})});
  return e.sort((a,b)=>(a.t||'').localeCompare(b.t||'')||(a.k==='out'?-1:1))}
 const dayOut=d=>S.loans.filter(l=>l.date<=d&&(!l.back||(l.bdate||l.date)>d));
 function day(){const d=dayD,E=dayEv(d),O=dayOut(d),o=E.filter(e=>e.k==='out').length,n=E.filter(e=>e.k==='in').length,wd=DAY[new Date(d+'T12:00:00').getDay()];
@@ -736,7 +745,7 @@ function cardify(){document.querySelectorAll('#app table:not(.cards)').forEach(t
  document.querySelectorAll('#app table.cards').forEach(t=>{const h=[...t.querySelector('tr.hr').children].map(x=>x.textContent.trim());const ti=h[0]==='№'?1:0;
   t.querySelectorAll('tr:not(.hr):not([data-c])').forEach(r=>{r.dataset.c=1;[...r.children].forEach((c,i)=>{if(c.colSpan>1)return;if(i===ti)c.classList.add('ct');else if(h[0]==='№'&&i===0)c.classList.add('cn');else if(!h[i])c.classList.add('ca');else c.dataset.l=h[i]})})})}
 new MutationObserver(()=>{if(!cardify.p){cardify.p=1;requestAnimationFrame(()=>{cardify.p=0;cardify()})}}).observe(document.getElementById('app'),{childList:true,subtree:true});
-function render(){const a=document.getElementById('app');a.innerHTML=({home,list,room,common,staff:people,hist,day,lib,repair,ust,mas,qr,rep,set,stat})[tab]();if(tab==='list')bindList();if(tab==='home')a.insertAdjacentHTML('beforeend',feed());anim();if(tab==='qr'||tab==='lib')fillQR();if(tab==='set')tgLoad().then(()=>{if(tgS&&tgS.hasTok&&!tgS.set)tgPoll()})}
+function render(){const a=document.getElementById('app');a.innerHTML=({home,list,room,common,staff:people,hist,day,lib,repair,ust,mas,qr,rep,set,stat})[tab]();if(tab==='list')bindList();if(tab==='home'){const ac=accCard();if(ac)a.querySelector('.xslot')?a.querySelector('.xslot').insertAdjacentHTML('afterend',ac):a.insertAdjacentHTML('afterbegin',ac);a.insertAdjacentHTML('beforeend',feed())}anim();if(tab==='qr'||tab==='lib')fillQR();if(tab==='set')tgLoad().then(()=>{if(tgS&&tgS.hasTok&&!tgS.set)tgPoll();fillQR()})}
 const MODELS=['HP — Oq','HP — Qora','Lenovo'];
 const mopt=cur=>'<option value="">— Modelni tanlang —</option>'+MODELS.map(m=>`<option ${m===cur?'selected':''}>${m}</option>`).join('');
 function mtag(m){if(!m)return'<span class="tag t-er">Model tanlanmagan</span>';const c=m==='HP — Oq'?'#f3f4f6':m==='HP — Qora'?'#1b1f2a':'#e2231a';return`<span class="mdl"><i style="background:${c}"></i>${esc(m)}</span>`}
@@ -827,8 +836,9 @@ function room(){
 function roomInfo(id){const x=S.laptops.find(l=>l.id===id),o=open(id),H=S.loans.map((l,i)=>[l,i]).filter(([l])=>l.id===id).slice(-8).reverse();
  dlg(`<h2>${id}</h2><p style="margin:0 0 10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px">${mtag(x.model)} ${condTag(x.cond)}${x.sn?`<span class="mut" style="font:12px var(--mono)">S/N ${esc(x.sn)}</span>`:''}<button class="btn ghost sm" style="margin-left:auto" onclick="pdfNpLabels(['${id}'])"><i class="ic ic-pdf"></i> QR yorliq</button></p>${(()=>{const h=(x.handovers||[]).slice(-1)[0];return h&&x.joined?`<p class="mut" style="margin:0 0 10px;font-size:13px">Xonaga o‘tgan: ${fd(h.date)} · oldin: <b>${esc(h.from)}</b>${h.reason?' ('+esc(h.reason)+')':''} <button class="btn ghost sm" onclick="pdfHand('${id}',${(x.handovers||[]).length-1})"><i class="ic ic-pdf"></i> Dalolatnoma</button></p>`:''})()}
  ${o?`<p class="auto">Hozir: ${esc(o.person)}${o.role||roleOf(o.person)?' ('+esc(o.role||roleOf(o.person))+')':''} · ${fd(o.date)} ${o.t} · hujjat ${o.no||'—'}<br>Qabul qilish uchun noutbukdagi QR yorliqni skaner qiling.</p>`:`<p class="auto">Xonada. Berish uchun noutbukdagi QR yorliqni skaner qiling.</p>`}
+ ${(()=>{const M=missList().filter(([l])=>l.id===id);return M.length?`<p class="auto" style="border-left-color:var(--wa)">🔌 Qaytmagan: ${M.map(([l,i])=>esc(l.miss.join(', '))+' — '+esc(l.person)+` <button class="btn ghost sm" onclick="accOk(${i});roomInfo('${id}')">Topildi ✓</button>`).join('<br>')}</p>`:''})()}
  ${phBlock(x)}
- <label>So‘nggi yozuvlar</label><div class="sl" style="max-height:220px">${H.map(([l,i])=>`<div>${fd(l.date)} ${l.t} → ${l.back?l.back:'—'} · ${esc(l.person)}${rl(l.person,l.role)} <span class="docno">${l.no||''}</span> <button class="btn ghost sm" onclick="pdfAkt(${i})">PDF</button></div>`).join('')||'<div class="mut">Yozuv yo‘q</div>'}</div>
+ <label>So‘nggi yozuvlar</label><div class="sl" style="max-height:220px">${H.map(([l,i])=>`<div>${fd(l.date)} ${l.t} → ${l.back?l.back:'—'} · ${esc(l.person)}${rl(l.person,l.role)}${(l.miss||[]).length?` <span class="tag t-wa">yo‘q: ${esc(l.miss.join(', '))}</span>`:''} <span class="docno">${l.no||''}</span> <button class="btn ghost sm" onclick="pdfAkt(${i})">PDF</button></div>`).join('')||'<div class="mut">Yozuv yo‘q</div>'}</div>
  <div class="acts"><button class="btn ghost" onclick="closeD()">Yopish</button><button class="btn" onclick="closeD();scanOpen()"><i class="ic ic-cam"></i> Skaner</button></div>`)}
 function pdfAkt(i){const l=S.loans[i],x=S.laptops.find(k=>k.id===l.id)||{};
  pdf('dalolatnoma-'+(l.no||l.id.replace(' ',''))+'.pdf','Noutbuk berish va qabul qilish dalolatnomasi','Hujjat raqami: '+(l.no||'-')+'    Sana: '+fd(l.date),['Maydon','Qiymat'],[['Hujjat raqami',l.no||'-'],['Noutbuk',l.id+(x.model?' ('+x.model+')':'')],['Kimga berildi',l.person],['Lavozimi',l.role||roleOf(l.person)||'-'],['Maqsad / sinf',l.purpose||'-'],['Chiqarilgan (sana, soat)',fd(l.date)+' '+l.t],['Qabul qilingan (sana, soat)',l.back?fd(l.bdate||l.date)+' '+l.back:'Qaytarilmagan'],['Ushlab turgan vaqt',l.back?dur(tsx(l.date,l.t),tsx(l.bdate||l.date,l.back)):'-'],['Rasmiylashtirgan',l.by||'-'],['Usul','QR skaner']],['Oluvchi imzosi: ______________',...sg()])}
@@ -836,13 +846,14 @@ const docNo=d=>'NB-'+d.replace(/-/g,'')+'-'+String(S.loans.filter(l=>l.date===d)
 function roomAct(id){const o=open(id),x=S.laptops.find(l=>l.id===id);if(inRepair(id)&&!o){toast('⚠ '+id+' ta’mirda — berib bo‘lmaydi');return}
  if(o)dlg(`<h2>${id} — qaytarib olish</h2><p class="auto"><i class="ic ic-clock"></i> Qaytarish vaqti tugma bosilganda <b>avtomatik</b> yoziladi</p><p>Kimda: <b>${esc(o.person)}</b><br><span class="mut">${esc(o.purpose||'')} · ${o.date} ${o.t}</span></p>
   <label>Qaytgandagi holati</label><select id="f1">${CONDS.map(c=>`<option ${c===x.cond?'selected':''}>${c}</option>`).join('')}</select>
+  ${(o.acc||accs()).length?`<label>Aksessuarlar qaytdimi?</label><div class="accs" id="gba">${(o.acc||accs()).map(a=>`<label><input type="checkbox" checked value="${esc(a)}"> <span>${esc(a)}</span></label>`).join('')}</div>`:''}
   <div class="acts"><button class="btn ghost" onclick="closeD()">Bekor</button><button class="btn ok" onclick="giveBack('${id}')">Qaytarib olindi</button></div>`);
  else dlg(`<h2>${id} — berish</h2><p class="auto"><i class="ic ic-clock"></i> Berilish vaqti tugma bosilganda <b>avtomatik</b> yoziladi</p><label>Kimga (ro‘yxatdan tanlang)</label><select id="f1">${nopt('')}</select>${(S.persons||[]).some(p=>!p.resp)?'':'<p class="auto">⚠ Ro‘yxat bo‘sh. Avval “Ustozlar (QR bilan oladi)” bo‘limiga ism qo‘shing.</p>'}
   <label>Maqsad / sinf (ixtiyoriy)</label><input id="f2" placeholder="Masalan: 3-dars, 9-A sinf">
   <div class="acts"><button class="btn ghost" onclick="closeD()">Bekor</button><button class="btn" onclick="giveOut('${id}')">Berish</button></div>`)}
 function giveOut(id){const p=f1.value.trim();if(!p){f1.focus();return}
- S.loans.push({id,no:docNo(today()),by:who(),person:p,role:roleOf(p),purpose:f2.value.trim(),date:today(),t:nowT(),back:null,bdate:null});save();closeD();render();toast('✔ '+id+' — '+p+'ga berildi · '+nowT())}
-function giveBack(id){const o=open(id);o.back=nowT();o.bdate=today();S.laptops.find(l=>l.id===id).cond=f1.value;save();closeD();render();toast('✔ '+id+' qaytarib olindi · '+o.back)}
+ S.loans.push({id,no:docNo(today()),by:who(),person:p,role:roleOf(p),acc:accs(),purpose:f2.value.trim(),date:today(),t:nowT(),back:null,bdate:null});save();closeD();render();toast('✔ '+id+' — '+p+'ga berildi · '+nowT())}
+function giveBack(id){const o=open(id);o.back=nowT();o.bdate=today();S.laptops.find(l=>l.id===id).cond=f1.value;o.miss=[...document.querySelectorAll('#gba input:not(:checked)')].map(i=>i.value);if(o.miss.length)S.hist.push({id,d:today(),t:nowT(),ev:'Aksessuar qaytmadi: '+o.miss.join(', ')+' ('+o.person+')',by:who()});save();closeD();render();toast(o.miss.length?'⚠ '+id+' qaytdi, lekin '+o.miss.join(', ')+' yo‘q':'✔ '+id+' qaytarib olindi · '+o.back)}
 
 
 /* ================= YANGI NOUTBUK QO‘SHISH (xonaga, avtomatik QR bilan) ================= */
@@ -981,6 +992,7 @@ function set(){return`<h2>Sozlamalar</h2><div class="two"><div class="card"><lab
  <label>1-o‘qituvchi (10 ta noutbuk)</label><input id="s1" value="${esc(S.names.t1)}"><label>2-o‘qituvchi (4 ta noutbuk)</label><input id="s2" value="${esc(S.names.t2)}">
  <div class="acts"><button class="btn" onclick="saveSet()">Saqlash</button></div></div>
  <div class="card"><b><i class="ic ic-lock"></i> Login va parolni o‘zgartirish</b><label>Joriy parol</label><input id="a0" type="password" autocomplete="current-password"><label>Login</label><input id="a1" value="${esc(me||'admin')}" autocomplete="username"><label>Yangi parol (kamida 6 belgi; o‘zgarmasa bo‘sh qoldiring)</label><input id="a2" type="password" autocomplete="new-password"><label>Yangi parolni takrorlang</label><input id="a3" type="password" autocomplete="new-password"><div class="acts"><button class="btn" onclick="saveAuth()">Yangilash</button></div></div>
+ ${accSet()}
  <div class="card"><b><i class="ic ic-sync"></i> Telegram: avtomatik zaxira va eslatmalar</b><div id="tgc"><p class="mut">Yuklanmoqda…</p></div></div>
  <div class="card mv"><b><i class="ic ic-db"></i> Zaxira va serverga ko‘chirish</b><p class="mut">Hamma ma’lumot — noutbuklar, berish tarixi, xodimlar, ta’mir, hisobotlar va kutubxona — <b>bitta faylga</b> saqlanadi. Boshqa serverga o‘tganda shu fayl bilan bir bosishda tiklanadi.</p>
  <ol class="steps"><li><span>1</span><div><b>Eski serverda</b> to‘liq zaxirani yuklab oling<br><a class="btn keep" href="/api/export" download onclick="setTimeout(()=>toast('✔ Ko‘chirish fayli yuklanmoqda'),200)"><i class="ic ic-down"></i> To‘liq zaxira (.json)</a></div></li>
@@ -1090,7 +1102,7 @@ function tgCard(){const c=tgS;if(!c)return'<p class="mut">Yuklanmoqda…</p>';
  <p class="mut" style="font-size:12px;margin:6px 0 0">Toshkent vaqti. Server uxlab qolgan bo‘lsa, uyg‘onishi bilan kechikkan xabar yuboriladi.</p>`;
  const err=c.err?`<p class="auto" style="border-left-color:var(--er);margin-bottom:10px">⚠ ${esc(c.err)}</p>`:'';
  if(c.set)return`<p class="tgok"><span class="tgdot"></span><span><b>Ulangan</b> — ${esc(c.chatName||('chat '+c.chat))}<br><small class="mut">bot ${esc(c.token)}${c.env?' (Render sozlamasidan)':''}${c.last&&c.last.backup?' · oxirgi zaxira '+fd(c.last.backup):''}${c.last&&c.last.remind?' · oxirgi eslatma '+fd(c.last.remind):''}</small></span></p>${err}
- ${opts}<div class="acts" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn" onclick="tgSave()">Saqlash</button><button class="btn ghost" onclick="tgTest('ping')">Sinov xabari</button><button class="btn ghost" onclick="tgTest('remind')">Eslatmani hozir</button><button class="btn ghost" onclick="tgTest('backup')">Zaxirani hozir</button><button class="btn ghost" style="color:var(--er)" onclick="tgOff()">Chatni uzish</button></div>`;
+ ${opts}<div class="acts" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn" onclick="tgSave()">Saqlash</button><button class="btn ghost" onclick="tgTest('ping')">Sinov xabari</button><button class="btn ghost" onclick="tgTest('remind')">Eslatmani hozir</button><button class="btn ghost" onclick="tgTest('backup')">Zaxirani hozir</button><button class="btn ghost" style="color:var(--er)" onclick="tgOff()">Chatni uzish</button></div>${tgViewers(c)}`;
  if(c.hasTok)return`${err}<div class="tgwait"><span class="spin"></span><div><b>Bot tayyor — chat kutilmoqda</b><br>Telegram’da botingizni oching va <code>/start</code> deb yozing. Ulanish o‘zi bo‘ladi va botdan tasdiq xabari keladi.</div></div>
  <div class="acts" style="justify-content:flex-start"><button class="btn" onclick="tgLinkNow()">Tekshirish</button>${c.env?'':'<button class="btn ghost" onclick="tgReset()">Boshqa bot</button>'}</div>`;
  return`<p class="mut" style="margin:0 0 10px">Har kuni <b>to‘liq zaxira</b> fayli va kun oxirida <b>qaytarilmagan noutbuklar / muddati o‘tgan kitoblar</b> ro‘yxati Telegram’ga keladi.</p>${err}
@@ -1108,6 +1120,39 @@ async function tgFind(){const t=tg1.value.trim();try{if(t)tgS=await api('POST','
  catch(e){toast('⚠ '+e.message)}}
 async function tgTest(w){toast(w==='backup'?'Zaxira yuborilmoqda…':'Yuborilmoqda…');try{await api('POST','/api/tg/test',{what:w});toast('✔ Telegram’ga yuborildi')}catch(e){toast('⚠ '+e.message)}}
 async function tgOff(){if(!(await ask('Telegram chati uzilsinmi?',{sub:'Kunlik zaxira va eslatmalar to‘xtaydi. Qayta ulash uchun botga yana /start yozasiz.',ok:'Uzish',danger:1})))return;try{tgS=await api('POST','/api/tg',{clear:1});tgc.innerHTML=tgCard();toast('Telegram o‘chirildi')}catch(e){toast('⚠ '+e.message)}}
+
+/* ================= AKSESSUARLAR (qaytarishda tekshirish) ================= */
+const accs=()=>Array.isArray(S.accs)?S.accs:['Zaryadlovchi','Sichqoncha','Sumka'];
+function accBox(i){const b=document.getElementById('scacc'),l=S.loans[i];if(!b||!l)return;const A=l.acc||accs();if(!A.length){b.innerHTML='';return}
+ b.innerHTML=`<div class="accq"><div><b>${l.id}</b> qaytdi — aksessuarlar joyidami? <span class="mut">Yo‘q bo‘lsa bosing</span></div><div class="accs">${A.map(a=>`<button type="button" class="acct ${(l.miss||[]).includes(a)?'no':''}" onclick="accTog(${i},'${esc(a).replace(/'/g,'’')}',this)">${esc(a)}</button>`).join('')}</div></div>`}
+function accTog(i,a,el){const l=S.loans[i];l.miss=l.miss||[];const k=l.miss.indexOf(a);if(k<0)l.miss.push(a);else l.miss.splice(k,1);el.classList.toggle('no',k<0);
+ S.hist=S.hist.filter(h=>!(h.acc===i));if(l.miss.length)S.hist.push({id:l.id,d:today(),t:nowT(),ev:'Aksessuar qaytmadi: '+l.miss.join(', ')+' ('+l.person+')',by:who(),acc:i});
+ delete l.missOk;save();render();toast(l.miss.length?'⚠ '+l.id+': '+l.miss.join(', ')+' yo‘q deb belgilandi':'✔ '+l.id+': aksessuarlar joyida')}
+const missList=()=>S.loans.map((l,i)=>[l,i]).filter(([l])=>(l.miss||[]).length&&!l.missOk);
+function accOk(i){const l=S.loans[i];l.missOk=today();S.hist.push({id:l.id,d:today(),t:nowT(),ev:'Aksessuar topildi: '+l.miss.join(', ')+' ('+l.person+')',by:who()});save();render();toast('✔ '+l.id+' — aksessuar topildi')}
+function accCard(){const M=missList();if(!M.length)return'';
+ return`<div class="card accw"><b>🔌 Qaytmagan aksessuarlar · ${M.length}</b><div class="accl">${M.map(([l,i])=>`<div><span><b>${l.id}</b> — ${esc(l.person)}${rl(l.person,l.role)}<br><small class="mut">${esc(l.miss.join(', '))} · ${fd(l.bdate||l.date)} ${l.back||''}</small></span><button class="btn ghost sm" onclick="accOk(${i})">Topildi ✓</button></div>`).join('')}</div></div>`}
+function accSet(){const A=accs();return`<div class="card"><b><i class="ic ic-laptop"></i> Aksessuarlar</b><p class="mut" style="margin:4px 0 10px">Noutbuk bilan birga beriladigan narsalar. Qaytarishda shular tekshiriladi.</p>
+ <div class="accs">${A.map((a,k)=>`<span class="accchip">${esc(a)}<button onclick="accDel(${k})" aria-label="O‘chirish">×</button></span>`).join('')||'<span class="mut">Ro‘yxat bo‘sh — tekshiruv o‘chiq</span>'}</div>
+ <div class="row" style="margin:10px 0 0;flex-wrap:nowrap"><input id="accn" placeholder="Masalan: Sichqoncha" style="flex:1;min-width:0" onkeydown="if(event.key==='Enter')accAdd()"><button class="btn ghost" onclick="accAdd()">+ Qo‘shish</button></div>
+ <div class="mut" style="font-size:12px;margin-top:6px">Tavsiya: Zaryadlovchi, Sichqoncha, Sumka</div></div>`}
+function accAdd(){const v=accn.value.trim().replace(/\s+/g,' ');if(!v)return;if(accs().some(a=>a.toLowerCase()===v.toLowerCase())){toast('⚠ Bu ro‘yxatda bor');return}S.accs=[...accs(),v];save();render();toast('✔ '+v+' qo‘shildi')}
+function accDel(k){S.accs=accs().filter((_,i)=>i!==k);save();render()}
+
+/* ================= TELEGRAM: kuzatuvchilar (direktor) ================= */
+let tgInv=null;
+function tgViewers(c){const V=c.viewers||[];
+ return`<div class="tgv"><b>👔 Direktor va kuzatuvchilar</b><p class="mut" style="margin:4px 0 10px;font-size:13px">Ular botda holatni ko‘radi: <i>Holat, Hozir berilgan, Qaytmaganlar, Ta’mir, Kutubxona, Bugungi hisobot</i>, noutbuk/xodim qidiruvi. Faqat ko‘rish — hech narsani o‘zgartira olmaydi, zaxira fayli ularga yuborilmaydi.</p>
+ ${V.map(v=>`<div class="tgvr"><span class="av sm">${esc(ini(v.name))}</span><div style="flex:1;min-width:0"><b>${esc(v.name)}</b> <span class="rl">${esc(v.role||'Kuzatuvchi')}</span><div class="mut" style="font-size:12px">${fd(v.since)} dan</div></div><label style="margin:0;font-size:12.5px"><input type="checkbox" ${v.daily?'checked':''} onchange="tgV('${esc(v.id)}',{daily:this.checked})"> <span>kunlik hisobot</span></label><button class="btn ghost sm" style="color:var(--er)" onclick="tgVdel('${esc(v.id)}','${esc(v.name).replace(/'/g,'’')}')">Uzish</button></div>`).join('')}
+ <div class="row" style="margin:10px 0 0;flex-wrap:nowrap"><select id="tgr" style="flex:1;min-width:0"><option>Direktor</option><option>Direktor o‘rinbosari</option><option>Kuzatuvchi</option></select><button class="btn" onclick="tgInvite()">Taklif havolasi</button></div>
+ <div id="tginv">${tgInv?tgInvBox():''}</div></div>`}
+function tgInvBox(){const k=tgInv;if(!k.link)return`<p class="auto" style="margin-top:10px">⚠ Bot nomi aniqlanmadi. Bir daqiqadan keyin qayta bosing.</p>`;
+ return`<div class="tginvb"><div class="qrc" style="margin:0;width:110px;flex:none"><div data-q="${esc(k.link)}"></div></div><div style="min-width:0"><b>Taklif havolasi tayyor</b><div class="m" style="word-break:break-all;font-size:12px;margin:4px 0">${esc(k.link)}</div><div class="mut" style="font-size:12px;margin-bottom:8px">Direktor telefonida havolani ochadi yoki QR’ni skaner qiladi → <b>Start</b>. Havola 7 kun amal qiladi va bir marta ishlaydi.</div>
+ <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" onclick="navigator.clipboard&&navigator.clipboard.writeText('${esc(k.link)}').then(()=>toast('✔ Havola nusxalandi'))">Nusxalash</button>${navigator.share?`<button class="btn ghost sm" onclick="navigator.share({title:'IT Live bot',text:'IT Live nazorat botiga ulanish',url:'${esc(k.link)}'}).catch(()=>{})">Yuborish</button>`:''}</div></div></div>`}
+async function tgInvite(){try{tgInv=await api('POST','/api/tg/invite',{role:tgr.value});document.getElementById('tginv').innerHTML=tgInvBox();setTimeout(fillQR,0);tgVPoll()}catch(e){toast('⚠ '+e.message)}}
+let tgVT=0;function tgVPoll(){clearTimeout(tgVT);const n0=(tgS.viewers||[]).length;let k=0;const go=async()=>{if(tab!=='set'||++k>60)return;try{const j=await api('GET','/api/tg');if((j.viewers||[]).length>n0){tgS=j;tgInv=null;const c=document.getElementById('tgc');if(c)c.innerHTML=tgCard();toast('✔ '+j.viewers[j.viewers.length-1].name+' botga ulandi');return}}catch(e){}tgVT=setTimeout(go,5000)};tgVT=setTimeout(go,5000)}
+async function tgV(id,o){try{tgS=await api('POST','/api/tg/viewer',{id,...o});toast('✔ Saqlandi')}catch(e){toast('⚠ '+e.message)}}
+async function tgVdel(id,name){if(!(await ask(name+' botdan uzilsinmi?',{sub:'U endi botda ma’lumot ko‘ra olmaydi.',ok:'Uzish',danger:1})))return;try{tgS=await api('POST','/api/tg/viewer',{id,del:1});tgc.innerHTML=tgCard();toast('✔ Uzildi')}catch(e){toast('⚠ '+e.message)}}
 function exp(){dlRaw('noutbuk-zaxira-'+today()+'.json',JSON.stringify(S))}
 function imp(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.laptops)throw 0;d.loans=d.loans||[];d.hist=d.hist||[];d.repairs=d.repairs||[];d.reports=d.reports||[];d.persons=d.persons||[];d.names=d.names||{t1:'1-o‘qituvchi',t2:'2-o‘qituvchi'};S=d;migResp();fixLaptops();save();render();toast('✔ Zaxira yuklandi')}catch(e){toast('⚠ Fayl noto‘g‘ri')}};r.readAsText(f)}
 

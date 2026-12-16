@@ -207,26 +207,132 @@ async function tgBackup(why) {
 function remindText() {
   const nb = mem.nb ? mem.nb.data : {}, lib = mem.lib ? mem.lib.data : {}, d = local().day;
   const open = (nb.loans || []).filter(l => !l.back), late = (lib.loans || []).filter(l => !l.bdate && l.due && l.due < d);
-  if (!open.length && !late.length) return '';
+  const ms = missOpen();
+  if (!open.length && !late.length && !ms.length) return '';
   let t = `🔔 <b>IT Live — kun yakuni (${fdd(d)})</b>\n`;
   if (open.length) { t += `\n💻 <b>Qaytarilmagan noutbuklar: ${open.length} ta</b>\n` + open.slice(0, 40).map(l => `• ${H(l.id)} — ${H(l.person)} (${l.date === d ? 'bugun ' + H(l.t) : fdd(l.date)})`).join('\n') + (open.length > 40 ? `\n… yana ${open.length - 40} ta` : ''); }
   if (late.length) { t += `\n\n📚 <b>Muddati o'tgan kitoblar: ${late.length} ta</b>\n` + late.slice(0, 40).map(l => `• ${H(l.code)} «${H(l.title)}» — ${H(l.person)} (muddat ${fdd(l.due)})`).join('\n') + (late.length > 40 ? `\n… yana ${late.length - 40} ta` : ''); }
+  if (ms.length) { t += `\n\n🔌 <b>Aksessuari qaytmagan: ${ms.length} ta</b>\n` + ms.slice(0, 40).map(l => `• ${H(l.id)} — ${H(l.person)}: ${H(l.miss.join(', '))}`).join('\n'); }
   return t;
 }
 let tgBusy = false;
 async function tgTick() {                       // har daqiqada va har so'rovda: vaqti kelgan, bugun yuborilmagan ishni bajaradi (uyqudan keyin ham yetkazadi)
   let c = tgCfg(); if (tgBusy || !c.token) return; tgBusy = true;
-  if (!c.chat) { try { await tgLink(); } catch (e) { console.error('Telegram (ulash):', e.message); } tgBusy = false; return; }
+  if (pubUrl()) { try { await tgEnsure(); } catch (e) { console.error('Telegram (webhook):', e.message); } }
+  if (!c.chat) { if (!hookSig) { try { await tgLink(); } catch (e) { console.error('Telegram (ulash):', e.message); } } tgBusy = false; return; }
   const L = local();
   try {
     const last = c.last || {}; let ch = false;
-    if (c.remind !== false && L.hm >= (c.rtime || '17:30') && last.remind !== L.day && L.wd !== 0) { const t = remindText(); if (t) await tgSend(t); last.remind = L.day; ch = true; }
+    if (c.remind !== false && L.hm >= (c.rtime || '17:30') && last.remind !== L.day && L.wd !== 0) { const t = remindText(); if (t) { await tgSend(t); for (const v of (c.viewers || []).filter(v => v.daily !== false)) await tgTo(v.id, t, KB).catch(e => console.error('Telegram (kuzatuvchi):', e.message)); } last.remind = L.day; ch = true; }
     if (c.backup !== false && L.hm >= (c.btime || '21:00') && last.backup !== L.day) { await tgBackup('auto'); last.backup = L.day; ch = true; }
     if (ch) { const raw = { ...tgRaw(), last }; delete raw.err; await tgSave(raw); }
   } catch (e) { const raw = { ...tgRaw(), err: new Date(Date.now() + TZ).toISOString().slice(0, 16).replace('T', ' ') + ' — ' + e.message }; mem._tg = { ver: (mem._tg ? mem._tg.ver : 0) + 1, data: raw }; console.error('Telegram:', e.message); }
   finally { tgBusy = false; }
 }
-const tgPub = () => { const c = tgCfg(); return { set: !!(c.token && c.chat), hasTok: !!c.token, env: !!c.envTok, token: c.token ? c.token.slice(0, 6) + '…' + c.token.slice(-4) : '', chat: c.chat || '', chatName: c.chatName || '', backup: c.backup !== false, remind: c.remind !== false, rtime: c.rtime || '17:30', btime: c.btime || '21:00', last: c.last || {}, err: c.err || '' }; };
+const tgPub = () => { const c = tgCfg(); return { set: !!(c.token && c.chat), hasTok: !!c.token, env: !!c.envTok, token: c.token ? c.token.slice(0, 6) + '…' + c.token.slice(-4) : '', chat: c.chat || '', chatName: c.chatName || '', viewers: (c.viewers || []).map(v => ({ id: v.id, name: v.name, role: v.role, since: v.since, daily: v.daily !== false })), bot: c.botUser || '', hook: !!hookSig, backup: c.backup !== false, remind: c.remind !== false, rtime: c.rtime || '17:30', btime: c.btime || '21:00', last: c.last || {}, err: c.err || '' }; };
+
+
+/* ======================= TELEGRAM BOT: direktor va admin uchun buyruqlar (webhook) =======================
+   Webhook: Telegram har bir xabarni serverga o'zi yuboradi — bepul tarifda uxlab qolgan server ham uyg'onadi.
+   Ruxsat: egasi (admin chati) + taklif havolasi orqali qo'shilgan kuzatuvchilar (masalan, direktor). Faqat o'qish. */
+const pubUrl = () => (process.env.PUBLIC_URL || process.env.RENDER_EXTERNAL_URL || tgRaw().url || '').replace(/\/+$/, '');
+const tgAuth = id => { const c = tgCfg(); id = String(id); return id === String(c.chat) ? 'owner' : (c.viewers || []).some(v => String(v.id) === id) ? 'viewer' : ''; };
+const KB = { keyboard: [[{ text: '📊 Holat' }, { text: '💻 Hozir berilgan' }], [{ text: '⚠️ Qaytmaganlar' }, { text: '🔧 Ta’mir' }], [{ text: '📚 Kutubxona' }, { text: '📅 Bugungi hisobot' }], [{ text: '❓ Yordam' }]], resize_keyboard: true, is_persistent: true };
+const tgTo = (chat, text, kb) => tgCall('sendMessage', { chat_id: chat, text, parse_mode: 'HTML', disable_web_page_preview: true, ...(kb ? { reply_markup: kb } : {}) });
+let hookSig = '';
+async function tgEnsure(force) {                // webhook va buyruqlar menyusini o'rnatadi (o'zgarganda bir marta)
+  const c = tgCfg(), url = pubUrl(); if (!c.token || !url) return false;
+  const raw = { ...tgRaw() }; if (!raw.hookSecret) { raw.hookSecret = crypto.randomBytes(16).toString('hex'); await tgSave(raw); }
+  const sig = c.token + '|' + url + '|' + raw.hookSecret; if (!force && hookSig === sig) return true;
+  await tgCall('setWebhook', { url: url + '/api/tg/hook', secret_token: raw.hookSecret, allowed_updates: ['message'] });
+  try { await tgCall('setMyCommands', { commands: [['holat', 'Umumiy holat'], ['berilgan', 'Hozir xonadan berilgan noutbuklar'], ['qaytmagan', 'Qaytarilmagan noutbuk va aksessuarlar'], ['tamir', 'Ta’mirdagi noutbuklar'], ['kutubxona', 'Kutubxona holati'], ['bugun', 'Bugungi hisobot'], ['yordam', 'Buyruqlar ro‘yxati']].map(([command, description]) => ({ command, description })) });
+    const me = await tgCall('getMe', {}); if (me && me.username) { const r2 = { ...tgRaw(), botUser: me.username }; await tgSave(r2); } } catch (e) { }
+  hookSig = sig; console.log('Telegram: webhook o‘rnatildi →', url + '/api/tg/hook'); return true;
+}
+/* ---- matnlar ---- */
+const D = () => mem.nb ? mem.nb.data : { laptops: [], loans: [] }, LB = () => mem.lib ? mem.lib.data : { books: [], loans: [] };
+const pRole = n => { const p = (D().persons || []).find(p => p.name === n); return p && p.role ? p.role : ''; };
+const who2 = (n, r) => H(n) + ((r || pRole(n)) ? ' <i>(' + H(r || pRole(n)) + ')</i>' : '');
+const hm = ms => { const m = Math.max(0, Math.round(ms / 6e4)); return m >= 60 ? Math.floor(m / 60) + ' soat ' + (m % 60) + ' daq' : m + ' daq'; };
+const since = l => { const t = Date.parse(l.date + 'T' + (l.t || '00:00') + ':00+05:00'); return isNaN(t) ? '' : hm(Date.now() - t); };
+const inRep = id => (D().repairs || []).some(r => r.id === id && !r.back);
+const missOpen = () => (D().loans || []).filter(l => (l.miss || []).length && !l.missOk);
+function bHolat() {
+  const d = D(), L = local(), day = L.day, R = (d.laptops || []).filter(x => x.group === 'room'), out = (d.loans || []).filter(l => !l.back);
+  const rep = R.filter(x => inRep(x.id)).length, asg = (d.laptops || []).filter(x => x.group !== 'room' && x.holder), ppl = new Set(asg.map(x => x.holder)).size;
+  const gToday = (d.loans || []).filter(l => l.date === day).length, bToday = (d.loans || []).filter(l => l.back && (l.bdate || l.date) === day).length, late = out.filter(l => l.date < day).length;
+  const lb = LB(), lo = (lb.loans || []).filter(l => !l.bdate), ll = lo.filter(l => l.due && l.due < day).length, ms = missOpen().length;
+  return `📊 <b>IT Live — umumiy holat</b>\n<i>${fdd(day)}, ${L.hm}</i>\n\n💻 <b>Noutbuklar: ${(d.laptops || []).length} ta</b>\n• Xonada: ${R.length - out.length - rep} ta mavjud\n• Hozir berilgan: <b>${out.length}</b> ta${out.length ? ' → /berilgan' : ''}\n• Ta’mirda: ${rep} ta\n• Xodimlarga biriktirilgan: ${asg.length} ta (${ppl} xodim)\n\n📅 <b>Bugun:</b> berildi ${gToday} · qaytdi ${bToday}\n` +
+    (late || ms ? `\n⚠️ <b>Diqqat:</b>${late ? `\n• Oldingi kunlardan qaytmagan: <b>${late}</b> ta` : ''}${ms ? `\n• Aksessuari qaytmagan: <b>${ms}</b> ta` : ''} → /qaytmagan\n` : '\n✅ Muammo yo‘q\n') +
+    `\n📚 <b>Kutubxona:</b> ${(lb.books || []).length} kitob · o‘quvchida ${lo.length}${ll ? ` · muddati o‘tgan <b>${ll}</b>` : ''}`;
+}
+function bOut() { const out = (D().loans || []).filter(l => !l.back).sort((a, b) => (a.date + a.t).localeCompare(b.date + b.t)), day = local().day;
+  if (!out.length) return '✅ Hozir xonadan berilgan noutbuk yo‘q — hammasi joyida.';
+  return `💻 <b>Hozir berilgan: ${out.length} ta</b>\n\n` + out.slice(0, 60).map(l => `• <b>${H(l.id)}</b> — ${who2(l.person, l.role)}\n   ${l.date === day ? 'bugun ' + H(l.t) : fdd(l.date) + ' ' + H(l.t)} dan · ${since(l)}${l.purpose ? ' · ' + H(l.purpose) : ''}`).join('\n'); }
+function bLate() { const day = local().day, late = (D().loans || []).filter(l => !l.back && l.date < day), ms = missOpen();
+  if (!late.length && !ms.length) return '✅ Qaytarilmagan noutbuk va yo‘qolgan aksessuar yo‘q.';
+  let t = '⚠️ <b>Nazorat talab qiladi</b>\n';
+  if (late.length) t += `\n💻 <b>Oldingi kunlardan qaytmagan: ${late.length} ta</b>\n` + late.map(l => `• <b>${H(l.id)}</b> — ${who2(l.person, l.role)} · ${fdd(l.date)} dan`).join('\n');
+  if (ms.length) t += `\n\n🔌 <b>Aksessuari qaytmagan: ${ms.length} ta</b>\n` + ms.map(l => `• <b>${H(l.id)}</b> — ${who2(l.person, l.role)}: ${H(l.miss.join(', '))} (${fdd(l.bdate || l.date)})`).join('\n');
+  return t; }
+function bRep() { const R = (D().repairs || []).filter(r => !r.back); if (!R.length) return '✅ Ta’mirda noutbuk yo‘q.';
+  return `🔧 <b>Ta’mirda: ${R.length} ta</b>\n\n` + R.map(r => `• <b>${H(r.id)}</b> — ${H(r.issue)}\n   ${fdd(r.sent)} dan`).join('\n'); }
+function bLib() { const lb = LB(), day = local().day, lo = (lb.loans || []).filter(l => !l.bdate), late = lo.filter(l => l.due && l.due < day);
+  let t = `📚 <b>Kutubxona</b>\n\n• Kitoblar: ${(lb.books || []).length} ta\n• Javonda: ${(lb.books || []).length - lo.length} ta\n• O‘quvchilarda: ${lo.length} ta\n• Bugun berildi: ${(lb.loans || []).filter(l => l.date === day).length} · qaytdi: ${(lb.loans || []).filter(l => l.bdate === day).length}`;
+  if (late.length) t += `\n\n⏰ <b>Muddati o‘tgan: ${late.length} ta</b>\n` + late.slice(0, 40).map(l => `• ${H(l.code)} «${H(l.title)}» — ${H(l.person)} (muddat ${fdd(l.due)})`).join('\n');
+  return t; }
+function bToday() { const d = D(), day = local().day, E = [];
+  (d.loans || []).forEach(l => { if (l.date === day) E.push([l.t, '⬆️', l, '']); if (l.back && (l.bdate || l.date) === day) E.push([l.back, '⬇️', l, (l.miss || []).length ? ' ⚠️ ' + l.miss.join(', ') + ' yo‘q' : '']); });
+  E.sort((a, b) => String(a[0]).localeCompare(String(b[0])));
+  if (!E.length) return `📅 <b>${fdd(day)}</b>\nBugun hali harakat bo‘lmadi.`;
+  return `📅 <b>Bugungi hisobot — ${fdd(day)}</b>\nBerildi: ${E.filter(e => e[1] === '⬆️').length} · Qaytdi: ${E.filter(e => e[1] === '⬇️').length}\n\n` + E.slice(-60).map(e => `${H(e[0])} ${e[1]} <b>${H(e[2].id)}</b> — ${who2(e[2].person, e[2].role)}${H(e[3])}`).join('\n'); }
+function bNP(n) { const id = 'NP ' + String(n).padStart(2, '0'), d = D(), x = (d.laptops || []).find(l => l.id === id); if (!x) return `❓ ${id} topilmadi.`;
+  const o = (d.loans || []).find(l => l.id === id && !l.back), H5 = (d.loans || []).filter(l => l.id === id).slice(-5).reverse();
+  const where = x.group === 'room' ? (o ? `🟡 Berilgan: ${who2(o.person, o.role)}, ${o.date === local().day ? 'bugun ' + H(o.t) : fdd(o.date)} dan` : inRep(id) ? '🔧 Ta’mirda' : '🟢 Xonada') : (x.holder ? `👤 Biriktirilgan: ${who2(x.holder)}` : '⚪ Hech kimga biriktirilmagan');
+  return `💻 <b>${id}</b>\n${H(x.model || 'Model kiritilmagan')}${x.sn ? ' · S/N ' + H(x.sn) : ''}\nHolati: ${H(x.cond || '—')}\n${where}` + (H5.length ? `\n\n<b>So‘nggi harakatlar:</b>\n` + H5.map(l => `• ${fdd(l.date)} ${H(l.t)}→${H(l.back || '—')} ${who2(l.person, l.role)}`).join('\n') : ''); }
+function bBook(n) { const code = 'K' + String(n).padStart(3, '0'), lb = LB(), b = (lb.books || []).find(k => k.code === code); if (!b) return `❓ ${code} topilmadi.`;
+  const o = (lb.loans || []).find(l => l.code === code && !l.bdate);
+  return `📖 <b>${code}</b> — «${H(b.title)}»\n${H(b.author || '')}\n${o ? `🟡 O‘quvchida: ${H(o.person)}, ${fdd(o.date)} dan${o.due ? ' · muddat ' + fdd(o.due) : ''}` : '🟢 Javonda'}`; }
+function bPerson(q) { const d = D(), lq = q.toLowerCase(), P = (d.persons || []).filter(p => p.name.toLowerCase().includes(lq)).slice(0, 5);
+  if (!P.length) return null;
+  return P.map(p => { const a = (d.laptops || []).filter(x => x.holder === p.name && x.group !== 'room').map(x => x.id), o = (d.loans || []).filter(l => !l.back && l.person === p.name);
+    return `👤 <b>${H(p.name)}</b>${p.role ? ' — ' + H(p.role) : ''}${p.dept ? '\n' + H(p.dept) : ''}\nBiriktirilgan: ${a.length ? a.join(', ') : '—'}\nHozir xonadan olgan: ${o.length ? o.map(l => l.id + ' (' + (l.date === local().day ? 'bugun ' + l.t : fdd(l.date)) + ')').join(', ') : '—'}`; }).join('\n\n'); }
+const HELP = `🤖 <b>IT Live boti</b> — noutbuk va kutubxona nazorati\n\n/holat — umumiy holat\n/berilgan — hozir xonadan berilganlar\n/qaytmagan — qaytmagan noutbuk va aksessuarlar\n/tamir — ta’mirdagilar\n/kutubxona — kitoblar holati\n/bugun — bugungi hisobot\n\n🔎 Qidirish: noutbuk raqami (<code>NP 05</code> yoki <code>5</code>), kitob kodi (<code>K004</code>) yoki xodim ismi (<code>Pardayev</code>).`;
+async function tgHandle(m) {
+  const chat = m.chat && m.chat.id; if (!chat) return; const text = String(m.text || '').trim(), c = tgCfg();
+  const st = /^\/start(?:@\w+)?\s*(\S*)/i.exec(text);
+  if (st) {
+    const code = st[1]; const raw = { ...tgRaw() }, inv = (raw.invites || {})[code];
+    if (code && inv && inv.exp > Date.now() && !tgAuth(chat)) {
+      const name = m.chat.title || [m.chat.first_name, m.chat.last_name].filter(Boolean).join(' ') || m.chat.username || String(chat);
+      raw.viewers = [...(raw.viewers || []).filter(v => String(v.id) !== String(chat)), { id: String(chat), name, role: inv.role || 'Kuzatuvchi', since: local().day, daily: true }];
+      delete raw.invites[code]; await tgSave(raw);
+      await tgTo(chat, `✅ <b>Xush kelibsiz, ${H(name)}!</b>\nSiz IT Live botiga <b>${H(inv.role || 'kuzatuvchi')}</b> sifatida ulandingiz. Har kuni kun yakuni hisoboti keladi, istalgan vaqtda pastdagi tugmalar orqali holatni ko‘rasiz.`, KB);
+      if (c.chat) await tgTo(c.chat, `👤 ${H(name)} botga <b>${H(inv.role || 'kuzatuvchi')}</b> sifatida ulandi.`).catch(() => {});
+      return tgTo(chat, bHolat(), KB);
+    }
+    if (!c.chat) { raw.chat = String(chat); raw.chatName = m.chat.title || [m.chat.first_name, m.chat.last_name].filter(Boolean).join(' ') || String(chat); await tgSave(raw); console.log('Telegram: chat ulandi', chat);
+      return tgTo(chat, '✅ <b>IT Live ulandi!</b> Siz — administrator. Bu chatga kunlik to‘liq zaxira va kun yakuni eslatmasi keladi.\n\n' + HELP, KB); }
+    if (tgAuth(chat)) return tgTo(chat, HELP, KB);
+    return tgTo(chat, code ? '⛔ Taklif havolasi eskirgan yoki ishlatilgan. Administratordan yangisini so‘rang.' : '⛔ Bu bot yopiq. Ulanish uchun administrator bergan taklif havolasini oching.');
+  }
+  if (!tgAuth(chat)) return tgTo(chat, '⛔ Ruxsat yo‘q. Administrator bergan taklif havolasi orqali ulaning.');
+  const t = text.replace(/^\//, '').replace(/@\w+$/, '').toLowerCase(), has = (...k) => k.some(x => t === x || t.includes(x));
+  let out;
+  if (has('holat', '📊')) out = bHolat();
+  else if (has('berilgan', '💻')) out = bOut();
+  else if (has('qaytmagan', '⚠')) out = bLate();
+  else if (has('tamir', 'ta’mir', "ta'mir", '🔧')) out = bRep();
+  else if (has('kutubxona', '📚')) out = bLib();
+  else if (has('bugun', 'hisobot', '📅')) out = bToday();
+  else if (has('yordam', 'help', '❓', 'menu')) out = HELP;
+  else { let mm;
+    if ((mm = /^(?:np)?\s*-?\s*(\d{1,3})$/i.exec(t))) out = bNP(+mm[1]);
+    else if ((mm = /^(?:kt|k)\s*-?\s*(\d{1,4})$/i.exec(t))) out = bBook(+mm[1]);
+    else if (t.length >= 3) out = bPerson(text) || `🔎 “${H(text)}” bo‘yicha hech narsa topilmadi.\n\n` + HELP;
+    else out = HELP; }
+  return tgTo(chat, out, KB);
+}
 
 /* ---------- Ochiq katalog (loginsiz). O'quvchi ismlari HECH QACHON chiqmaydi ---------- */
 let pub = { key: '', t: 0, body: '' };
@@ -282,7 +388,13 @@ async function api(req, res, url) {
     return send(res, 401, { error: 'Login yoki parol noto‘g‘ri' });
   }
   if (p === '/api/logout' && req.method === 'POST') return send(res, 200, { ok: 1 }, { 'Set-Cookie': 'sid=; HttpOnly; Path=/; Max-Age=0' });
+  if (p === '/api/tg/hook' && req.method === 'POST') {           // Telegram'dan keladi (sessiyasiz, maxfiy sarlavha bilan)
+    const c = tgCfg(); if (!c.hookSecret || req.headers['x-telegram-bot-api-secret-token'] !== c.hookSecret) return send(res, 403, { error: 'no' });
+    const b = await body(req).catch(() => ({})); send(res, 200, { ok: 1 });
+    if (b && b.message) tgHandle(b.message).catch(e => console.error('Telegram bot:', e.message)); return;
+  }
   const u = who(req);
+  if (u && !tgRaw().url && /^https$/.test(req.headers['x-forwarded-proto'] || '') && req.headers.host && !/localhost|127\./.test(req.headers.host)) { const r0 = { ...tgRaw(), url: 'https://' + req.headers.host }; tgSave(r0).then(() => tgEnsure().catch(e => console.error('Telegram:', e.message))); }
   if (p === '/api/me') return u ? send(res, 200, { u, t: Date.now() }) : send(res, 401, { error: 'login' });
   if (!u) return send(res, 401, { error: 'login' });
   if (p === '/api/password' && req.method === 'POST') {
@@ -303,7 +415,18 @@ async function api(req, res, url) {
     for (const k of ['backup', 'remind']) if (b[k] !== undefined) c[k] = !!b[k];
     for (const k of ['rtime', 'btime']) if (/^\d\d:\d\d$/.test(b[k] || '')) c[k] = b[k];
     if (b.chat !== undefined && c.chat !== tgRaw().chat) delete c.chatName;
-    await tgSave(c); return send(res, 200, tgPub());
+    await tgSave(c); try { await tgEnsure(true); } catch (e) { }
+    return send(res, 200, tgPub());
+  }
+  if (p === '/api/tg/invite' && req.method === 'POST') {
+    const b = await body(req), raw = { ...tgRaw() }, code = crypto.randomBytes(9).toString('base64url'); raw.invites = Object.fromEntries(Object.entries(raw.invites || {}).filter(([, v]) => v.exp > Date.now()));
+    raw.invites[code] = { exp: Date.now() + 7 * 864e5, role: String(b.role || 'Direktor').slice(0, 40) }; await tgSave(raw);
+    try { await tgEnsure(); } catch (e) {}
+    const bu = tgRaw().botUser; return send(res, 200, { code, link: bu ? `https://t.me/${bu}?start=${code}` : '', bot: bu || '', exp: raw.invites[code].exp });
+  }
+  if (p === '/api/tg/viewer' && req.method === 'POST') {
+    const b = await body(req), raw = { ...tgRaw() }; raw.viewers = (raw.viewers || []).map(v => String(v.id) === String(b.id) ? { ...v, daily: b.daily === undefined ? v.daily : !!b.daily } : v).filter(v => !(b.del && String(v.id) === String(b.id)));
+    await tgSave(raw); return send(res, 200, tgPub());
   }
   if (p === '/api/tg/link' && req.method === 'POST') {
     try { const h = await tgLink(); return send(res, 200, { linked: !!h, ...tgPub() }); } catch (e) { return send(res, 400, { error: e.message }); }
@@ -396,4 +519,4 @@ if (cli === '--import' || cli === '--export' || cli === '--verify') {
     process.exit(0);
   }).catch(e => { console.error('Xato:', e.message); process.exit(1); });
 } else
-storeInit().then(autoImport).then(() => { authInit(); setTimeout(snapDaily, 5000); setInterval(snapDaily, 3600e3); setTimeout(tgTick, 15000); setInterval(tgTick, 60e3); server.listen(PORT, () => console.log('IT Live: http://localhost:' + PORT)); }).catch(e => { console.error('Boshlanmadi:', e); process.exit(1); });
+storeInit().then(autoImport).then(() => { authInit(); setTimeout(snapDaily, 5000); setInterval(snapDaily, 3600e3); setTimeout(tgTick, 8000); setInterval(tgTick, 60e3); server.listen(PORT, () => console.log('IT Live: http://localhost:' + PORT)); }).catch(e => { console.error('Boshlanmadi:', e); process.exit(1); });
