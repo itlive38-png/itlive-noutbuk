@@ -105,6 +105,42 @@ function snapDaily() {
   mem.bak = { ver: (mem.bak ? mem.bak.ver : 0) + 1, data: b }; persist('bak');
 }
 
+
+/* ---------- Ko'chirish: bitta fayl bilan eksport / import (boshqa serverga o'tish uchun) ---------- */
+const counts = (nb, lib) => ({ noutbuklar: nb ? (nb.laptops || []).length : 0, berishlar: nb ? (nb.loans || []).length : 0, xodimlar: nb ? (nb.persons || []).length : 0, tamir: nb ? (nb.repairs || []).length : 0, hisobotlar: nb ? (nb.reports || []).length : 0, jurnal: nb ? (nb.hist || []).length : 0, kitoblar: lib ? (lib.books || []).length : 0, kitob_berishlar: lib ? (lib.loans || []).length : 0 });
+function exportAll(host) {
+  const nb = mem.nb ? mem.nb.data : null, lib = mem.lib ? mem.lib.data : null;
+  return { app: 'itlive', format: 1, exported: new Date().toISOString(), from: host || '', counts: counts(nb, lib), nb, lib };
+}
+// Har qanday zaxirani taniydi: to'liq ko'chirish fayli, faqat noutbuk (S), faqat kutubxona (LIB), kunlik server zaxirasi {nb,lib}
+function parseImport(x) {
+  if (!x || typeof x !== 'object') return null;
+  if (x.app === 'itlive' || ('nb' in x && 'lib' in x)) return { nb: KEYS.nb(x.nb) ? x.nb : null, lib: KEYS.lib(x.lib) ? x.lib : null };
+  if (KEYS.nb(x)) return { nb: x, lib: null };
+  if (KEYS.lib(x)) return { nb: null, lib: x };
+  return null;
+}
+async function importAll(p, who) {
+  // tiklashdan oldingi holat kunlik zaxiralar ro'yxatiga "oldin" belgisi bilan saqlanadi — xato bo'lsa qaytarish mumkin
+  if (mem.nb || mem.lib) { const b = mem.bak ? mem.bak.data : {}; b[new Date().toISOString().slice(0, 10) + '-oldin'] = { nb: mem.nb ? mem.nb.data : null, lib: mem.lib ? mem.lib.data : null };
+    Object.keys(b).sort().slice(0, -20).forEach(k => delete b[k]); mem.bak = { ver: (mem.bak ? mem.bak.ver : 0) + 1, data: b }; await persist('bak'); }
+  for (const k of ['nb', 'lib']) if (p[k]) { delete p[k].auth; mem[k] = { ver: (mem[k] ? mem[k].ver : 0) + 1, data: p[k] }; await persist(k); }
+  pub.key = ''; console.log('Import:', who, JSON.stringify(counts(p.nb, p.lib)));
+}
+
+/* Avtomatik import: ./import papkasidagi eng yangi .json zaxira — baza bo'sh bo'lsa (yoki IMPORT_FORCE=1) bir marta kiritiladi */
+async function autoImport() {
+  const dir = path.join(__dirname, 'import'); let files = [];
+  try { files = fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort(); } catch (e) { return; }
+  if (!files.length) return;
+  const f = files[files.length - 1], st = fs.statSync(path.join(dir, f)), sig = f + ':' + st.size;
+  if (mem._import && mem._import.data === sig) return;                       // shu fayl allaqachon kiritilgan
+  if (mem.nb && process.env.IMPORT_FORCE !== '1') { console.log('Avto-import o\'tkazib yuborildi: bazada ma\'lumot bor (' + f + '). Majburlash: IMPORT_FORCE=1'); return; }
+  try { const x = parseImport(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))); if (!x || (!x.nb && !x.lib)) { console.error('Avto-import: ' + f + ' IT Live zaxirasi emas'); return; }
+    await importAll(x, 'avto-import'); mem._import = { ver: 1, data: sig }; await persist('_import'); console.log('Avto-import bajarildi: ' + f, JSON.stringify(counts(x.nb, x.lib)));
+  } catch (e) { console.error('Avto-import xatosi (' + f + '):', e.message); }
+}
+
 /* ---------- Ochiq katalog (loginsiz). O'quvchi ismlari HECH QACHON chiqmaydi ---------- */
 let pub = { key: '', t: 0, body: '' };
 const pubHits = new Map(); setInterval(() => pubHits.clear(), 60000).unref();
@@ -136,7 +172,7 @@ function resolveStatic(rel) {
 
 /* ---------- HTTP ---------- */
 const send = (res, code, obj, hdr) => { res.writeHead(code, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...hdr }); res.end(JSON.stringify(obj)); };
-const body = req => new Promise((ok, no) => { let n = 0, c = []; req.on('data', d => { n += d.length; if (n > 8e6) { no(new Error('big')); req.destroy(); } else c.push(d); }); req.on('end', () => { try { ok(JSON.parse(Buffer.concat(c).toString() || '{}')); } catch (e) { no(e); } }); });
+const body = (req, max = 8e6) => new Promise((ok, no) => { let n = 0, c = []; req.on('data', d => { n += d.length; if (n > max) { no(new Error('big')); req.destroy(); } else c.push(d); }); req.on('end', () => { try { ok(JSON.parse(Buffer.concat(c).toString() || '{}')); } catch (e) { no(e); } }); });
 
 async function api(req, res, url) {
   const ip = String(req.headers['x-forwarded-for'] || '').split(',').pop().trim() || req.socket.remoteAddress || '';
@@ -170,6 +206,18 @@ async function api(req, res, url) {
     if (np && np.length < 6) return send(res, 400, { error: 'Parol kamida 6 belgi' });
     mem.auth = { ver: mem.auth.ver + 1, data: np ? mkAuth(nu, np) : { ...a, u: nu } }; await persist('auth');
     return send(res, 200, { ok: 1 }, { 'Set-Cookie': mkCookie(nu, secure) });
+  }
+  if (p === '/api/export' && req.method === 'GET') {
+    const d = new Date().toISOString().slice(0, 10);
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Content-Disposition': `attachment; filename="itlive-kochirish-${d}.json"`, 'Cache-Control': 'no-store' });
+    return res.end(JSON.stringify(exportAll(req.headers.host)));
+  }
+  if (p === '/api/import' && req.method === 'POST') {
+    const b = await body(req, 40e6), x = parseImport(b && b.file);
+    if (!x || (!x.nb && !x.lib)) return send(res, 400, { error: 'Fayl IT Live zaxirasi emas yoki buzilgan' });
+    if (b.only === 'nb') x.lib = null; if (b.only === 'lib') x.nb = null;
+    await importAll(x, u);
+    return send(res, 200, { ok: 1, counts: counts(x.nb, x.lib), nb: mem.nb ? mem.nb.ver : 0, lib: mem.lib ? mem.lib.ver : 0 });
   }
   if (p === '/api/backups') return send(res, 200, { days: Object.keys(mem.bak ? mem.bak.data : {}).sort() });
   if (p === '/api/backup') {
@@ -211,4 +259,18 @@ const server = http.createServer(async (req, res) => {
     fs.createReadStream(f).pipe(res);
   } catch (e) { console.error(e.message); if (!res.headersSent) send(res, 500, { error: 'Server xatosi' }); }
 });
-storeInit().then(() => { authInit(); setTimeout(snapDaily, 5000); setInterval(snapDaily, 3600e3); server.listen(PORT, () => console.log('IT Live: http://localhost:' + PORT)); }).catch(e => { console.error('Boshlanmadi:', e); process.exit(1); });
+const cli = process.argv[2];
+if (cli === '--import' || cli === '--export' || cli === '--verify') {
+  storeInit().then(async () => {
+    const f = process.argv[3]; if (!f) throw new Error('Fayl nomini kiriting: node server.js ' + cli + ' zaxira.json');
+    if (cli === '--export') { fs.writeFileSync(f, JSON.stringify(exportAll('cli'))); console.log('Eksport tayyor:', f, JSON.stringify(exportAll().counts)); }
+    else if (cli === '--verify') { const x = parseImport(JSON.parse(fs.readFileSync(f, 'utf8'))); if (!x) throw new Error('Fayl IT Live zaxirasi emas');
+      const want = counts(x.nb, x.lib), have = counts(mem.nb && x.nb ? mem.nb.data : null, mem.lib && x.lib ? mem.lib.data : null); let ok = true;
+      console.log('Tekshiruv (fayl → baza):'); for (const k of Object.keys(want)) { const m = want[k] === have[k]; ok = ok && m; console.log((m ? '  ✔ ' : '  ✘ ') + k.padEnd(16) + String(want[k]).padStart(6) + ' → ' + have[k]); }
+      console.log(ok ? 'NATIJA: HAMMASI MOS — ma\'lumot aniq kiritilgan' : 'NATIJA: MOS EMAS — import qaytadan bajarilsin'); process.exit(ok ? 0 : 2); }
+    else { const x = parseImport(JSON.parse(fs.readFileSync(f, 'utf8'))); if (!x || (!x.nb && !x.lib)) throw new Error('Fayl IT Live zaxirasi emas');
+      await importAll(x, 'cli'); await chain; console.log('Import tugadi:', JSON.stringify(counts(x.nb, x.lib))); }
+    process.exit(0);
+  }).catch(e => { console.error('Xato:', e.message); process.exit(1); });
+} else
+storeInit().then(autoImport).then(() => { authInit(); setTimeout(snapDaily, 5000); setInterval(snapDaily, 3600e3); server.listen(PORT, () => console.log('IT Live: http://localhost:' + PORT)); }).catch(e => { console.error('Boshlanmadi:', e); process.exit(1); });

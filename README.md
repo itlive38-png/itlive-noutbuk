@@ -24,5 +24,8 @@ So'ng http://localhost:3000 . (Kamera faqat HTTPS yoki localhost'da ishlaydi.)
 
 Render'ga ulash: **RENDER.md** ni o'qing.
 
+## Zaxira va boshqa serverga ko'chirish
+Hamma ma'lumot bitta fayl bilan ko'chadi: **Sozlamalar → To'liq zaxira (.json)** → yangi serverda **Zaxiradan tiklash**. Terminaldan: `node server.js --export fayl.json` / `node server.js --import fayl.json`. Batafsil: **KOCHIRISH.md**.
+
 ## Fayllar tartibi
 Sayt fayllari faqat **public/** papkasida turadi (index.html, kitoblar.html, sw.js, manifestlar, ikonkalar). O'zgartirish kiritganda shu papkadagi faylni yangilang. Ildizdagi faqat server.js, package.json, render.yaml.
