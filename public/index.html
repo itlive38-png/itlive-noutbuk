@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!--build:2026120101-->
+<!--build:2026121601-->
 <html lang="uz">
 <head>
 <meta charset="utf-8">
@@ -127,7 +127,17 @@ body.lock #gate{display:grid}
 .gbox h1{margin:0;font-size:24px;letter-spacing:-.02em}.gbox p{margin:0 0 6px;color:var(--mut)}.gbox small{color:var(--mut);font-family:var(--mono);font-size:12px}
 .glogo{width:64px;height:64px;margin:0 auto;border-radius:16px;display:block;box-shadow:0 8px 20px rgba(9,105,218,.35)}
 .gbox .btn{padding:10px;font-size:14px}
-#ge{color:var(--er);min-height:20px;font-size:13px}.shake{animation:shake .4s}
+#ge{color:var(--er);min-height:20px;font-size:13px}
+#gwait{display:none;gap:6px;justify-items:center;padding:14px 0 6px}#gwait b{font-size:15px}#gwait small{color:var(--mut);font-family:inherit;font-size:13px;max-width:280px}
+body.booting #gwait{display:grid}body.booting #gu,body.booting #gp,body.booting #ge,body.booting #gbtn,body.booting #gh{display:none}
+.spin{width:26px;height:26px;border-radius:50%;border:3px solid color-mix(in srgb,var(--pri) 22%,transparent);border-top-color:var(--pri);animation:spin .8s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.wbar{width:100%;max-width:240px;height:4px;border-radius:4px;background:var(--hov);overflow:hidden;margin-top:6px;opacity:0;transition:opacity .3s}.wbar i{display:block;height:100%;width:0;background:var(--pri);border-radius:4px}
+body.slow .wbar{opacity:1}body.slow .wbar i{animation:wfill 45s cubic-bezier(.1,.6,.3,1) forwards}@keyframes wfill{to{width:94%}}
+#gbtn:disabled{opacity:.75;cursor:wait}#gbtn .spin{width:15px;height:15px;border-width:2px;border-color:rgba(255,255,255,.35);border-top-color:#fff;display:inline-block;vertical-align:-3px;margin-right:6px}
+#wake{position:fixed;left:50%;top:14px;z-index:120;display:flex;align-items:center;gap:12px;padding:11px 16px 11px 13px;border-radius:14px;background:var(--card);border:1px solid var(--bd);box-shadow:0 12px 34px rgba(1,4,9,.22);transform:translate(-50%,-140%);opacity:0;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),opacity .25s;pointer-events:none;width:max-content;max-width:calc(100vw - 24px)}#wake>span:last-child{min-width:0}
+#wake b{display:block;font-size:13.5px}#wake small{display:block;color:var(--mut);font-size:12px}#wake .spin{width:20px;height:20px}
+body.slow:not(.lock) #wake{transform:translate(-50%,0);opacity:1}.shake{animation:shake .4s}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 @keyframes up{from{opacity:0;transform:translateY(8px)}}
 @keyframes sheet{from{transform:translateY(40px);opacity:0}}
@@ -204,10 +214,10 @@ body.lock #bb{display:none!important}
 @media print{#bb{display:none!important}}
 </style>
 </head>
-<body class="lock">
+<body class="lock booting">
 <div id="gate"><div class="gbox" id="gbox"><img class="glogo" src="/icon-192.png?v=3" alt="IT Live"><h1>IT Live</h1><p>Noutbuk nazorati tizimiga kirish</p>
 <input id="gu" placeholder="Login" autocomplete="username" onkeydown="if(event.key==='Enter'){event.preventDefault();gp.focus()}"><input id="gp" type="password" placeholder="Parol" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
-<div id="ge"></div><button class="btn" onclick="doLogin()">Kirish →</button><small id="gh"></small></div></div>
+<div id="gwait"><span class="spin"></span><b id="gwt">Tekshirilmoqda…</b><small id="gws">Bir zum</small><div class="wbar"><i></i></div></div><div id="ge"></div><button class="btn" id="gbtn" onclick="doLogin()">Kirish →</button><small id="gh"></small></div></div>
 <header class="side">
  <div class="logo"><img class="mark" src="/icon-192.png?v=3" alt=""><div>IT Live<small>noutbuk · kutubxona</small></div></div>
  <nav id="nav"><div class="mh"><b>Bo‘limlar</b><button onclick="menuT(false)" aria-label="Yopish"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
@@ -234,7 +244,7 @@ body.lock #bb{display:none!important}
 </header>
 <main class="wrap" id="app"></main>
 <div id="bb"><button data-t="home"><svg viewBox="0 0 24 24" data-i="home"></svg>Bosh</button><button data-t="room"><svg viewBox="0 0 24 24" data-i="room"></svg>Xona</button><button class="fab" onclick="scanOpen(tab==='lib'?'lib':'nb')" aria-label="QR skaner"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></button><button data-t="lib"><svg viewBox="0 0 24 24" data-i="lib"></svg>Kitob</button><button id="mbtn" onclick="menuT()"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menyu</button></div><div id="mbg" onclick="menuT(false)"></div>
-<dialog id="dlg"></dialog><dialog id="ask"></dialog>
+<div id="wake" role="status" aria-live="polite"><span class="spin"></span><span><b>Server uyg‘onmoqda…</b><small>Odatda 30–50 soniya. Sahifani yopmang.</small></span></div><dialog id="dlg"></dialog><dialog id="ask"></dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
@@ -263,7 +273,20 @@ function track(){S.hist=S.hist||[];S.laptops.forEach(x=>{const c=lastC[x.id];if(
 function save(){track();S.ts=Date.now();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}push()}
 function push(){if(sess&&!applying)pushK('nb')}
 let sess=0,SV={nb:0,lib:0},busy={},dirty={},pushTm={};
-async function api(m,u,b){const r=await fetch(u,{method:m,headers:{'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined,credentials:'same-origin'});
+let slowN=0;
+function slowOn(){if(++slowN===1)document.body.classList.add('slow');const t=document.getElementById('gwt'),w=document.getElementById('gws');if(t){t.textContent='Server uyg‘onmoqda…';w.textContent='Bir muddat ishlatilmagani uchun server uxlagan edi. Odatda 30–50 soniya.'}}
+function slowOff(){if(--slowN<=0){slowN=0;document.body.classList.remove('slow')}}
+async function api(m,u,b){
+ const retry=m==='GET'||u==='/api/login',until=Date.now()+100e3;let slow=0,tm=setTimeout(()=>{slow=1;slowOn()},u==='/api/me'||u==='/api/login'?2500:6000),r;
+ try{
+  for(let n=0;;n++){
+   try{r=await fetch(u,{method:m,headers:{'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined,credentials:'same-origin',cache:'no-store'});
+    if(!(retry&&[502,503,504].includes(r.status)))break}
+   catch(e){if(!retry||!navigator.onLine)throw Object.assign(new Error('Server bilan aloqa yo‘q'),{net:1})}
+   if(Date.now()>until)throw Object.assign(new Error('Server javob bermayapti. Birozdan keyin qayta urinib ko‘ring'),{net:1});
+   if(!slow){clearTimeout(tm);slow=1;slowOn()}
+   await new Promise(ok=>setTimeout(ok,Math.min(1500*(n+1),6000)))}
+ }finally{clearTimeout(tm);if(slow)slowOff()}
  if(r.status===401&&u!=='/api/login'){sess=0;document.body.classList.add('lock');throw new Error('login')}
  const j=await r.json().catch(()=>({}));if(j&&j.t)OFF=j.t-Date.now();if(!r.ok)throw Object.assign(new Error(j.error||'xato'),{j});return j}
 const setCl=t=>{const e=document.getElementById('cl');if(e)e.textContent=t};
@@ -286,7 +309,7 @@ async function startSync(){sess=1;
 setInterval(()=>{if(sess&&!document.hidden){pull('nb');pull('lib')}},5000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&sess){pull('nb');pull('lib')}});
 window.addEventListener('online',()=>{['nb','lib'].forEach(k=>{dirty[k]=1;flush(k)})});
-async function boot(){try{const j=await api('GET','/api/me');me=j.u;document.body.classList.remove('lock');await startSync();hashGo()}catch(e){}}
+async function boot(){try{const j=await api('GET','/api/me');me=j.u;document.body.classList.remove('lock','booting');await startSync();hashGo()}catch(e){document.body.classList.remove('booting');if(e.net)ge.textContent=e.message+'. Internetni tekshirib, qayta kiring.'}}
 const inRepair=id=>(S.repairs||[]).some(r=>r.id===id&&!r.back);
 async function dlRaw(name,data){try{if(typeof claude!=='undefined'){const d=await claude.use('downloads');if(d){await d.save({filename:name,data});return}}}catch(e){}
  try{const u=URL.createObjectURL(new Blob([data],{type:'application/octet-stream'})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},1500)}catch(e){toast('Yuklab olish mavjud emas')}}
@@ -296,8 +319,8 @@ const LH=['NP','Kimga','Maqsad','Berildi','Qaytdi','Sana','Kiritgan'],lr=l=>[l.i
 function csvDay(){dl('hisobot-'+repDate+'.csv',[LH,...S.loans.filter(l=>l.date===repDate).map(lr)])}
 function csvMonth(){const m=repDate.slice(0,7);dl('oylik-'+m+'.csv',[LH,...S.loans.filter(l=>l.date.startsWith(m)).map(lr)])}
 function csvAll(){dl('noutbuklar.csv',[['NP','Model','Joylashuv','Kimda','Bo‘lim','Holat','Izoh'],...S.laptops.map(x=>[x.id,x.model,gname(x.group),x.holder,x.dept,x.cond,x.note])])}
-async function doLogin(){try{const j=await api('POST','/api/login',{u:gu.value.trim(),p:gp.value});ge.textContent='';gp.value='';me=j.u;document.body.classList.remove('lock');await startSync();hashGo()}
- catch(e){ge.textContent=(e.j&&e.j.error)||'Server bilan aloqa yo‘q';const g=document.getElementById('gbox');g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake')}}
+async function doLogin(){const bt=document.getElementById('gbtn');if(bt.disabled)return;if(!gu.value.trim()||!gp.value){ge.textContent='Login va parolni kiriting';return}bt.disabled=true;bt.innerHTML='<span class="spin"></span>Kirilmoqda…';ge.textContent='';try{const j=await api('POST','/api/login',{u:gu.value.trim(),p:gp.value});ge.textContent='';gp.value='';me=j.u;document.body.classList.remove('lock');await startSync();hashGo()}
+ catch(e){ge.textContent=(e.j&&e.j.error)||e.message||'Server bilan aloqa yo‘q';const g=document.getElementById('gbox');g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake')}finally{bt.disabled=false;bt.textContent='Kirish →'}}
 async function logout(){try{await api('POST','/api/logout')}catch(e){}gp.value='';sess=0;document.body.classList.add('lock')}
 async function saveAuth(){const u=a1.value.trim(),p=a2.value;if(u.length<3){toast('⚠ Login kamida 3 belgi bo‘lsin');return}
  if(p&&(p.length<6||p!==a3.value)){toast('⚠ Parol kamida 6 belgi va takrori bir xil bo‘lsin');return}

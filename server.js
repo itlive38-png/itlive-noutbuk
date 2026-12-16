@@ -50,9 +50,21 @@ function who(req) {
   const [b, s] = m[1].split('.'); if (!b || !s) return null;
   try { if (!crypto.timingSafeEqual(Buffer.from(s), Buffer.from(sign(b)))) return null; const o = JSON.parse(Buffer.from(b, 'base64url')); return o.exp > Date.now() && o.u === mem.auth.data.u && o.v === mem.auth.data.h.slice(0, 12) ? o.u : null; } catch (e) { return null; }
 }
-const fails = new Map();
-const locked = ip => (fails.get(ip) || { until: 0 }).until > Date.now();
-function fail(ip) { const f = fails.get(ip) || { n: 0, until: 0 }; if (++f.n >= 5) { f.until = Date.now() + 15000; f.n = 0; } fails.set(ip, f); }
+/* Parol taxminiga qarshi: har 5 xatodan keyin blok muddati ikki barobar oshadi (30 s → 1 → 2 → 4 … 30 daqiqagacha).
+   1 soat xatosiz o'tsa hisob nolga tushadi. Ko'p IP'dan hujum bo'lsa — har javob sekinlashtiriladi. */
+const fails = new Map(), recent = [];
+const lockLeft = ip => Math.max(0, ((fails.get(ip) || {}).until || 0) - Date.now());
+function fail(ip) {
+  const now = Date.now(), f = fails.get(ip) || { n: 0, lvl: 0, until: 0, last: 0 };
+  if (now - f.last > 3600e3) { f.n = 0; f.lvl = 0; }
+  f.last = now;
+  if (++f.n >= 5) { f.until = now + Math.min(30e3 * 2 ** f.lvl, 1800e3); f.lvl++; f.n = 0; }
+  fails.set(ip, f); recent.push(now);
+}
+const globalFails = () => { const t = Date.now() - 600e3; while (recent.length && recent[0] < t) recent.shift(); return recent.length; };
+setInterval(() => { const t = Date.now() - 3600e3; for (const [k, v] of fails) if (v.last < t && v.until < Date.now()) fails.delete(k); }, 600e3).unref();
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const human = ms => ms >= 60e3 ? Math.ceil(ms / 60e3) + ' daqiqa' : Math.ceil(ms / 1e3) + ' soniya';
 
 /* ---------- Ma'lumotni birlashtirish (ikki qurilma bir vaqtda yozsa yo'qolmasin) ---------- */
 function union(a, b, key, better) { const m = new Map(); [...(a || []), ...(b || [])].forEach(x => { const k = key(x), o = m.get(k); m.set(k, o ? better(o, x) : x); }); return [...m.values()]; }
@@ -129,10 +141,15 @@ async function api(req, res, url) {
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=15' }); return res.end(pubBooks());
   }
   if (p === '/api/login' && req.method === 'POST') {
-    if (locked(ip)) return send(res, 429, { error: 'Ko‘p urinish. 15 soniya kuting' });
+    const left = lockLeft(ip);
+    if (left) return send(res, 429, { error: 'Ko‘p noto‘g‘ri urinish. ' + human(left) + ' kuting', wait: Math.ceil(left / 1e3) });
     const b = await body(req), a = mem.auth.data;
+    if (globalFails() > 50) await wait(2000);
     if (String(b.u || '').trim() === a.u && okPw(a, String(b.p || ''))) { fails.delete(ip); return send(res, 200, { ok: 1, u: a.u, t: Date.now() }, { 'Set-Cookie': mkCookie(a.u, secure) }); }
-    fail(ip); return send(res, 401, { error: 'Login yoki parol noto‘g‘ri' });
+    fail(ip); await wait(600);
+    const now = lockLeft(ip);
+    if (now) { console.warn('Login bloklandi:', ip, human(now)); return send(res, 429, { error: 'Ko‘p noto‘g‘ri urinish. ' + human(now) + ' kuting', wait: Math.ceil(now / 1e3) }); }
+    return send(res, 401, { error: 'Login yoki parol noto‘g‘ri' });
   }
   if (p === '/api/logout' && req.method === 'POST') return send(res, 200, { ok: 1 }, { 'Set-Cookie': 'sid=; HttpOnly; Path=/; Max-Age=0' });
   const u = who(req);
@@ -176,6 +193,7 @@ async function api(req, res, url) {
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://x');
+    if ((req.headers['x-forwarded-proto'] || '') === 'https') res.setHeader('Strict-Transport-Security', 'max-age=15552000');
     if (url.pathname === '/healthz') { res.writeHead(200); return res.end('ok'); }
     if (url.pathname.startsWith('/api/')) return await api(req, res, url);
     const rel = url.pathname === '/' ? '/index.html' : url.pathname === '/kitoblar' ? '/kitoblar.html' : decodeURIComponent(url.pathname);
