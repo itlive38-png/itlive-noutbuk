@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!--build:2026121613-->
+<!--build:2026121614-->
 <html lang="uz">
 <head>
 <meta charset="utf-8">
@@ -435,7 +435,7 @@ const holdsOf=p=>[...S.loans.filter(l=>!l.back&&l.person===p.name).map(l=>l.id),
 const byName=(a,b)=>a[0].name.localeCompare(b[0].name);
 const numOf=id=>+String(id).replace(/\D/g,''),roomOk=id=>{const n=numOf(id),x=S&&S.laptops&&S.laptops.find(l=>l.id===id);return(n>=1&&n<=23&&n!==19)||!!(x&&(x.added||x.joined))},
  npId=n=>'NP '+String(n).padStart(2,'0'),
- roomRange=()=>{const A=S.laptops.filter(x=>(x.added||x.joined)&&x.group==='room').map(x=>x.id);return'NP 01–NP 23 (NP 19 dan tashqari)'+(A.length?(A.length<=3?', '+A.join(', '):' + '+A.length+' ta qo‘shimcha'):'')};
+ roomRange=()=>{const N=S.laptops.filter(x=>x.group==='room').map(x=>numOf(x.id)).sort((a,b)=>a-b),o=[];for(let i=0;i<N.length;){let j=i;while(j+1<N.length&&N[j+1]===N[j]+1)j++;o.push(j>i?npId(N[i])+'–'+npId(N[j]):npId(N[i]));i=j+1}return o.join(', ')||'—'};
 function fixLaptops(){let ch=false;
  if(!S.v3){S.laptops.forEach(x=>{if(x.group==='room'&&!roomOk(x.id)){x.group='emp';ch=true}});S.v3=1;ch=true}
  const sorted=S.laptops.slice().sort((a,b)=>numOf(a.id)-numOf(b.id));if(sorted.some((x,i)=>x!==S.laptops[i])){S.laptops=sorted;ch=true}
@@ -1195,6 +1195,6 @@ load();migResp();fixLaptops();loadLib();render();tick();setInterval(tick,1000);b
 setTimeout(()=>{if(!window.jsQR&&!('BarcodeDetector' in window))loadJsQR()},3000);
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 </script>
-<script src="/xmas.js?v=4" defer></script>
+<script src="/xmas.js?v=5" defer></script>
 </body>
 </html>

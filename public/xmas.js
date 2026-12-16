@@ -16,7 +16,8 @@
     '.garland i:before{content:"";position:absolute;left:2px;top:-3px;width:5px;height:4px;border-radius:1px;background:#3a3a3a}' +
     '@keyframes gl{0%,100%{opacity:1;filter:brightness(1.15)}50%{opacity:.45;filter:brightness(.8)}}' +
     '.xhat{position:absolute;pointer-events:none;width:32px;height:28px;transform:rotate(-18deg);filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}' +
-    '#snow{position:fixed;inset:0;width:100%;height:100%;z-index:101;pointer-events:none}' +
+    '#snow{z-index:-1!important}html.xmas body{background:transparent!important}' +
+    'html.xmas{background:radial-gradient(1100px 520px at 50% -160px,rgba(110,150,215,.13),transparent 70%) fixed,var(--bg)}' +
     'html.xmas header.side{padding-top:30px}html.xmas main{margin-top:12px}html.xmas #gate{padding-top:40px}html.xmas .tb{padding-top:calc(24px + env(safe-area-inset-top,0px))}html.xmas .tools{top:calc(81px + env(safe-area-inset-top,0px))}' +
     '.sfb .xtgl{flex:none;width:38px;padding:0}.sfb .xtgl span{display:none}' +
     '.xcard{position:relative;overflow:hidden;border-radius:16px;padding:18px 20px;margin-bottom:16px;color:#fff;background:radial-gradient(420px 160px at 100% 0,rgba(248,0,0,.55),transparent 70%),linear-gradient(135deg,#1b1b1f,#0c0c0e);box-shadow:0 10px 28px -12px rgba(0,0,0,.5);display:flex;align-items:center;gap:16px}' +
@@ -52,28 +53,84 @@
     });
   }
 
-  /* Qor */
-  var cv, ctx, flakes = [], raf = 0, snowOn = store.get('itl-snow') !== '0' && !reduce;
-  function size() { if (!cv) return; var r = devicePixelRatio || 1; cv.width = innerWidth * r; cv.height = innerHeight * r; ctx.setTransform(r, 0, 0, r, 0, 0); }
-  function mk(top) { return { x: Math.random() * innerWidth, y: top ? -10 : Math.random() * innerHeight, r: Math.random() * 2.2 + .8, s: Math.random() * .6 + .35, w: Math.random() * 6.28, a: Math.random() * .5 + .35 }; }
-  function frame() {
-    ctx.clearRect(0, 0, innerWidth, innerHeight);
-    var dark = matchMedia('(prefers-color-scheme: dark)').matches && document.documentElement.dataset.theme !== 'light' || document.documentElement.dataset.theme === 'dark';
-    for (var i = 0; i < flakes.length; i++) {
-      var f = flakes[i]; f.y += f.s; f.w += .012; f.x += Math.sin(f.w) * .35;
-      if (f.y > innerHeight + 6) flakes[i] = mk(1);
-      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283);
-      ctx.fillStyle = dark ? 'rgba(255,255,255,' + f.a + ')' : 'rgba(170,185,205,' + (f.a + .15) + ')'; ctx.fill();
+  /* Qor — haqiqiy kristall qor parchalari: orqa fonda (kartochkalar ortida) uch qatlam chuqurlik + oldinda bir nechta katta xira parcha.
+     Parchalar oldindan chizib qo'yiladi (sprite) — telefon ham qiynalmaydi. Shamol vaqti-vaqti bilan esadi. */
+  var snowOn = store.get('itl-snow') !== '0' && !reduce, raf = 0, last = 0, wind = 0, windT = 0, windGoal = 0, L = [], SPR = { light: null, dark: null };
+  function isDark() { var t = document.documentElement.dataset.theme; return t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches); }
+  function crystal(sz, kind, col, glow) {                       // olti qirrali qor parchasi
+    var c = document.createElement('canvas'), r = sz / 2, x = c.getContext('2d'); c.width = c.height = Math.ceil(sz + 8);
+    x.translate(c.width / 2, c.height / 2); x.strokeStyle = col; x.lineCap = 'round'; x.shadowColor = glow; x.shadowBlur = sz > 14 ? 3 : 1.5;
+    x.lineWidth = Math.max(1, sz / 16);
+    for (var k = 0; k < 6; k++) {
+      x.save(); x.rotate(k * Math.PI / 3); x.beginPath(); x.moveTo(0, 0); x.lineTo(0, -r);
+      var B = kind === 0 ? [[.35, .32], [.6, .26], [.82, .16]] : kind === 1 ? [[.5, .42], [.78, .2]] : kind === 2 ? [[.3, .2], [.55, .36], [.75, .22]] : [[.62, .3]];
+      for (var b = 0; b < B.length; b++) { var y = -r * B[b][0], l = r * B[b][1]; x.moveTo(0, y); x.lineTo(-l * .8, y - l * .55); x.moveTo(0, y); x.lineTo(l * .8, y - l * .55); }
+      if (kind === 1) { x.moveTo(-r * .14, -r * .2); x.lineTo(r * .14, -r * .2); }
+      x.stroke(); x.restore();
+    }
+    if (kind === 3) { x.beginPath(); for (var h = 0; h < 6; h++) { var a = h * Math.PI / 3; x.lineTo(Math.sin(a) * r * .32, -Math.cos(a) * r * .32); } x.closePath(); x.fillStyle = col; x.fill(); }
+    x.beginPath(); x.arc(0, 0, Math.max(1, sz / 14), 0, 6.283); x.fillStyle = col; x.fill();
+    return c;
+  }
+  function dot(sz, col) { var c = document.createElement('canvas'), x = c.getContext('2d'), r = sz / 2; c.width = c.height = Math.ceil(sz);
+    var g = x.createRadialGradient(r, r, 0, r, r, r); g.addColorStop(0, col); g.addColorStop(.55, col.replace(/[\d.]+\)$/, '.55)')); g.addColorStop(1, col.replace(/[\d.]+\)$/, '0)')); x.fillStyle = g; x.fillRect(0, 0, sz, sz); return c; }
+  function sprites(dark) {
+    var k = dark ? 'dark' : 'light'; if (SPR[k]) return SPR[k];
+    var col = dark ? 'rgba(255,255,255,1)' : 'rgba(104,140,188,1)', glow = dark ? 'rgba(190,220,255,.9)' : 'rgba(255,255,255,1)', S = { c: [], d: [] };
+    [10, 14, 20, 28, 40].forEach(function (sz) { for (var t = 0; t < 4; t++) S.c.push({ sz: sz, im: crystal(sz, t, col, glow) }); });
+    [4, 6, 9].forEach(function (sz) { S.d.push({ sz: sz, im: dot(sz * 2, dark ? 'rgba(255,255,255,.95)' : 'rgba(118,150,195,.95)') }); });
+    return SPR[k] = S;
+  }
+  function layer(id, z) { var c = document.getElementById(id); if (!c) { c = document.createElement('canvas'); c.id = id; c.setAttribute('aria-hidden', 'true'); c.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:' + z; document.body.appendChild(c); } return { cv: c, x: c.getContext('2d'), f: [] }; }
+  function size() { var r = Math.min(devicePixelRatio || 1, 2); L.forEach(function (l) { l.cv.width = innerWidth * r; l.cv.height = innerHeight * r; l.x.setTransform(r, 0, 0, r, 0, 0); }); }
+  // d: 0 = uzoq (mayda nuqta), 1 = o'rta, 2 = yaqin (katta kristall), 3 = old qatlam
+  function mk(d, top) {
+    var W = innerWidth, Hh = innerHeight, S = sprites(isDark()), p;
+    if (d === 0) p = S.d[Math.floor(Math.random() * S.d.length)];
+    else { var pool = S.c.filter(function (s) { return d === 1 ? s.sz <= 14 : d === 2 ? s.sz >= 14 && s.sz <= 28 : s.sz >= 28; }); p = pool[Math.floor(Math.random() * pool.length)]; }
+    var sp = [.35, .7, 1.15, 1.7][d];
+    return { d: d, p: p, x: Math.random() * W, y: top ? -p.sz - Math.random() * 40 : Math.random() * Hh, v: sp * (.75 + Math.random() * .5), sw: Math.random() * 6.28, sws: .006 + Math.random() * .012, amp: (.2 + Math.random() * .5) * (d + 1) * .35,
+      rot: Math.random() * 6.28, vr: (Math.random() - .5) * (d >= 2 ? .02 : .01), a: [.55, .75, .85, .38][d] * (.7 + Math.random() * .3), dark: isDark() };
+  }
+  function fill() {
+    var area = innerWidth * innerHeight, m = innerWidth < 700 ? .9 : 1, B = L[0], F = L[1];
+    B.f = []; F.f = [];
+    var n0 = Math.round(area / 9000 * m), n1 = Math.round(area / 22000 * m), n2 = Math.round(area / 60000 * m), n3 = Math.max(2, Math.round(area / 260000 * m));
+    for (var i = 0; i < Math.min(n0, 140); i++) B.f.push(mk(0)); for (i = 0; i < Math.min(n1, 70); i++) B.f.push(mk(1)); for (i = 0; i < Math.min(n2, 28); i++) B.f.push(mk(2));
+    for (i = 0; i < Math.min(n3, 7); i++) F.f.push(mk(3));
+  }
+  function frame(t) {
+    var dt = Math.min(3, last ? (t - last) / 16.67 : 1); last = t;
+    if (t > windT) { windGoal = Math.random() < .35 ? (Math.random() - .35) * 2.2 : (Math.random() - .5) * .5; windT = t + 4000 + Math.random() * 7000; }   // shamol
+    wind += (windGoal - wind) * .006 * dt;
+    var dark = isDark(), W = innerWidth, Hh = innerHeight;
+    for (var li = 0; li < L.length; li++) {
+      var l = L[li], x = l.x; x.clearRect(0, 0, W, Hh);
+      for (var i = 0; i < l.f.length; i++) {
+        var f = l.f[i];
+        if (f.dark !== dark) { l.f[i] = f = mk(f.d); }
+        f.sw += f.sws * dt; f.y += f.v * dt; f.x += (Math.sin(f.sw) * f.amp + wind * (f.d + 1) * .45) * dt; f.rot += f.vr * dt;
+        var s = f.p.sz;
+        if (f.y > Hh + s) { l.f[i] = mk(f.d, 1); continue; }
+        if (f.x > W + s) f.x = -s; else if (f.x < -s) f.x = W + s;
+        x.globalAlpha = f.a;
+        if (f.d === 0) x.drawImage(f.p.im, f.x - s, f.y - s);
+        else { var c = Math.cos(f.rot), sn = Math.sin(f.rot), h = f.p.im.width / 2; x.setTransform(c * l.r, sn * l.r, -sn * l.r, c * l.r, f.x * l.r, f.y * l.r); x.drawImage(f.p.im, -h, -h); x.setTransform(l.r, 0, 0, l.r, 0, 0); }
+      }
+      x.globalAlpha = 1;
     }
     raf = requestAnimationFrame(frame);
   }
   function startSnow() {
-    if (!cv) { cv = document.createElement('canvas'); cv.id = 'snow'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv); ctx = cv.getContext('2d'); size(); addEventListener('resize', size); }
-    var n = Math.min(90, Math.round(innerWidth * innerHeight / 16000)); flakes = []; for (var i = 0; i < n; i++) flakes.push(mk());
-    cv.style.display = ''; cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
+    if (!L.length) {
+      L = [layer('snow', 0), layer('snowf', 101)];
+      size(); var rz; addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { size(); fill(); }, 250); });
+    }
+    L.forEach(function (l) { l.r = Math.min(devicePixelRatio || 1, 2); l.cv.style.display = ''; });
+    fill(); last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
   }
-  function stopSnow() { cancelAnimationFrame(raf); raf = 0; if (cv) cv.style.display = 'none'; }
-  document.addEventListener('visibilitychange', function () { if (!snowOn) return; document.hidden ? cancelAnimationFrame(raf) : (raf = requestAnimationFrame(frame)); });
+  function stopSnow() { cancelAnimationFrame(raf); raf = 0; L.forEach(function (l) { l.cv.style.display = 'none'; }); }
+  document.addEventListener('visibilitychange', function () { if (!snowOn) return; if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else { last = 0; raf = requestAnimationFrame(frame); } });
   window.xmasSnow = function (v) { snowOn = v === undefined ? !snowOn : v; store.set('itl-snow', snowOn ? '1' : '0'); snowOn ? startSnow() : stopSnow(); document.querySelectorAll('.xtgl').forEach(function (b) { b.classList.toggle('off', !snowOn); b.title = snowOn ? 'Qorni o‘chirish' : 'Qorni yoqish' }); };
 
   /* Tabrik kartochkasi: <div class="xslot"></div> bo'lgan joyga qo'yiladi */
