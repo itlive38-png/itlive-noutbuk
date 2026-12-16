@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!--build:2026121604-->
+<!--build:2026121605-->
 <html lang="uz">
 <head>
 <meta charset="utf-8">
@@ -359,9 +359,9 @@ async function saveAuth(){const u=a1.value.trim(),p=a2.value;if(u.length<3){toas
  if(p&&(p.length<6||p!==a3.value)){toast('⚠ Parol kamida 6 belgi va takrori bir xil bo‘lsin');return}
  try{await api('POST','/api/password',{cur:a0.value,u,p});me=u;a0.value=a2.value=a3.value='';toast('✔ Login va parol yangilandi')}catch(e){toast('⚠ '+((e.j&&e.j.error)||'Xato'))}}
 function pdf(name,title,sub,head,rows,foot){try{const{jsPDF}=window.jspdf,d=new jsPDF({orientation:'landscape'}),c=s=>String(s==null?'':s).replace(/→/g,'->').replace(/[\u02BB\u02BC\u0060]/g,'\u2019').replace(/[^\x20-\x7E\u00A0-\u00FF\u2018\u2019\u201C\u201D\u2013\u2014]/g,'?');
- d.setFillColor(22,27,34);d.rect(0,0,297,22,'F');d.setFillColor(31,111,235);d.rect(0,22,297,1.6,'F');d.setTextColor(255);d.setFontSize(16);d.text('IT Live — '+c(title),14,14);
+ d.setFillColor(20,20,20);d.rect(0,0,297,22,'F');d.setFillColor(248,0,0);d.rect(0,22,297,1.6,'F');d.setTextColor(255);d.setFontSize(16);d.text('IT Live — '+c(title),14,14);
  d.setTextColor(70);d.setFontSize(10);d.text(c(sub),14,32);
- d.autoTable({startY:37,head:[head.map(c)],body:rows.map(r=>r.map(c)),headStyles:{fillColor:[33,44,62]},styles:{fontSize:9},alternateRowStyles:{fillColor:[246,248,250]}});
+ d.autoTable({startY:37,head:[head.map(c)],body:rows.map(r=>r.map(c)),headStyles:{fillColor:[20,20,20]},styles:{fontSize:9},alternateRowStyles:{fillColor:[246,246,247]}});
  let y=d.lastAutoTable.finalY+12;if(y>190){d.addPage();y=20}d.setTextColor(30);(foot||[]).forEach((t,i)=>d.text(c(t),14,y+i*9));
  d.setFontSize(8);d.setTextColor(130);d.text('Yaratildi: '+today()+' '+nowT(),14,203);
  dlRaw(name,d.output('arraybuffer'))}catch(e){toast('⚠ PDF yaratib bo‘lmadi')}}
@@ -377,9 +377,9 @@ const BASE=location.origin+'/';let strm=null,scanOn=false;
 const nopt=(cur,kind)=>{const L=(S.persons||[]).filter(p=>kind==='resp'?p.resp:!p.resp).map(p=>p.name).sort((a,b)=>a.localeCompare(b));if(cur&&!L.includes(cur))L.unshift(cur);return'<option value="">— Ismni tanlang —</option>'+L.map(n=>`<option ${n===cur?'selected':''}>${esc(n)}</option>`).join('')};
 const holdsOf=p=>[...S.loans.filter(l=>!l.back&&l.person===p.name).map(l=>l.id),...S.laptops.filter(x=>x.holder===p.name).map(x=>x.id)];
 const byName=(a,b)=>a[0].name.localeCompare(b[0].name);
-const numOf=id=>+String(id).replace(/\D/g,''),roomOk=id=>{const n=numOf(id),x=S&&S.laptops&&S.laptops.find(l=>l.id===id);return(n>=1&&n<=23&&n!==19)||!!(x&&x.added)},
+const numOf=id=>+String(id).replace(/\D/g,''),roomOk=id=>{const n=numOf(id),x=S&&S.laptops&&S.laptops.find(l=>l.id===id);return(n>=1&&n<=23&&n!==19)||!!(x&&(x.added||x.joined))},
  npId=n=>'NP '+String(n).padStart(2,'0'),
- roomRange=()=>{const A=S.laptops.filter(x=>x.added&&x.group==='room').map(x=>x.id);return'NP 01–NP 23 (NP 19 dan tashqari)'+(A.length?(A.length<=3?', '+A.join(', '):' + '+A.length+' ta yangi'):'')};
+ roomRange=()=>{const A=S.laptops.filter(x=>(x.added||x.joined)&&x.group==='room').map(x=>x.id);return'NP 01–NP 23 (NP 19 dan tashqari)'+(A.length?(A.length<=3?', '+A.join(', '):' + '+A.length+' ta qo‘shimcha'):'')};
 function fixLaptops(){let ch=false;
  if(!S.v3){S.laptops.forEach(x=>{if(x.group==='room'&&!roomOk(x.id)){x.group='emp';ch=true}});S.v3=1;ch=true}
  const sorted=S.laptops.slice().sort((a,b)=>numOf(a.id)-numOf(b.id));if(sorted.some((x,i)=>x!==S.laptops[i])){S.laptops=sorted;ch=true}
@@ -722,25 +722,27 @@ function editL(id){const x=S.laptops.find(l=>l.id===id);
  dlg(`<h2>${x.id} — tahrirlash</h2>
  <label>Model</label><select id="f1">${mopt(x.model)}</select>
  <label>Holati</label><select id="f2">${CONDS.map(c=>`<option ${c===x.cond?'selected':''}>${c}</option>`).join('')}</select>
- <label>Joylashuv / biriktirilgan</label><select id="f3">${['room','t1','t2','emp'].filter(g=>g!=='room'||roomOk(x.id)||x.group==='room').map(g=>`<option value="${g}" ${g===x.group?'selected':''}>${esc(gname(g))}</option>`).join('')}</select>
+ <label>Joylashuv / biriktirilgan</label><select id="f3">${['room','t1','t2','emp'].map(g=>`<option value="${g}" ${g===x.group?'selected':''}>${esc(gname(g))}</option>`).join('')}</select>
  <label>Kimda (xonadan tashqari uchun ism)</label><select id="f4">${nopt(x.holder,'resp')}</select>
  <label>Izoh</label><textarea id="f5" rows="2">${esc(x.note)}</textarea>
  <div class="acts">${x.added&&!S.loans.some(l=>l.id===x.id)?`<button class="btn er" style="margin-right:auto" onclick="delNB('${x.id}')">O‘chirish</button>`:''}<button class="btn ghost" onclick="closeD()">Bekor</button><button class="btn" onclick="saveL('${id}')">Saqlash</button></div>`)}
 function saveL(id){const x=S.laptops.find(l=>l.id===id);
- if(f3.value==='room'&&!roomOk(id)){toast('⚠ '+id+' xonaga qo‘yilmaydi: xona — '+roomRange());return}
- x.model=f1.value;x.cond=f2.value;x.group=f3.value;x.holder=f4.value.trim();x.note=f5.value.trim();save();closeD();render()}
+ const toRoom=f3.value==='room'&&x.group!=='room';
+ x.model=f1.value;x.cond=f2.value;x.group=f3.value;x.holder=toRoom?'':f4.value.trim();x.note=f5.value.trim();
+ if(toRoom){if(!roomOk(id))x.joined=today();S.hist.push({id,d:today(),t:nowT(),ev:'Xonaga o‘tkazildi',by:who()})}
+ x.mt=Date.now();save();closeD();render();if(toRoom)nbDone([id],{title:id+' xonaga o‘tkazildi',sub:'Xona bo‘limida · QR yorliq tayyor'})}
 
 function room(){
  const R=S.laptops.filter(x=>x.group==='room');
  const cards=R.map(x=>{const o=open(x.id),b=x.cond==='Ta’mir kerak'||x.cond==='Buzilgan';
-  return`<button class="lp ${o?'out':b?'bad':''}" onclick="roomInfo('${x.id}')"><b>${x.id}${x.added&&dBetween(x.added,today())<=7?'<em class="new">Yangi</em>':''}</b><small>${o?'● '+esc(o.person):b?'▲ '+esc(x.cond):'○ Xonada'}</small><small>${o?(o.date===today()?o.t:fd(o.date)+' '+o.t)+' dan':esc(x.model||'Model yo‘q')}</small></button>`}).join('');
+  return`<button class="lp ${o?'out':b?'bad':''}" onclick="roomInfo('${x.id}')"><b>${x.id}${(x.added||x.joined)&&dBetween(x.added||x.joined,today())<=7?'<em class="new">Yangi</em>':''}</b><small>${o?'● '+esc(o.person):b?'▲ '+esc(x.cond):'○ Xonada'}</small><small>${o?(o.date===today()?o.t:fd(o.date)+' '+o.t)+' dan':esc(x.model||'Model yo‘q')}</small></button>`}).join('');
  const outN=R.filter(x=>open(x.id)).length;
  return`<h2>Xona — ${R.length} ta noutbuk <button class="btn ghost sm keep" onclick="addNB()">+ Noutbuk qo‘shish</button> <button class="btn sm keep" onclick="scanOpen()"><i class="ic ic-cam"></i> QR skaner</button></h2>${respBar()}
  <div class="card" style="margin-bottom:14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:240px"><b>Berish va qabul qilish faqat QR orqali</b><div class="mut" style="font-size:13px">Noutbukni xonadan chiqarishda ham, qaytarib olishda ham yorliqdagi QR kod skaner qilinadi. QR kodsiz berish yoki qabul qilish mumkin emas. Har bir amal alohida hujjat raqami bilan yoziladi.</div></div><button class="btn" onclick="scanOpen()"><i class="ic ic-cam"></i> Skanerni ochish</button></div>
  <div class="row"><span class="tag t-ok">Xonada: ${R.length-outN}</span><span class="tag t-wa">Berilgan: ${outN}</span></div>
  <div class="rg">${cards}</div><p class="mut">Noutbuk kartasini bosing — holati va oxirgi yozuvlari ko‘rinadi (faqat ko‘rish).</p>`}
 function roomInfo(id){const x=S.laptops.find(l=>l.id===id),o=open(id),H=S.loans.map((l,i)=>[l,i]).filter(([l])=>l.id===id).slice(-8).reverse();
- dlg(`<h2>${id}</h2><p style="margin:0 0 10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px">${mtag(x.model)} ${condTag(x.cond)}${x.sn?`<span class="mut" style="font:12px var(--mono)">S/N ${esc(x.sn)}</span>`:''}<button class="btn ghost sm" style="margin-left:auto" onclick="pdfNpLabels(['${id}'])"><i class="ic ic-pdf"></i> QR yorliq</button></p>
+ dlg(`<h2>${id}</h2><p style="margin:0 0 10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px">${mtag(x.model)} ${condTag(x.cond)}${x.sn?`<span class="mut" style="font:12px var(--mono)">S/N ${esc(x.sn)}</span>`:''}<button class="btn ghost sm" style="margin-left:auto" onclick="pdfNpLabels(['${id}'])"><i class="ic ic-pdf"></i> QR yorliq</button></p>${(()=>{const h=(x.handovers||[]).slice(-1)[0];return h&&x.joined?`<p class="mut" style="margin:0 0 10px;font-size:13px">Xonaga o‘tgan: ${fd(h.date)} · oldin: <b>${esc(h.from)}</b>${h.reason?' ('+esc(h.reason)+')':''} <button class="btn ghost sm" onclick="pdfHand('${id}',${(x.handovers||[]).length-1})"><i class="ic ic-pdf"></i> Dalolatnoma</button></p>`:''})()}
  ${o?`<p class="auto">Hozir: ${esc(o.person)} · ${fd(o.date)} ${o.t} · hujjat ${o.no||'—'}<br>Qabul qilish uchun noutbukdagi QR yorliqni skaner qiling.</p>`:`<p class="auto">Xonada. Berish uchun noutbukdagi QR yorliqni skaner qiling.</p>`}
  <label>So‘nggi yozuvlar</label><div class="sl" style="max-height:220px">${H.map(([l,i])=>`<div>${fd(l.date)} ${l.t} → ${l.back?l.back:'—'} · ${esc(l.person)} <span class="docno">${l.no||''}</span> <button class="btn ghost sm" onclick="pdfAkt(${i})">PDF</button></div>`).join('')||'<div class="mut">Yozuv yo‘q</div>'}</div>
  <div class="acts"><button class="btn ghost" onclick="closeD()">Yopish</button><button class="btn" onclick="closeD();scanOpen()"><i class="ic ic-cam"></i> Skaner</button></div>`)}
@@ -789,11 +791,11 @@ function saveNB(){const r=anParse();if(r.err){toast('⚠ '+r.err);return}
   S.hist.push({id,d,t,ev:'Yangi noutbuk qo‘shildi → Xona'+(sn?' · S/N '+sn:''),by:who()});lastC[id]={c:an4.value,h:''}});
  S.laptops.sort((a,b)=>numOf(a.id)-numOf(b.id));save();render();nbDone(r.ids);
  toast('✔ '+(r.ids.length>1?r.ids.length+' ta noutbuk':r.ids[0])+' xonaga qo‘shildi')}
-function nbDone(ids){const L=ids.map(id=>S.laptops.find(x=>x.id===id));
- dlg(`<div class="okhead"><span><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><div><h2 style="margin:0">${ids.length>1?ids.length+' ta noutbuk qo‘shildi':ids[0]+' qo‘shildi'}</h2><div class="mut">Xona bo‘limida · QR yorliq tayyor</div></div></div>
+function nbDone(ids,o={}){const L=ids.map(id=>S.laptops.find(x=>x.id===id));
+ dlg(`<div class="okhead"><span><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><div><h2 style="margin:0">${o.title||(ids.length>1?ids.length+' ta noutbuk qo‘shildi':ids[0]+' qo‘shildi')}</h2><div class="mut">${o.sub||'Xona bo‘limida · QR yorliq tayyor'}</div></div></div>
  <div class="nbq ${ids.length===1?'one':''}">${L.map(x=>`<div class="qrc"><div data-q="${BASE}#${x.id.replace(' ','-')}"></div><b>${x.id}</b><small>${esc(x.model)}${x.sn?' · S/N '+esc(x.sn):''}</small></div>`).join('')}</div>
  <p class="mut" style="font-size:13px;margin:10px 0 0">Yorliqni chop etib, noutbuk qopqog‘iga yopishtiring. Skaner qilinganda noutbuk darhol taniladi: xonada bo‘lsa — beriladi, tashqarida bo‘lsa — qabul qilinadi.</p>
- <div class="acts"><button class="btn ghost" onclick="closeD();addNB()">+ Yana qo‘shish</button><button class="btn ghost" onclick="closeD()">Yopish</button><button class="btn" onclick="pdfNpLabels(${esc(JSON.stringify(ids))})"><i class="ic ic-pdf"></i> Yorliqni yuklab olish</button></div>`);
+ <div class="acts">${o.extra!==undefined?o.extra:'<button class="btn ghost" onclick="closeD();addNB()">+ Yana qo‘shish</button>'}<button class="btn ghost" onclick="closeD()">Yopish</button><button class="btn" onclick="pdfNpLabels(${esc(JSON.stringify(ids))})"><i class="ic ic-pdf"></i> Yorliqni yuklab olish</button></div>`);
  setTimeout(fillQR,0)}
 async function delNB(id){const x=S.laptops.find(l=>l.id===id);if(!x||!x.added)return;
  if(S.loans.some(l=>l.id===id)){toast('⚠ '+id+' berilgan tarixga ega — o‘chirib bo‘lmaydi. Holatini "Buzilgan" qilib qo‘ying.');return}
@@ -812,6 +814,35 @@ function pdfNpLabels(ids){if(!ids||!ids.length){toast('⚠ Yorliq uchun noutbuk 
    ids.forEach((id,i)=>{const k=i%20;if(k===0){if(i>0)d.addPage();d.setFontSize(9);d.setFont(undefined,'normal');d.setTextColor(120);d.text('IT Live - Noutbuk QR yorliqlari  |  '+(Math.floor(i/20)+1)+'-varaq',mx,9)}
     draw(id,mx+(k%cols)*cw,my+Math.floor(k/cols)*ch,cw,ch,33)})}
   dlRaw(one?'yorliq-'+ids[0].replace(' ','-')+'.pdf':'noutbuk-yorliqlar.pdf',d.output('arraybuffer'));toast('✔ Yorliq PDF tayyor')}catch(e){toast('⚠ PDF yaratib bo‘lmadi')}}
+
+/* ================= HODIMDAN QABUL QILISH (ishdan ketdi / topshirdi) → Xona + QR ================= */
+const RSN=['Ishdan ketdi','Boshqa lavozimga o‘tdi','Almashtirish / yangilash','Ta’mir uchun','Boshqa sabab'];
+function retS(id){const x=S.laptops.find(l=>l.id===id),who_=x.holder,other=who_?S.laptops.filter(l=>l.holder===who_&&l.id!==id).length:0,pi=(S.persons||[]).findIndex(p=>p.name===who_);
+ dlg(`<h2>${id} — ${who_?'hodimdan qabul qilish':'xonaga o‘tkazish'}</h2>
+ ${who_?`<div class="auto" style="margin-bottom:6px">Topshiruvchi: <b>${esc(who_)}</b>${x.dept?' · '+esc(x.dept):''}${x.pos?' · '+esc(x.pos):''}<br>Berilgan: ${x.since?fd(x.since):'—'} · ${esc(x.model||'Model yo‘q')}${x.sn?' · S/N '+esc(x.sn):''}</div>
+ <label>Sabab</label><select id="rt1" onchange="const p=document.getElementById('rtp');if(p)p.style.display=this.value==='Ishdan ketdi'?'':'none'">${RSN.map(r=>`<option>${r}</option>`).join('')}</select>`:''}
+ <label>Qabul qilingandagi holati</label><select id="rt2">${CONDS.map(c=>`<option ${c===x.cond?'selected':''}>${c}</option>`).join('')}</select>
+ <label>Izoh <span class="mut">— ixtiyoriy</span></label><input id="rt3" autocomplete="off" placeholder="Masalan: zaryadlovchi va sumka bilan topshirildi">
+ <div style="display:grid;gap:10px;margin-top:14px">
+  <label style="margin:0"><input type="checkbox" id="rt4" checked> <span><b>Xona bo‘limiga o‘tkazish</b> va QR yorliq yaratish</span></label>
+  ${who_&&pi>=0&&!other?`<label id="rtp" style="margin:0"><input type="checkbox" id="rt5" checked> <span>${esc(who_)} xodimlar ro‘yxatidan chiqarilsin <span class="mut">(tarix saqlanadi)</span></span></label>`:''}
+ </div>
+ <div class="acts"><button class="btn ghost" onclick="closeD()">Bekor</button><button class="btn" onclick="doRetS('${id}')">${who_?'Qabul qilish':'O‘tkazish'}</button></div>`)}
+function doRetS(id){const x=S.laptops.find(l=>l.id===id),from=x.holder,d=today(),t=nowT(),toRoom=rt4.checked,reason=from?rt1.value:'',cond=rt2.value,note=rt3.value.trim();
+ if(from){x.handovers=x.handovers||[];x.handovers.push({from,dept:x.dept||'',pos:x.pos||'',since:x.since||'',date:d,t,reason,cond,note,to:toRoom?'Xona':'—',by:who()});
+  S.hist.push({id,d,t,ev:'Hodimdan qabul qilindi: '+from+(reason?' ('+reason+')':''),by:who()})}
+ x.holder='';x.dept='';x.pos='';x.since='';x.cond=cond;if(note)x.note=note;
+ if(toRoom){x.group='room';if(!roomOk(id))x.joined=d;S.hist.push({id,d,t,ev:'Xonaga o‘tkazildi',by:who()})}
+ const rp=document.getElementById('rt5');let gone='';if(from&&rp&&rp.checked&&reason==='Ishdan ketdi'){const i=S.persons.findIndex(p=>p.name===from);if(i>=0){S.persons.splice(i,1);gone=from}}
+ x.mt=Date.now();lastC[id]={c:x.cond,h:''};save();closeD();render();
+ const hi=from?x.handovers.length-1:-1,act=hi>=0?`<button class="btn ghost" onclick="pdfHand('${id}',${hi})"><i class="ic ic-pdf"></i> Dalolatnoma</button>`:'';
+ if(toRoom)nbDone([id],{title:id+' xonaga o‘tkazildi',sub:(from?esc(from)+'dan qabul qilindi · ':'')+'QR yorliq tayyor',extra:act});
+ else{toast('✔ '+id+(from?' — '+from+'dan qabul qilindi':' yangilandi'));if(hi>=0)setTimeout(()=>pdfHand(id,hi),300)}
+ if(gone)setTimeout(()=>toast('✔ '+gone+' xodimlar ro‘yxatidan chiqarildi'),1800)}
+function pdfHand(id,i){const x=S.laptops.find(l=>l.id===id)||{},h=(x.handovers||[])[i];if(!h)return;
+ pdf('qabul-dalolatnoma-'+id.replace(' ','')+'-'+h.date+'.pdf','Noutbukni hodimdan qabul qilish dalolatnomasi','Noutbuk: '+id+'    Sana: '+fd(h.date)+' '+h.t,['Maydon','Qiymat'],
+  [['Noutbuk',id+(x.model?' ('+x.model+')':'')],['Seriya raqami (S/N)',x.sn||'-'],['Topshiruvchi hodim',h.from],['Bo‘lim / lavozim',[h.dept,h.pos].filter(Boolean).join(' / ')||'-'],['Hodimga berilgan sana',h.since?fd(h.since):'-'],['Qabul qilingan (sana, soat)',fd(h.date)+' '+h.t],['Sabab',h.reason||'-'],['Qabul qilingandagi holati',h.cond],['Izoh',h.note||'-'],['Yangi joylashuv',h.to==='Xona'?'Xona (umumiy) - QR orqali beriladi':'-'],['Rasmiylashtirgan',h.by||'-']],
+  ['Topshirdi: '+h.from+'          Imzo: ______________',...sg()])}
 function setF(id,k,v){const x=S.laptops.find(l=>l.id===id);x[k]=v.trim();save();render()}
 function common(){
  const R=S.laptops.filter(x=>x.group==='room'),n=c=>R.filter(x=>x.cond===c).length;
@@ -843,7 +874,7 @@ function editS(id){const x=S.laptops.find(l=>l.id===id);
  <label>Model</label><select id="f5">${mopt(x.model)}</select>
  <label>Holati</label><select id="f6">${CONDS.map(c=>`<option ${c===x.cond?'selected':''}>${c}</option>`).join('')}</select>
  <label>Izoh</label><textarea id="f7" rows="2">${esc(x.note)}</textarea>
- <div class="acts"><button class="btn er" onclick="clearS('${id}')">Qaytarib olish</button><button class="btn ghost" onclick="closeD()">Bekor</button><button class="btn" onclick="saveS('${id}')">Saqlash</button></div>`)}
+ <div class="acts">${x.holder?`<button class="btn er" onclick="retS('${id}')">Qabul qilish</button>`:`<button class="btn ghost" onclick="retS('${id}')">Xonaga o‘tkazish</button>`}<button class="btn ghost" onclick="closeD()">Bekor</button><button class="btn" onclick="saveS('${id}')">Saqlash</button></div>`)}
 function saveS(id){const x=S.laptops.find(l=>l.id===id);
  x.holder=f1.value.trim();x.dept=f2.value.trim();x.pos=f3.value.trim();x.since=f4.value;x.model=f5.value;x.cond=f6.value;x.note=f7.value.trim();save();closeD();render()}
 async function clearS(id){if(!(await ask('Noutbuk hodimdan qaytarib olinsinmi?',{ok:'Qaytarib olish'})))return;const x=S.laptops.find(l=>l.id===id);x.holder='';x.dept='';x.pos='';x.since='';save();closeD();render()}

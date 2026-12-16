@@ -74,7 +74,10 @@ function merge(key, cur, inc) {
     const r = { ...inc };
     // noutbuklar: kelgan ro'yxat ustun, lekin boshqa qurilmada qo'lda qo'shilgan (added) noutbuk yo'qolmasin
     const ids = new Set((inc.laptops || []).map(x => x.id));
-    r.laptops = [...(inc.laptops || []), ...(cur.laptops || []).filter(x => x.added && !ids.has(x.id) && !(inc.removed || []).includes(x.id))]
+    const curBy = new Map((cur.laptops || []).map(x => [x.id, x]));
+    // ikkalasida bor noutbuk: keyinroq o'zgartirilgani (mt) ustun — masalan, hodimdan qabul qilingani eski qurilma tufayli qaytib qolmasin
+    r.laptops = [...(inc.laptops || []).map(x => { const c = curBy.get(x.id); return c && (c.mt || 0) > (x.mt || 0) ? c : x; }),
+      ...(cur.laptops || []).filter(x => x.added && !ids.has(x.id) && !(inc.removed || []).includes(x.id))]
       .sort((a, b) => (+String(a.id).replace(/\D/g, '')) - (+String(b.id).replace(/\D/g, '')));
     r.loans = union(cur.loans, inc.loans, l => [l.id, l.date, l.t, l.person].join('|'), closed);
     r.hist = union(cur.hist, inc.hist, h => [h.id, h.d, h.t, h.ev].join('|'), (o) => o);
