@@ -72,6 +72,10 @@ const closed = (o, x) => (x.back || x.bdate) && !(o.back || o.bdate) ? x : o.bac
 function merge(key, cur, inc) {
   if (key === 'nb') {
     const r = { ...inc };
+    // noutbuklar: kelgan ro'yxat ustun, lekin boshqa qurilmada qo'lda qo'shilgan (added) noutbuk yo'qolmasin
+    const ids = new Set((inc.laptops || []).map(x => x.id));
+    r.laptops = [...(inc.laptops || []), ...(cur.laptops || []).filter(x => x.added && !ids.has(x.id) && !(inc.removed || []).includes(x.id))]
+      .sort((a, b) => (+String(a.id).replace(/\D/g, '')) - (+String(b.id).replace(/\D/g, '')));
     r.loans = union(cur.loans, inc.loans, l => [l.id, l.date, l.t, l.person].join('|'), closed);
     r.hist = union(cur.hist, inc.hist, h => [h.id, h.d, h.t, h.ev].join('|'), (o) => o);
     r.repairs = union(cur.repairs, inc.repairs, x => [x.id, x.sent, x.issue].join('|'), (o, x) => (x.back && !o.back ? x : o));

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!--build:2026121602-->
+<!--build:2026121603-->
 <html lang="uz">
 <head>
 <meta charset="utf-8">
@@ -37,7 +37,7 @@ h1{margin:0;font:700 clamp(30px,5.5vw,50px)/1.05 var(--serif);letter-spacing:-.8
 .nums{display:flex;gap:22px}.nums b{display:block;font:700 30px/1 var(--serif);font-variant-numeric:tabular-nums}.nums span{font-size:12.5px;color:rgba(244,244,245,.68)}
 .nums .f b{color:#ff6b6b}.nums .o b{color:#f5b842}
 #shelf{display:flex;align-items:flex-end;gap:3px;height:60px;padding-bottom:6px;border-bottom:3px solid rgba(255,255,255,.16);overflow:hidden}
-#shelf i{flex:1 1 0;max-width:16px;min-width:3px;height:100%;border-radius:3px 3px 0 0;background:hsl(var(--h) 52% 54%);cursor:pointer;transform-origin:bottom;transition:transform .2s}
+#shelf i{flex:1 1 0;max-width:16px;min-width:3px;height:100%;border-radius:3px 3px 0 0;background:hsl(var(--h) var(--s,52%) 52%);cursor:pointer;transform-origin:bottom;transition:transform .2s}
 #shelf i.out{height:50%;filter:saturate(.25) opacity(.55)}#shelf i:hover{transform:scaleY(1.14)}
 #shelf.go i{animation:rise .75s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*22ms + 200ms)}
 @keyframes rise{from{transform:scaleY(0)}}
@@ -60,7 +60,7 @@ input:focus,select:focus{outline:0;border-color:var(--pri);box-shadow:0 0 0 4px 
 .bk:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--pri) 55%,var(--bd))}.bk:active{transform:scale(.985)}
 .rv{opacity:0}.rv.in{opacity:1;animation:up .6s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:var(--d,0ms)}
 @keyframes up{from{opacity:0;transform:translateY(18px)}}
-.cv{position:relative;width:62px;height:88px;border-radius:4px 9px 9px 4px;display:grid;place-items:center;color:#fff;font:700 22px var(--serif);letter-spacing:.5px;background:linear-gradient(135deg,hsl(var(--h) 52% 46%),hsl(var(--h) 58% 27%));box-shadow:inset 6px 0 0 rgba(0,0,0,.22),inset 7px 0 0 rgba(255,255,255,.12),0 8px 14px -8px rgba(0,0,0,.55);transition:transform .3s}
+.cv{position:relative;width:62px;height:88px;border-radius:4px 9px 9px 4px;display:grid;place-items:center;color:#fff;font:700 22px var(--serif);letter-spacing:.5px;background:linear-gradient(135deg,hsl(var(--h) var(--s,52%) 44%),hsl(var(--h) var(--s,52%) 24%));box-shadow:inset 6px 0 0 rgba(0,0,0,.22),inset 7px 0 0 rgba(255,255,255,.12),0 8px 14px -8px rgba(0,0,0,.55);transition:transform .3s}
 .cv::after{content:"";position:absolute;left:14px;right:10px;bottom:12px;height:2px;border-radius:2px;background:rgba(255,255,255,.4)}
 .bk:hover .cv{transform:rotate(-4deg) scale(1.05)}.bk.out .cv{filter:saturate(.3) opacity(.7)}
 .cv.lg{width:76px;height:108px;font-size:27px;flex:none}
@@ -81,7 +81,7 @@ input:focus,select:focus{outline:0;border-color:var(--pri);box-shadow:0 0 0 4px 
 .empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 10px}
 #msg{text-align:center;color:var(--mut);padding:10px}#msg:empty{display:none}
 #msg button{margin-left:6px;padding:6px 14px;border-radius:10px;border:1px solid var(--bd);background:var(--card);cursor:pointer}
-dialog{border:0;border-top:7px solid hsl(var(--h,170) 52% 50%);border-radius:20px;background:var(--card);color:var(--tx);padding:22px;width:min(540px,94vw);max-height:90vh;overflow:auto;box-shadow:0 28px 80px rgba(0,0,0,.45)}
+dialog{border:0;border-top:7px solid hsl(var(--h,0) var(--s,70%) 48%);border-radius:20px;background:var(--card);color:var(--tx);padding:22px;width:min(540px,94vw);max-height:90vh;overflow:auto;box-shadow:0 28px 80px rgba(0,0,0,.45)}
 dialog[open]{animation:pop .32s cubic-bezier(.2,.9,.3,1.15)}
 dialog[open]::backdrop{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);animation:fade .3s}
 @keyframes pop{from{opacity:0;transform:translateY(16px) scale(.96)}}@keyframes fade{from{opacity:0}}
@@ -140,7 +140,7 @@ const nrm=s=>String(s||'').toLowerCase().replace(/[ʻʼ‘’'`]/g,'');
 const fd=d=>d?d.split('-').reverse().join('.'):'';
 const tdy=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dueTx=b=>!b.due?'':b.due>=tdy()?'Qaytishi kutilmoqda: <b>'+fd(b.due)+'</b>':'Qaytish sanasi aniq emas';
-const hue=c=>{let h=0;for(const ch of String(c))h=(h*31+ch.charCodeAt(0))%360;return h};
+const hue=c=>{let h=0;for(const ch of String(c))h=(h*31+ch.charCodeAt(0))%997;const P=[[0,70],[352,58],[0,0],[8,62],[220,9],[356,46],[0,0],[14,55],[210,6]];const p=P[h%P.length];return p[0]+';--s:'+p[1]+'%'};
 const ini=t=>String(t||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 let D=null,first=true,F={q:'',s:'all',cat:'',sort:'code'};
@@ -176,7 +176,7 @@ function draw(anim){
   $('#upd').textContent='Yangilandi: '+new Date().toLocaleTimeString('uz',{hour:'2-digit',minute:'2-digit'})}
 function show(c){const b=D&&D.books.find(x=>x.c===c);if(!b)return;
   const rows=[['Kod',b.c],['Janr',b.cat],['Yil',b.y],['Til',b.l],['Javon',b.s],['Izoh',b.n]].filter(r=>r[1]);
-  const d=$('#dlg');d.style.setProperty('--h',hue(b.c));
+  const d=$('#dlg');{const[hh,ss]=hue(b.c).split(';--s:');d.style.setProperty('--h',hh);d.style.setProperty('--s',ss)}
   d.innerHTML=`<div class="dh"><div class="cv lg" style="--h:${hue(b.c)}"><span>${esc(ini(b.t))}</span></div><div><span class="st ${b.st}">${b.st==='free'?'Javonda — olish mumkin':'Hozir berilgan'}</span><h2>${esc(b.t)}</h2>${b.a?`<p class="au">${esc(b.a)}</p>`:''}${b.st==='out'?`<p class="due">${b.since?'Berilgan sana: '+fd(b.since)+'. ':''}${b.due?dueTx(b)+'.':''}</p>`:''}</div></div><dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>${b.d?`<p style="margin:0 0 10px">${esc(b.d)}</p>`:''}<div class="acts"><button class="ghost" id="cp">Havolani nusxalash</button><button class="close" onclick="this.closest('dialog').close()">Yopish</button></div>`;
   $('#cp').onclick=async e=>{try{await navigator.clipboard.writeText(location.origin+'/kitoblar#'+c.replace(' ','-'));e.target.textContent='Nusxalandi ✓'}catch(x){e.target.textContent='Nusxalab bo‘lmadi'}};
   d.showModal()}
@@ -196,6 +196,6 @@ setInterval(()=>{if(!document.hidden)load()},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 </script>
-<script src="/xmas.js?v=2" defer></script>
+<script src="/xmas.js?v=3" defer></script>
 </body>
 </html>

@@ -17,7 +17,7 @@
     '@keyframes gl{0%,100%{opacity:1;filter:brightness(1.15)}50%{opacity:.45;filter:brightness(.8)}}' +
     '.xhat{position:absolute;pointer-events:none;width:32px;height:28px;transform:rotate(-18deg);filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}' +
     '#snow{position:fixed;inset:0;width:100%;height:100%;z-index:101;pointer-events:none}' +
-    'html.xmas header.side{padding-top:30px}html.xmas main{margin-top:12px}html.xmas .hero nav{padding-top:30px}html.xmas #gate{padding-top:40px}' +
+    'html.xmas header.side{padding-top:30px}html.xmas main{margin-top:12px}html.xmas .hero nav{padding-top:30px}html.xmas #gate{padding-top:40px}html.xmas .tools{top:24px}' +
     '.sfb .xtgl{flex:none;width:38px;padding:0}.sfb .xtgl span{display:none}' +
     '.xcard{position:relative;overflow:hidden;border-radius:16px;padding:18px 20px;margin-bottom:16px;color:#fff;background:radial-gradient(420px 160px at 100% 0,rgba(248,0,0,.55),transparent 70%),linear-gradient(135deg,#1b1b1f,#0c0c0e);box-shadow:0 10px 28px -12px rgba(0,0,0,.5);display:flex;align-items:center;gap:16px}' +
     '.xcard b{display:block;font-size:18px;letter-spacing:-.01em}.xcard p{margin:2px 0 0;color:rgba(255,255,255,.72);font-size:13.5px}' +
