@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!--build:2026121616-->
+<!--build:2026121617-->
 <html lang="uz">
 <head>
 <meta charset="utf-8">
@@ -308,6 +308,30 @@ td>b:first-child{font-family:inherit;font-size:inherit}td>b.mono,td>b:first-chil
  .grid.g5,.grid.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
  .stat{padding:13px 14px}.stat b{font-size:26px}
 }
+
+/* ===================== 3D TUGMALAR: pastki qirra + yorug'lik + bosilish effekti ===================== */
+.btn{--edge:color-mix(in srgb,var(--btn) 58%,#000);position:relative;
+ background-image:linear-gradient(180deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.06) 48%,rgba(0,0,0,.10) 100%)!important;
+ box-shadow:0 3px 0 var(--edge),0 6px 12px -3px color-mix(in srgb,var(--edge) 60%,transparent),inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(0,0,0,.12)!important;
+ transform:translateY(0);transition:transform .08s ease,box-shadow .08s ease,filter .15s!important;text-shadow:0 1px 0 rgba(0,0,0,.18)}
+.btn.ok{--edge:color-mix(in srgb,var(--okb) 55%,#000)}
+.btn.ghost{--edge:color-mix(in srgb,var(--bd) 70%,#000 18%);text-shadow:none;
+ background-image:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,0) 60%,rgba(0,0,0,.035))!important;
+ box-shadow:0 3px 0 var(--edge),0 6px 10px -4px rgba(1,4,9,.18),inset 0 1px 0 rgba(255,255,255,.9)!important}
+.btn.er{--edge:color-mix(in srgb,var(--er) 40%,var(--bd));text-shadow:none;background-image:linear-gradient(180deg,color-mix(in srgb,var(--er) 3%,var(--card)),color-mix(in srgb,var(--er) 8%,var(--card)))!important;
+ box-shadow:0 3px 0 var(--edge),0 6px 10px -4px color-mix(in srgb,var(--er) 30%,transparent),inset 0 1px 0 rgba(255,255,255,.6)!important}
+:root[data-theme=dark] .btn.ghost,:root[data-theme=dark] .btn.er{--edge:#000;background-image:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 60%,rgba(0,0,0,.15))!important;box-shadow:0 3px 0 #000,0 6px 12px -4px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.ghost,:root:not([data-theme=light]) .btn.er{--edge:#000;background-image:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 60%,rgba(0,0,0,.15))!important;box-shadow:0 3px 0 #000,0 6px 12px -4px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08)!important}}
+@media (hover:hover){.btn:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 4px 0 var(--edge),0 9px 16px -4px color-mix(in srgb,var(--edge) 60%,transparent),inset 0 1px 0 rgba(255,255,255,.4)!important}}
+.btn:active:not(:disabled){transform:translateY(3px)!important;filter:brightness(.97);box-shadow:0 0 0 var(--edge),0 1px 3px rgba(1,4,9,.25),inset 0 2px 4px rgba(0,0,0,.18)!important;transition-duration:.03s!important}
+.btn:disabled{box-shadow:0 1px 0 var(--edge)!important;transform:none}
+/* filtr chiplari va pastki menyu — yengil 3D */
+.chip{box-shadow:0 2px 0 color-mix(in srgb,var(--bd) 80%,#000 12%),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .08s,box-shadow .08s}
+.chip:active{transform:translateY(2px);box-shadow:0 0 0 transparent,inset 0 1px 3px rgba(0,0,0,.15)}
+.chip.on,.chip.act{box-shadow:0 2px 0 color-mix(in srgb,var(--pri) 55%,#000),inset 0 1px 0 rgba(255,255,255,.4)}
+.lo{box-shadow:0 2px 0 color-mix(in srgb,var(--bd) 80%,#000 12%);transition:transform .08s,box-shadow .08s}.lo:active{transform:translateY(2px);box-shadow:none}
+h2>.btn,td .btn,.acts .btn,.row .btn{margin-bottom:3px}
+@media (prefers-reduced-motion:reduce){.btn,.chip,.lo{transition:none!important}.btn:hover,.btn:active{transform:none!important}}
 </style>
 </head>
 <body class="lock booting">
