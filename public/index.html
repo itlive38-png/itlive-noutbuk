@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!--build:2026121617-->
+<!--build:2026121618-->
 <html lang="uz">
 <head>
 <meta charset="utf-8">
@@ -332,6 +332,50 @@ td>b:first-child{font-family:inherit;font-size:inherit}td>b.mono,td>b:first-chil
 .lo{box-shadow:0 2px 0 color-mix(in srgb,var(--bd) 80%,#000 12%);transition:transform .08s,box-shadow .08s}.lo:active{transform:translateY(2px);box-shadow:none}
 h2>.btn,td .btn,.acts .btn,.row .btn{margin-bottom:3px}
 @media (prefers-reduced-motion:reduce){.btn,.chip,.lo{transition:none!important}.btn:hover,.btn:active{transform:none!important}}
+
+/* ===================== 3D — QOLGAN BARCHA TUGMALAR ===================== */
+.lo,.mh button,.pnbi,.phadd,.acct,.alrt .chs button,.accchip,.lp,.chip,.tag.tbtn,.qrc button,.sc button{
+ --e:3px;--edge:color-mix(in srgb,var(--bd) 70%,#000 18%);
+ background-image:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,0) 60%,rgba(0,0,0,.035));
+ box-shadow:0 var(--e) 0 var(--edge),0 calc(var(--e) * 2) 10px -4px rgba(1,4,9,.18),inset 0 1px 0 rgba(255,255,255,.9)!important;
+ transform:translateY(0);transition:transform .08s ease,box-shadow .08s ease,filter .15s,border-color .15s!important}
+.lo,.chip,.tag.tbtn,.accchip,.acct,.alrt .chs button,.sc button{--e:2px}
+.lp{--e:4px}
+.lo:active,.mh button:active,.pnbi:active,.phadd:active,.acct:active,.alrt .chs button:active,.accchip:active,.lp:active,.chip:active,.tag.tbtn:active,.qrc button:active,.sc button:active{
+ transform:translateY(var(--e))!important;box-shadow:0 0 0 var(--edge),inset 0 2px 4px rgba(0,0,0,.14)!important;transition-duration:.03s!important}
+@media (hover:hover){.lo:hover,.mh button:hover,.pnbi:hover,.phadd:hover,.acct:hover,.alrt .chs button:hover,.lp:hover,.chip:hover,.tag.tbtn:hover,.sc button:hover{transform:translateY(-1px);box-shadow:0 calc(var(--e) + 1px) 0 var(--edge),0 calc(var(--e) * 3) 14px -5px rgba(1,4,9,.22),inset 0 1px 0 rgba(255,255,255,.9)!important}}
+.chip.on,.chip.act{--edge:color-mix(in srgb,var(--pri) 55%,#000);background-image:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 60%)}
+.acct{--edge:color-mix(in srgb,var(--ok) 45%,#000)}.acct.no{--edge:color-mix(in srgb,var(--er) 50%,#000)}
+.lp.out{--edge:color-mix(in srgb,var(--wa) 45%,var(--bd))}
+/* yon menyu: faol bo'lim bo'rtib turadi, qolganlari sichqoncha borganda ko'tariladi */
+@media (min-width:881px){
+ nav button{transition:transform .08s,box-shadow .08s,background .15s!important}
+ nav button.on{background-image:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));box-shadow:0 2px 0 color-mix(in srgb,var(--pri) 45%,#000),0 4px 10px -4px color-mix(in srgb,var(--pri) 50%,transparent),inset 0 1px 0 rgba(255,255,255,.6)!important}
+ nav button:hover:not(.on){background:var(--card);box-shadow:0 2px 0 color-mix(in srgb,var(--bd) 70%,#000 18%),inset 0 1px 0 rgba(255,255,255,.8);transform:translateY(-1px)}
+ nav button:active{transform:translateY(2px);box-shadow:inset 0 2px 4px rgba(0,0,0,.12)!important}
+}
+/* telefon menyusi: har bir bo'lim — 3D plitka */
+@media (max-width:880px){
+ nav button{background-image:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,0) 60%,rgba(0,0,0,.035));box-shadow:0 3px 0 color-mix(in srgb,var(--bd) 70%,#000 18%),0 6px 10px -4px rgba(1,4,9,.16),inset 0 1px 0 rgba(255,255,255,.9)!important;transition:transform .08s,box-shadow .08s!important}
+ nav button.on{box-shadow:0 3px 0 color-mix(in srgb,var(--pri) 50%,#000),0 6px 12px -4px color-mix(in srgb,var(--pri) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.7)!important}
+ nav button:active{transform:translateY(3px);box-shadow:inset 0 2px 4px rgba(0,0,0,.14)!important}
+ /* pastki panel */
+ #bb button{transition:transform .08s,background .15s}
+ #bb button:not(.fab):active{transform:translateY(2px)}
+ #bb button.on:not(.fab){background:linear-gradient(180deg,color-mix(in srgb,var(--pri) 7%,transparent),color-mix(in srgb,var(--pri) 14%,transparent));box-shadow:inset 0 2px 4px color-mix(in srgb,var(--pri) 18%,transparent),inset 0 -1px 0 rgba(255,255,255,.5)}
+}
+.fab{background:linear-gradient(180deg,#ff4a42 0%,#e10600 55%,#c40000 100%)!important;box-shadow:0 5px 0 #8f0000,0 12px 22px -4px rgba(225,6,0,.55),inset 0 2px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.15)!important;transition:transform .08s,box-shadow .08s!important}
+.fab:active{transform:translateY(5px)!important;box-shadow:0 0 0 #8f0000,0 3px 8px rgba(225,6,0,.4),inset 0 3px 6px rgba(0,0,0,.25)!important}
+/* tungi rejim */
+:root[data-theme=dark] :is(.lo,.mh button,.pnbi,.phadd,.alrt .chs button,.accchip,.lp,.chip:not(.on):not(.act),.tag.tbtn,.qrc button,.sc button){--edge:#000;background-image:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 60%,rgba(0,0,0,.15));box-shadow:0 var(--e) 0 #000,0 calc(var(--e) * 2) 12px -4px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08)!important}
+:root[data-theme=dark] nav button:not(.on){background-image:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0))}
+@media (max-width:880px){:root[data-theme=dark] nav button:not(.on){box-shadow:0 3px 0 #000,inset 0 1px 0 rgba(255,255,255,.07)!important}}
+@media (prefers-color-scheme:dark){
+ :root:not([data-theme=light]) :is(.lo,.mh button,.pnbi,.phadd,.alrt .chs button,.accchip,.lp,.chip:not(.on):not(.act),.tag.tbtn,.qrc button,.sc button){--edge:#000;background-image:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 60%,rgba(0,0,0,.15));box-shadow:0 var(--e) 0 #000,0 calc(var(--e) * 2) 12px -4px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08)!important}
+ :root:not([data-theme=light]) nav button:not(.on){background-image:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0))}}
+@media (max-width:880px) and (prefers-color-scheme:dark){:root:not([data-theme=light]) nav button:not(.on){box-shadow:0 3px 0 #000,inset 0 1px 0 rgba(255,255,255,.07)!important}}
+.rg{padding-bottom:4px}
+@media (prefers-reduced-motion:reduce){.lo,.lp,.chip,.fab,nav button,#bb button{transition:none!important}}
 </style>
 </head>
 <body class="lock booting">
