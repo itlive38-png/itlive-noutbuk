@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!--build:2026121901-->
+<!--build:2026121903-->
 <html lang="uz">
 <head>
 <meta charset="utf-8">
@@ -570,6 +570,44 @@ input[type=checkbox]:active:before{width:28px}input[type=checkbox]:checked:activ
 .holl .hd{font-weight:650;font-size:14px;min-width:86px;font-variant-numeric:tabular-nums}.holl .hd small{display:block;font-weight:400;color:var(--mut);font-size:11.5px}
 .holl .hn{flex:1;min-width:0;font-size:14px}.holl .btn{min-height:30px;padding:2px 10px!important;font-size:17px;margin:0}
 .grid2{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important}.grid2>*{min-width:0}.grid2 input,.grid2 select{min-width:0;max-width:100%}
+
+/* ===================== TUZATISH: iOS kaliti (Safari'da ham), menyuni yopish tugmasi ===================== */
+/* Kalit: tutqich psevdo-element emas, fon qatlami bilan chiziladi — iPhone Safari'da ham aniq ishlaydi */
+input[type=checkbox]{-webkit-appearance:none!important;appearance:none!important;box-sizing:border-box!important;width:51px!important;height:31px!important;min-width:51px;min-height:0!important;max-width:none!important;padding:0!important;margin:0!important;border:0!important;border-radius:999px!important;flex:none!important;display:inline-block;vertical-align:middle;cursor:pointer;
+ background-color:rgba(120,120,128,.16)!important;
+ background-image:radial-gradient(circle at center,#fff 0 13.5px,rgba(0,0,0,.13) 14px,rgba(0,0,0,.05) 15px,transparent 15.5px)!important;
+ background-size:31px 31px!important;background-repeat:no-repeat!important;background-position:0 0!important;
+ transition:background-position .3s cubic-bezier(.34,1.4,.64,1),background-color .25s ease!important;box-shadow:none!important;outline-offset:2px}
+input[type=checkbox]:checked{background-color:#34c759!important;background-position:20px 0!important}
+input[type=checkbox]:before,input[type=checkbox]:after{content:none!important;display:none!important}
+input[type=checkbox]:disabled{opacity:.5;cursor:not-allowed}
+:root[data-theme=dark] input[type=checkbox]:not(:checked){background-color:rgba(120,120,128,.36)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) input[type=checkbox]:not(:checked){background-color:rgba(120,120,128,.36)!important}}
+input[type=checkbox]:checked{background-color:var(--okb,#34c759)!important}
+/* kalit yonidagi yozuv bilan tekislash */
+label:has(>input[type=checkbox]){display:flex!important;align-items:center;gap:10px;cursor:pointer}
+.accs label:has(>input[type=checkbox]){justify-content:space-between;min-height:44px;padding:6px 8px 6px 12px!important}
+/* menyuni yopish — iOS'dagi kulrang doira */
+nav .mh button,nav .mh button:hover{width:30px!important;height:30px!important;min-height:0!important;padding:0!important;border:0!important;border-radius:50%!important;background:rgba(120,120,128,.16)!important;background-image:none!important;box-shadow:none!important;color:var(--mut)!important;display:grid!important;place-items:center;transform:none!important}
+nav .mh button:active{transform:scale(.88)!important;background:rgba(120,120,128,.28)!important}
+nav .mh button svg{width:13px;height:13px;stroke-width:3}nav .mh button svg,nav .mh button svg *{stroke:var(--mut)!important;color:var(--mut)!important;fill:none!important}
+nav .mh{padding:4px 4px 6px!important}nav .mh b,nav .mh span{font-size:20px;font-weight:700;letter-spacing:-.02em}
+/* old qatlamdagi qor menyu va oynalar ustiga chiqmasin */
+#snowf{z-index:30!important}
+
+/* iOS qatori: yozuv chapda, kalit o'ngda */
+.accs{display:grid!important;gap:0!important;border-radius:12px;background:var(--card);box-shadow:0 0 0 .5px var(--bd);overflow:hidden}
+.accs label:has(>input[type=checkbox]){width:100%;justify-content:space-between;background:transparent!important;border-radius:0!important;border-bottom:.5px solid var(--bd)!important;color:var(--tx)!important;font-size:15px!important;font-weight:400;min-height:48px;padding:6px 12px 6px 14px!important}
+.accs label:has(>input[type=checkbox]):last-child{border-bottom:0!important}
+.accs label>input[type=checkbox]{order:2}.accs label>span{order:1;color:var(--tx)}
+.accq .accs,.accs:has(.acct),.accs:has(.accchip){display:flex!important;gap:6px!important;background:none;box-shadow:none;border-radius:0;overflow:visible}
+/* fokus: yumshoq halqa (xatoga o'xshamasin) */
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px color-mix(in srgb,#0a84ff 35%,transparent)!important;background:var(--card)}
+
+label:has(>input[type=checkbox])>input[type=checkbox]{order:2}
+dialog label:has(>input[type=checkbox]):not(.accs label){justify-content:space-between;width:100%;min-height:50px;padding:8px 12px 8px 14px!important;margin-top:12px!important;background:var(--card);border-radius:12px;box-shadow:0 0 0 .5px var(--bd);color:var(--tx)!important;font-size:14.5px!important;line-height:1.35;text-transform:none!important}
+dialog label:has(>input[type=checkbox]):not(.accs label) *{color:inherit}
+dialog label:has(>input[type=checkbox])+label:has(>input[type=checkbox]){margin-top:-1px!important;border-top-left-radius:0;border-top-right-radius:0}
 </style>
 </head>
 <body class="lock booting">
