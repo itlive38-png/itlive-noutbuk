@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!--build:2026121620-->
+<!--build:2026121621-->
 <html lang="uz">
 <head>
 <meta charset="utf-8">
@@ -390,6 +390,122 @@ h2>.btn,td .btn,.acts .btn,.row .btn{margin-bottom:3px}
 .tag{max-width:100%;overflow-wrap:anywhere}
 td,.card,.dl,dialog{overflow-wrap:anywhere}
 @media (min-width:881px){.btn.sm{min-height:30px;padding:5px 11px}.chip{min-height:30px}}
+
+/* =====================================================================
+   iOS USLUBI — Apple Human Interface uslubida yakuniy qatlam
+   SF shrift · guruhlangan oq bloklar · shishasimon panellar · katta sarlavhalar · iOS kalitlari
+   ===================================================================== */
+:root{--sf:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+ --mono:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,sans-serif;
+ --bg:#f2f2f7;--card:#fff;--inp:#fff;--hov:#e9e9ee;--tx:#000;--mut:#8a8a8e;--bd:rgba(60,60,67,.16);--sep:rgba(60,60,67,.29);--fill:rgba(118,118,128,.12);
+ --pri:#e10600;--btn:#e10600;--pri2:#ffe9e8;--ok:#248a3d;--okb:#34c759;--ok2:#e4f8e9;--wa:#c27c00;--wa2:#fff4dc;--er:#ff3b30;--er2:#ffe9e8;--r:14px;--glass:rgba(249,249,251,.78)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--card:#1c1c1e;--inp:#1c1c1e;--hov:#2c2c2e;--tx:#fff;--mut:#98989f;--bd:rgba(84,84,88,.55);--sep:rgba(84,84,88,.65);--fill:rgba(118,118,128,.24);--pri:#ff453a;--pri2:#3a1715;--ok:#30d158;--okb:#30d158;--ok2:#0f2b17;--wa:#ffd60a;--wa2:#2e2706;--er:#ff453a;--er2:#3a1715;--glass:rgba(22,22,24,.78)}}
+:root[data-theme=dark]{--bg:#000;--card:#1c1c1e;--inp:#1c1c1e;--hov:#2c2c2e;--tx:#fff;--mut:#98989f;--bd:rgba(84,84,88,.55);--sep:rgba(84,84,88,.65);--fill:rgba(118,118,128,.24);--pri:#ff453a;--pri2:#3a1715;--ok:#30d158;--okb:#30d158;--ok2:#0f2b17;--wa:#ffd60a;--wa2:#2e2706;--er:#ff453a;--er2:#3a1715;--glass:rgba(22,22,24,.78)}
+html,body,button,input,select,textarea{font-family:var(--sf)}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter-spacing:-.01em;font-feature-settings:"tnum" 1}
+body:before{display:none!important}
+/* katta sarlavhalar (Large Title) */
+#app>h2:first-child,#app>.hero h1,.hero h1{font-size:30px!important;font-weight:700!important;letter-spacing:-.025em!important;line-height:1.15}
+h2{font-weight:700;letter-spacing:-.02em}
+dialog h2{font-size:20px;font-weight:700}
+/* guruhlangan bloklar */
+.card{border:0!important;border-radius:var(--r);box-shadow:0 1px 2px rgba(0,0,0,.04),0 0 0 .5px var(--bd)}
+.stat{border-radius:18px}.stat b{font-weight:700;letter-spacing:-.03em}
+.hero{border:0!important;border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--pri) 12%,var(--card)),var(--card) 70%)!important;box-shadow:0 1px 2px rgba(0,0,0,.04),0 0 0 .5px var(--bd)}
+.pcl,.lbl,label{font-family:var(--sf);letter-spacing:0}
+.pcl{font-size:12.5px;font-weight:500;text-transform:uppercase;color:var(--mut);letter-spacing:.02em}
+dialog label{font-size:13px;font-weight:500;color:var(--mut);text-transform:none}
+/* ro'yxat qatorlari: iOS separatorlari */
+table{border-collapse:separate;border-spacing:0}
+th{font:500 12.5px var(--sf)!important;text-transform:uppercase;letter-spacing:.02em!important;color:var(--mut)!important;background:transparent!important}
+td{border-color:var(--bd)!important}
+.sl>div,.rli,.feed>div,.tl>div{border-color:var(--bd)!important}
+/* maydonlar */
+input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{border:0;border-radius:11px;background:var(--fill);padding:11px 13px;min-height:44px;font-size:16px;transition:box-shadow .15s,background .15s}
+input:focus,select:focus,textarea:focus{outline:0;background:var(--card);box-shadow:0 0 0 2px color-mix(in srgb,var(--pri) 70%,transparent)}
+select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238a8a8e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:34px!important}
+/* iOS kaliti (switch) */
+input[type=checkbox]{-webkit-appearance:none;appearance:none;width:44px;height:27px;flex:none;border-radius:999px;background:var(--fill);position:relative;cursor:pointer;transition:background .2s;vertical-align:middle;margin:0;border:0}
+input[type=checkbox]:before{content:"";position:absolute;top:2px;left:2px;width:23px;height:23px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.18),0 0 0 .5px rgba(0,0,0,.04);transition:transform .22s cubic-bezier(.3,.7,.4,1)}
+input[type=checkbox]:checked{background:var(--okb)}input[type=checkbox]:checked:before{transform:translateX(17px)}
+input[type=checkbox]:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+/* tugmalar — iOS shakli + yumshoq 3D */
+.btn{border-radius:12px!important;font-weight:600;letter-spacing:-.01em;min-height:40px;padding:9px 16px;border:0!important}
+.btn.sm{border-radius:10px!important;min-height:32px;padding:6px 12px}
+.btn.ghost{background-color:var(--card)!important;color:var(--pri)!important;box-shadow:0 2px 0 color-mix(in srgb,var(--bd) 90%,#000 10%),0 0 0 .5px var(--bd),0 4px 10px -4px rgba(0,0,0,.12)!important}
+.btn.ghost .ic{color:var(--pri)}
+.btn:not(.ghost):not(.er){box-shadow:0 2px 0 var(--edge),0 6px 14px -4px color-mix(in srgb,var(--edge) 55%,transparent),inset 0 1px 0 rgba(255,255,255,.28)!important}
+.btn.er{color:var(--er)!important;background-color:var(--card)!important}
+.btn:active:not(:disabled){transform:translateY(2px) scale(.98)!important;opacity:.85}
+.chip{border:0!important;border-radius:999px!important;background:var(--fill)!important;background-image:none!important;color:var(--tx);font:500 14px var(--sf)!important;padding:7px 14px;box-shadow:none!important}
+.chip.on,.chip.act{background:var(--tx)!important;color:var(--bg)!important;box-shadow:0 2px 6px rgba(0,0,0,.18)!important}
+.chip:active{transform:scale(.96)!important}
+.tag{border:0!important;border-radius:999px;font:500 12px var(--sf)!important;padding:3px 9px;letter-spacing:0!important}
+.lo{border:0!important;border-radius:11px!important;background:var(--fill)!important;background-image:none!important;box-shadow:none!important;font-family:var(--sf)}
+.lo:active{transform:scale(.95)!important;opacity:.8}
+/* xona kartalari — iOS plitkalari */
+.lp{border:0!important;border-radius:16px!important;background:var(--card)!important;background-image:none!important;box-shadow:0 1px 2px rgba(0,0,0,.05),0 0 0 .5px var(--bd),0 3px 0 color-mix(in srgb,var(--bd) 80%,#000 6%)!important}
+.lp:active{transform:translateY(2px) scale(.97)!important;box-shadow:0 0 0 .5px var(--bd)!important}
+.lp.out{background:color-mix(in srgb,var(--wa) 9%,var(--card))!important}
+.lp b{font-family:var(--sf);font-weight:700;letter-spacing:-.02em}
+/* yon panel (iPad sidebar) */
+@media (min-width:881px){
+ header.side{background:color-mix(in srgb,var(--bg) 70%,var(--card))!important;border-right:.5px solid var(--sep)!important}
+ nav button{border-radius:10px!important;font:500 15px var(--sf)!important;padding:8px 10px!important;box-shadow:none!important;background-image:none!important}
+ nav button.on{background:var(--pri)!important;color:#fff!important;box-shadow:0 4px 12px -4px color-mix(in srgb,var(--pri) 60%,transparent)!important}
+ nav button.on .ic{color:#fff!important}
+ nav button:hover:not(.on){background:var(--fill)!important;transform:none!important;box-shadow:none!important}
+ main{padding-top:28px}
+}
+/* telefon: shishasimon tepa va pastki panel */
+@media (max-width:880px){
+ header.side{background:transparent!important;border-bottom:.5px solid var(--sep)!important;box-shadow:none!important;isolation:isolate}
+ header.side:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);pointer-events:none}
+ #bb{background:var(--glass)!important;-webkit-backdrop-filter:saturate(180%) blur(20px)!important;backdrop-filter:saturate(180%) blur(20px)!important;border-top:.5px solid var(--sep)!important}
+ #bb button:not(.fab){font:500 10.5px var(--sf)!important;color:var(--mut)}
+ #bb button.on:not(.fab){background:none!important;box-shadow:none!important;color:var(--pri)!important}
+ #bb button.on:not(.fab) .ic{color:var(--pri)}
+ #bb button:not(.fab):active{transform:scale(.9)!important}
+ .fab{border-radius:50%!important}
+ /* menyu — iOS sheet */
+ nav{background:var(--bg)!important;border-radius:14px 14px 0 0!important}
+ nav button{border-radius:14px!important;background:var(--card)!important;background-image:none!important;box-shadow:0 0 0 .5px var(--bd),0 2px 0 color-mix(in srgb,var(--bd) 80%,#000 6%)!important;font:500 14px var(--sf)!important}
+ nav button.on{background:var(--pri)!important;color:#fff!important}nav button.on .ic{color:#fff!important}
+ nav:before{content:"";display:block;grid-column:1/-1;width:36px;height:5px;border-radius:3px;background:var(--sep);margin:2px auto 4px}
+ /* oynalar — pastdan chiqadigan iOS sheet */
+ dialog:not(#ask){border:0!important;border-radius:14px 14px 0 0!important;background:var(--bg)!important;padding-top:26px!important;box-shadow:0 -10px 40px rgba(0,0,0,.25)!important}
+ dialog:not(#ask):before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:36px;height:5px;border-radius:3px;background:var(--sep)}
+ dialog[open]:not(#ask){animation:iosUp .34s cubic-bezier(.2,.8,.2,1)}
+ #app>h2:first-child{font-size:28px!important}
+}
+@keyframes iosUp{from{transform:translateY(100%)}to{transform:none}}
+dialog{border:0!important;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(0,0,0,.32);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+dialog .auto{background:var(--card)!important;border:0!important;border-radius:12px!important;box-shadow:0 0 0 .5px var(--bd)}
+/* iOS ogohlantirish oynasi (Alert) */
+#ask{width:min(290px,86vw)!important;padding:20px 0 0!important;border-radius:16px!important;background:var(--glass)!important;-webkit-backdrop-filter:saturate(180%) blur(30px);backdrop-filter:saturate(180%) blur(30px);margin:auto!important;animation:iosPop .22s cubic-bezier(.2,.9,.3,1.2)}
+#ask .aski{display:none}
+#ask h3{font:600 17px var(--sf);margin:0 16px 4px;letter-spacing:-.02em}
+#ask p{font:400 13.5px/1.35 var(--sf);margin:0 16px 14px;color:var(--tx);opacity:.85}
+#ask input{margin:0 16px 14px;width:calc(100% - 32px);min-height:36px;padding:7px 10px;border-radius:8px}
+#ask .acts{display:flex;gap:0!important;margin:0!important;border-top:.5px solid var(--sep);flex-direction:row}
+#ask .acts .btn{flex:1;margin:0!important;border-radius:0!important;background:none!important;background-image:none!important;box-shadow:none!important;color:#0a84ff!important;font:400 17px var(--sf)!important;min-height:44px;text-shadow:none;transform:none!important}
+#ask .acts .btn+.btn{border-left:.5px solid var(--sep)!important;font-weight:600!important}
+#ask .acts .btn.dng{color:var(--er)!important}
+#ask .acts .btn:active{background:var(--fill)!important}
+@keyframes iosPop{from{transform:scale(1.15);opacity:0}to{transform:none;opacity:1}}
+/* bildirishnoma — iOS Dynamic Island uslubidagi kapsula */
+.toast{font:600 14px var(--sf)!important;border-radius:999px!important;padding:11px 20px!important;background:rgba(28,28,30,.92)!important;color:#fff!important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 10px 30px rgba(0,0,0,.25)!important}
+/* kirish ekrani */
+.gbox{border:0!important;border-radius:22px!important;box-shadow:0 20px 50px -10px rgba(0,0,0,.18),0 0 0 .5px var(--bd)!important}
+/* aralash */
+.docno,.rlt,.m{font-family:var(--sf)!important;font-variant-numeric:tabular-nums}
+.av{border-radius:50%!important;font-family:var(--sf)!important;font-weight:600}
+.alrt{border:0!important;box-shadow:0 0 0 .5px color-mix(in srgb,var(--er) 45%,transparent),0 1px 2px rgba(0,0,0,.04)!important}
+.alrt .chs button{border:0!important;background:var(--fill)!important;background-image:none!important;box-shadow:none!important;border-radius:10px!important;min-height:36px;padding:7px 12px!important}
+.accs label{border:0!important;background:var(--fill)!important;border-radius:10px!important}
+.acct{border:0!important;border-radius:10px!important;box-shadow:none!important;background-image:none!important}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:var(--sep);border-radius:8px}
 </style>
 </head>
 <body class="lock booting">
