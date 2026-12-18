@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!--build:2026121623-->
+<!--build:2026121901-->
 <html lang="uz">
 <head>
 <meta charset="utf-8">
@@ -662,7 +662,7 @@ let slowN=0;
 function slowOn(){if(++slowN===1)document.body.classList.add('slow');const t=document.getElementById('gwt'),w=document.getElementById('gws');if(t){t.textContent='Server uyg‘onmoqda…';w.textContent='Bir muddat ishlatilmagani uchun server uxlagan edi. Odatda 30–50 soniya.'}}
 function slowOff(){if(--slowN<=0){slowN=0;document.body.classList.remove('slow')}}
 async function api(m,u,b){
- const retry=m==='GET'||u==='/api/login',until=Date.now()+100e3;let slow=0,tm=setTimeout(()=>{slow=1;slowOn()},u==='/api/me'||u==='/api/login'?2500:6000),r;
+ const retry=m==='GET'||u==='/api/login',until=Date.now()+150e3;let slow=0,tm=setTimeout(()=>{slow=1;slowOn()},u==='/api/me'||u==='/api/login'?2500:6000),r;
  try{
   for(let n=0;;n++){
    try{r=await fetch(u,{method:m,headers:{'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined,credentials:'same-origin',cache:'no-store'});
