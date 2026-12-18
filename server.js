@@ -223,7 +223,7 @@ async function tgTick() {                       // har daqiqada va har so'rovda:
   const L = local();
   try {
     const last = c.last || {}; let ch = false;
-    if (c.remind !== false && L.hm >= (c.rtime || '17:30') && last.remind !== L.day && L.wd !== 0) { const t = remindText(); if (t) { await tgSend(t); for (const v of (c.viewers || []).filter(v => v.daily !== false)) await tgTo(v.id, t, KB).catch(e => console.error('Telegram (kuzatuvchi):', e.message)); } last.remind = L.day; ch = true; }
+    if (c.remind !== false && L.hm >= (c.rtime || '17:30') && last.remind !== L.day && dayInfoS(L.day).w) { const t = remindText(); if (t) { await tgSend(t); for (const v of (c.viewers || []).filter(v => v.daily !== false)) await tgTo(v.id, t, KB).catch(e => console.error('Telegram (kuzatuvchi):', e.message)); } last.remind = L.day; ch = true; }
     if (c.backup !== false && L.hm >= (c.btime || '21:00') && last.backup !== L.day) { await tgBackup('auto'); last.backup = L.day; ch = true; }
     if (ch) { const raw = { ...tgRaw(), last }; delete raw.err; await tgSave(raw); }
   } catch (e) { const raw = { ...tgRaw(), err: new Date(Date.now() + TZ).toISOString().slice(0, 16).replace('T', ' ') + ' — ' + e.message }; mem._tg = { ver: (mem._tg ? mem._tg.ver : 0) + 1, data: raw }; console.error('Telegram:', e.message); }
@@ -256,13 +256,18 @@ const who2 = (n, r) => H(n) + ((r || pRole(n)) ? ' <i>(' + H(r || pRole(n)) + ')
 const hm = ms => { const m = Math.max(0, Math.round(ms / 6e4)); return m >= 60 ? Math.floor(m / 60) + ' soat ' + (m % 60) + ' daq' : m + ' daq'; };
 const since = l => { const t = Date.parse(l.date + 'T' + (l.t || '00:00') + ':00+05:00'); return isNaN(t) ? '' : hm(Date.now() - t); };
 const inRep = id => (D().repairs || []).some(r => r.id === id && !r.back);
+const WDN = ['Yakshanba', 'Dushanba', 'Seshanba', 'Chorshanba', 'Payshanba', 'Juma', 'Shanba'];
+function dayInfoS(d) { const c = (D().cal) || {}, wd = c.wd || [1, 2, 3, 4, 5, 6], on = c.on || [], hol = c.hol || [];
+  if (on.includes(d)) return { w: true, why: 'qo‘lda ish kuni qilingan' }; const h = hol.find(x => x.d === d); if (h) return { w: false, why: h.n || 'bayram' };
+  const k = new Date(d + 'T12:00:00Z').getUTCDay(); return wd.includes(k) ? { w: true, why: WDN[k] } : { w: false, why: WDN[k] + ' — dam olish kuni' }; }
 const missOpen = () => (D().loans || []).filter(l => (l.miss || []).length && !l.missOk);
 function bHolat() {
   const d = D(), L = local(), day = L.day, R = (d.laptops || []).filter(x => x.group === 'room'), out = (d.loans || []).filter(l => !l.back);
   const rep = R.filter(x => inRep(x.id)).length, asg = (d.laptops || []).filter(x => x.group !== 'room' && x.holder), ppl = new Set(asg.map(x => x.holder)).size;
   const gToday = (d.loans || []).filter(l => l.date === day).length, bToday = (d.loans || []).filter(l => l.back && (l.bdate || l.date) === day).length, late = out.filter(l => l.date < day).length;
   const lb = LB(), lo = (lb.loans || []).filter(l => !l.bdate), ll = lo.filter(l => l.due && l.due < day).length, ms = missOpen().length;
-  return `📊 <b>IT Live — umumiy holat</b>\n<i>${fdd(day)}, ${L.hm}</i>\n\n💻 <b>Noutbuklar: ${(d.laptops || []).length} ta</b>\n• Xonada: ${R.length - out.length - rep} ta mavjud\n• Hozir berilgan: <b>${out.length}</b> ta${out.length ? ' → /berilgan' : ''}\n• Ta’mirda: ${rep} ta\n• Xodimlarga biriktirilgan: ${asg.length} ta (${ppl} xodim)\n\n📅 <b>Bugun:</b> berildi ${gToday} · qaytdi ${bToday}\n` +
+  const di = dayInfoS(day);
+  return `📊 <b>IT Live — umumiy holat</b>\n<i>${fdd(day)}, ${L.hm}</i> · ${di.w ? '🟢 ish kuni' : '🌙 dam olish kuni (' + H(di.why) + ')'}\n\n💻 <b>Noutbuklar: ${(d.laptops || []).length} ta</b>\n• Xonada: ${R.length - out.length - rep} ta mavjud\n• Hozir berilgan: <b>${out.length}</b> ta${out.length ? ' → /berilgan' : ''}\n• Ta’mirda: ${rep} ta\n• Xodimlarga biriktirilgan: ${asg.length} ta (${ppl} xodim)\n\n📅 <b>Bugun:</b> berildi ${gToday} · qaytdi ${bToday}\n` +
     (late || ms ? `\n⚠️ <b>Diqqat:</b>${late ? `\n• Oldingi kunlardan qaytmagan: <b>${late}</b> ta` : ''}${ms ? `\n• Aksessuari qaytmagan: <b>${ms}</b> ta` : ''} → /qaytmagan\n` : '\n✅ Muammo yo‘q\n') +
     `\n📚 <b>Kutubxona:</b> ${(lb.books || []).length} kitob · o‘quvchida ${lo.length}${ll ? ` · muddati o‘tgan <b>${ll}</b>` : ''}`;
 }
