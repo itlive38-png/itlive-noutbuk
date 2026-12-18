@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!--build:2026121622-->
+<!--build:2026121623-->
 <html lang="uz">
 <head>
 <meta charset="utf-8">
@@ -1100,7 +1100,7 @@ document.querySelectorAll('#app td>b:first-child').forEach(b=>{if(/^(NP\s?\d|K\d
  document.querySelectorAll('#app .btn').forEach(b=>{if(!b.textContent.trim()&&!b.getAttribute('aria-label')){const e=b.querySelector('.ic-edit'),t=b.querySelector('.ic-trash'),p=b.querySelector('.ic-pdf');const l=e?'Tahrirlash':t?'O‘chirish':p?'PDF':'';if(l){b.setAttribute('aria-label',l);b.title=l;b.classList.add('ion')}}})}
 let pageIn=true;
 /* ================= ISH KUNLARI: hafta kunlari, bayramlar, "bugun ish kuni" tugmasi ================= */
-function cal(){S.cal=S.cal||{wd:[1,2,3,4,5,6],hol:[],on:[]};S.cal.wd=S.cal.wd||[1,2,3,4,5,6];S.cal.hol=S.cal.hol||[];S.cal.on=S.cal.on||[];return S.cal}
+function cal(){S.cal=S.cal||{wd:[1,2,3,4,5,6],hol:[],on:[],sun:1};S.cal.wd=S.cal.wd||[1,2,3,4,5,6];S.cal.hol=S.cal.hol||[];S.cal.on=S.cal.on||[];if(!S.cal.sun){S.cal.wd=S.cal.wd.filter(x=>x!==0);S.cal.sun=1;setTimeout(save,0)}return S.cal}
 function dayInfo(d){d=d||today();const c=cal();if(c.on.includes(d))return{w:true,why:'Qo‘lda ish kuni qilingan',man:1};const h=c.hol.find(x=>x.d===d);if(h)return{w:false,why:h.n||'Bayram',man:h.manual?1:0};
  const wd=new Date(d+'T12:00:00').getDay();if(!c.wd.includes(wd))return{w:false,why:DAY[wd]+' — dam olish kuni'};return{w:true,why:DAY[wd]}}
 const isWork=d=>dayInfo(d).w;
