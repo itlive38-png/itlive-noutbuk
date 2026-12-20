@@ -1,0 +1,23 @@
+# Saytni ish vaqtida uyg'oq ushlab turadi (Render bepul tarifida server 15 daqiqa ishlatilmasa uxlaydi).
+# Natija: sayt darhol ochiladi, 502 xatosi kamayadi va Telegram'dagi kunlik hisobot (17:30) o'z vaqtida yuboriladi.
+# Vaqtlar UTC'da: 03:00–14:59 UTC = Toshkent vaqti bilan 08:00–19:59, dushanba–shanba.
+# O'chirish: GitHub → Actions → "Saytni uyg'oq ushlash" → ⋯ → Disable workflow (yoki shu faylni o'chiring).
+name: Saytni uyg'oq ushlash
+on:
+  schedule:
+    - cron: '*/10 3-14 * * 1-6'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping
+        run: |
+          for i in 1 2 3; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 90 https://itlive-noutbuk.onrender.com/healthz || true)
+            echo "Urinish $i: HTTP $code"
+            [ "$code" = "200" ] && exit 0
+            sleep 20
+          done
+          echo "Sayt javob bermadi"
