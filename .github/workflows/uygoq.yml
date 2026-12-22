@@ -1,28 +1,77 @@
-# Ertalabki uyg'otish (Render bepul tarifi, pulsiz).
+# Sayt nazorati: ertalab uyg'otish + 24/7 tekshiruv (Render bepul tarifi, pulsiz; ochiq repoda GitHub Actions ham bepul).
 # Ish vaqti: dushanba–shanba 08:00–20:00 (Toshkent). Kun davomida server o'zini o'zi uyg'oq ushlaydi
-# (server.js → keepAwake: 07:30 dan 20:00 gacha har 9 daqiqada).
-# Lekin kechasi uxlagan serverni o'zi uyg'ota olmaydi — buni shu workflow ertalab qiladi.
-# Kunduzgi soatlik ping — zaxira: server biror sabab bilan uxlab qolsa, uyg'otib qo'yadi.
-# Vaqtlar UTC'da (Toshkent = UTC+5), dushanba–shanba. GitHub jadvalni 5–60 daqiqa kechiktirishi mumkin, shuning uchun ertalab bir necha urinish.
-# O'chirish: GitHub → Actions → "Saytni uyg'oq ushlash" → ⋯ → Disable workflow (yoki shu faylni o'chiring).
-name: Saytni uyg'oq ushlash
+# (server.js → keepAwake: 07:30 dan 20:00 gacha har 9 daqiqada). Kechasi uxlagan serverni esa shu workflow ertalab uyg'otadi.
+# Har bir ishga tushishda sayt chuqur tekshiriladi: server, baza (/healthz?deep=1), bosh sahifa, katalog, kitoblar API, service worker.
+# Muammo bo'lsa: ishga tushish qizil bo'ladi va repoda "sayt-nazorati" yorlig'li issue ochiladi (GitHub egasiga xabar yuboradi);
+# sayt tiklanganda issue o'zi yopiladi. Telegram'ga ham yuborish uchun (ixtiyoriy): repo Settings → Secrets → Actions'ga
+# TG_TOKEN (bot tokeni) va TG_CHAT (chat id) qo'shing.
+# Vaqtlar UTC'da (Toshkent = UTC+5). GitHub jadvalni 5–60 daqiqa kechiktirishi mumkin, shuning uchun ertalab bir necha urinish.
+# Kechasi va yakshanba tekshiruvlari serverni ~15 daqiqaga uyg'otadi: oyiga taxminan +30 soat (jami ~360 / 750 soat).
+name: Sayt nazorati
 on:
   schedule:
-    - cron: '20,30,40,50 2 * * 1-6'   # 07:20, 07:30, 07:40, 07:50 Toshkent — 08:00 gacha uyg'onib tursin
-    - cron: '*/15 3 * * 1-6'          # 08:00–08:45 Toshkent (zaxira)
-    - cron: '7 4-14 * * 1-6'          # 09:07–19:07 Toshkent, soatiga bir marta (zaxira)
+    - cron: '20,30,40,50 2 * * 1-6'   # 07:20–07:50 Toshkent — 08:00 gacha uyg'onib tursin
+    - cron: '*/15 3 * * 1-6'          # 08:00–08:45 Toshkent
+    - cron: '7,37 4-14 * * 1-6'       # 09:07–19:37 Toshkent, har 30 daqiqada
+    - cron: '7 18,21,0 * * *'         # 23:07, 02:07, 05:07 Toshkent — tungi tekshiruv (har kuni)
+    - cron: '7 3,6,9,12,15 * * 0'     # yakshanba 08:07–20:07 Toshkent, har 3 soatda
   workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: sayt-nazorati
+  cancel-in-progress: false
 jobs:
-  ping:
+  check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
+    env:
+      SITE: https://itlive-noutbuk.onrender.com
     steps:
-      - name: Ping
+      - name: Server va baza (uyg'otish bilan)
+        id: health
         run: |
-          for i in 1 2 3; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 90 https://itlive-noutbuk.onrender.com/healthz || true)
-            echo "Urinish $i: HTTP $code"
-            [ "$code" = "200" ] && exit 0
+          ok=0; code=""; json=""
+          for i in 1 2 3 4; do
+            body=$(curl -s --max-time 90 -w '\n%{http_code}' "$SITE/healthz?deep=1" || true)
+            code=$(echo "$body" | tail -n1); json=$(echo "$body" | head -n -1 | head -c 300)
+            echo "Urinish $i: HTTP $code $json"
+            if [ "$code" = "200" ] && echo "$json" | grep -q '"ok":true'; then ok=1; break; fi
             sleep 20
           done
-          echo "Sayt javob bermadi"
+          if [ "$ok" != "1" ]; then echo "xato=Server yoki baza javob bermadi (HTTP $code)" >> "$GITHUB_OUTPUT"; exit 1; fi
+      - name: Sahifalar
+        id: pages
+        run: |
+          bad=""
+          chk() { code=$(curl -s -o /tmp/p --max-time 30 -w '%{http_code}' "$SITE$1" || true); if [ "$code" != "200" ] || ! grep -q "$2" /tmp/p; then bad="$bad $1(HTTP $code)"; fi; echo "$1 → $code"; }
+          chk / 'IT Live'
+          chk /kitoblar.html 'Kutubxona'
+          chk /api/public/books '"books"'
+          chk /sw.js 'itlive-v'
+          chk /manifest.webmanifest 'IT Live'
+          if [ -n "$bad" ]; then echo "xato=Sahifa ochilmadi:$bad" >> "$GITHUB_OUTPUT"; exit 1; fi
+      - name: Muammo haqida xabar
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT: ${{ secrets.TG_CHAT }}
+          XATO: ${{ steps.health.outputs.xato }}${{ steps.pages.outputs.xato }}
+        run: |
+          msg="⚠️ IT Live sayti: ${XATO:-tekshiruv xatosi}. Vaqt: $(TZ=Asia/Tashkent date '+%d.%m.%Y %H:%M'). Tafsilot: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          echo "$msg"
+          gh label create sayt-nazorati --color B60205 --description "Avtomatik sayt nazorati" --repo "$GITHUB_REPOSITORY" 2>/dev/null || true
+          n=$(gh issue list --repo "$GITHUB_REPOSITORY" --label sayt-nazorati --state open --json number -q '.[0].number' 2>/dev/null || true)
+          if [ -n "$n" ]; then gh issue comment "$n" --repo "$GITHUB_REPOSITORY" --body "$msg" || true
+          else gh issue create --repo "$GITHUB_REPOSITORY" --label sayt-nazorati --title "Sayt ishlamayapti: ${XATO:-tekshiruv xatosi}" --body "$msg" || true; fi
+          if [ -n "$TG_TOKEN" ] && [ -n "$TG_CHAT" ]; then curl -s -o /dev/null --max-time 20 "https://api.telegram.org/bot$TG_TOKEN/sendMessage" --data-urlencode "chat_id=$TG_CHAT" --data-urlencode "text=$msg" || true; fi
+      - name: Tiklangan bo'lsa issue yopiladi
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for n in $(gh issue list --repo "$GITHUB_REPOSITORY" --label sayt-nazorati --state open --json number -q '.[].number' 2>/dev/null || true); do
+            gh issue close "$n" --repo "$GITHUB_REPOSITORY" --comment "✅ Sayt yana ishlayapti ($(TZ=Asia/Tashkent date '+%d.%m.%Y %H:%M'))." || true
+          done

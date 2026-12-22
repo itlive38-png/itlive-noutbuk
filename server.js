@@ -528,7 +528,14 @@ const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://x');
     if ((req.headers['x-forwarded-proto'] || '') === 'https') res.setHeader('Strict-Transport-Security', 'max-age=15552000');
-    if (url.pathname === '/healthz') { res.writeHead(200); return res.end('ok'); }
+    if (url.pathname === '/healthz') {
+      if (!url.searchParams.has('deep')) { res.writeHead(200); return res.end('ok'); }   // uyg'oq ushlash ping'i — tez javob
+      // Nazorat uchun chuqur tekshiruv: baza javob beryaptimi, saqlanmay qolgan yozuv bormi (maxfiy ma'lumot qaytarilmaydi)
+      let dbOk = true;
+      if (pool) { try { await Promise.race([pool.query('select 1'), new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 8000))]); } catch (e) { dbOk = false; console.error('Nazorat: baza javob bermadi:', e.message); } }
+      const h = { ok: dbOk && retry.size === 0, baza: pool ? 'postgres' : 'fayl', bazaOk: dbOk, kutilayotganYozuv: retry.size, malumot: Object.keys(mem).length, ishlayapti: Math.round(process.uptime()) };
+      res.writeHead(h.ok ? 200 : 503, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); return res.end(JSON.stringify(h));
+    }
     if (url.pathname.startsWith('/api/')) return await api(req, res, url);
     const rel = url.pathname === '/' ? '/index.html' : url.pathname === '/kitoblar' ? '/kitoblar.html' : decodeURIComponent(url.pathname);
     const f = resolveStatic(rel);
