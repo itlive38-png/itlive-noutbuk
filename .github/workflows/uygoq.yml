@@ -1,5 +1,6 @@
 # Ertalabki uyg'otish (Render bepul tarifi, pulsiz).
-# Kun davomida server o'zini o'zi uyg'oq ushlaydi (server.js → keepAwake: ish kunlari 07:30–19:30, har 9 daqiqada).
+# Ish vaqti: dushanba–shanba 08:00–20:00 (Toshkent). Kun davomida server o'zini o'zi uyg'oq ushlaydi
+# (server.js → keepAwake: 07:30 dan 20:00 gacha har 9 daqiqada).
 # Lekin kechasi uxlagan serverni o'zi uyg'ota olmaydi — buni shu workflow ertalab qiladi.
 # Kunduzgi soatlik ping — zaxira: server biror sabab bilan uxlab qolsa, uyg'otib qo'yadi.
 # Vaqtlar UTC'da (Toshkent = UTC+5), dushanba–shanba. GitHub jadvalni 5–60 daqiqa kechiktirishi mumkin, shuning uchun ertalab bir necha urinish.
@@ -7,9 +8,9 @@
 name: Saytni uyg'oq ushlash
 on:
   schedule:
-    - cron: '30,45 2 * * 1-6'   # 07:30, 07:45 Toshkent
-    - cron: '*/15 3 * * 1-6'    # 08:00–08:45 Toshkent
-    - cron: '7 4-13 * * 1-6'    # 09:07–18:07 Toshkent, soatiga bir marta (zaxira)
+    - cron: '20,30,40,50 2 * * 1-6'   # 07:20, 07:30, 07:40, 07:50 Toshkent — 08:00 gacha uyg'onib tursin
+    - cron: '*/15 3 * * 1-6'          # 08:00–08:45 Toshkent (zaxira)
+    - cron: '7 4-14 * * 1-6'          # 09:07–19:07 Toshkent, soatiga bir marta (zaxira)
   workflow_dispatch:
 jobs:
   ping:

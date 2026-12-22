@@ -345,11 +345,15 @@ async function tgHandle(m) {
    Render bepul serveri 15 daqiqa kiruvchi so'rov bo'lmasa uxlaydi, keyingi kirishda 30–50 soniya uyg'onadi (502 xatosi shundan).
    Ish vaqtida server har 9 daqiqada o'zining tashqi manziliga (/healthz) so'rov yuboradi: so'rov Render orqali qaytib keladi
    va kiruvchi trafik hisoblanadi, server uxlamaydi. Kechasi va dam olish kunlari (kalendar bo'yicha) ping yo'q — server uxlaydi,
-   bepul 750 soat/oy limiti tejaladi (~12 soat × 26 ish kuni ≈ 320 soat). Ertalab birinchi uyg'otishni GitHub Actions qiladi.
-   Sozlash (ixtiyoriy): AWAKE_FROM=07:30, AWAKE_TO=19:30 (Toshkent vaqti), o'chirish: KEEP_AWAKE=0 */
-const AWAKE_FROM = /^\d\d:\d\d$/.test(process.env.AWAKE_FROM || '') ? process.env.AWAKE_FROM : '07:30';
-const AWAKE_TO = /^\d\d:\d\d$/.test(process.env.AWAKE_TO || '') ? process.env.AWAKE_TO : '19:30';
-const awakeNow = () => { const L = local(); return L.hm >= AWAKE_FROM && L.hm < AWAKE_TO && dayInfoS(L.day).w; };
+   bepul 750 soat/oy limiti tejaladi (~12,5 soat × 26 ish kuni ≈ 330 soat). Ertalab birinchi uyg'otishni GitHub Actions qiladi.
+   Ish vaqti: 08:00–20:00 (Toshkent). Server 08:00 da allaqachon tayyor turishi uchun ping AWAKE_FROM dan 30 daqiqa oldin boshlanadi;
+   oxirgi ping 20:00 gacha, Render undan keyin yana ~15 daqiqa kutib uxlaydi.
+   Sozlash (ixtiyoriy): AWAKE_FROM=08:00, AWAKE_TO=20:00 (Toshkent vaqti), o'chirish: KEEP_AWAKE=0 */
+const AWAKE_FROM = /^\d\d:\d\d$/.test(process.env.AWAKE_FROM || '') ? process.env.AWAKE_FROM : '08:00';
+const AWAKE_TO = /^\d\d:\d\d$/.test(process.env.AWAKE_TO || '') ? process.env.AWAKE_TO : '20:00';
+const hmShift = (hm, m) => { const [h, mm] = hm.split(':').map(Number), t = Math.max(0, h * 60 + mm + m); return String(t / 60 | 0).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); };
+const AWAKE_START = hmShift(AWAKE_FROM, -30);   // 08:00 → 07:30 dan ping
+const awakeNow = () => { const L = local(); return L.hm >= AWAKE_START && L.hm < AWAKE_TO && dayInfoS(L.day).w; };
 function keepAwake() {
   const base = (process.env.RENDER_EXTERNAL_URL || process.env.KEEP_AWAKE_URL || '').replace(/\/+$/, '');
   if (!/^https?:\/\//.test(base) || process.env.KEEP_AWAKE === '0') return;          // kompyuterda (lokal) ishlamaydi
@@ -360,7 +364,7 @@ function keepAwake() {
     rq.on('timeout', () => rq.destroy(new Error('javob kelmadi'))); rq.on('error', e => console.error('Uyg‘oq ushlash:', e.message));
   };
   setInterval(ping, 9 * 60e3); setTimeout(ping, 30e3);
-  console.log(`Uyg‘oq ushlash: ish kunlari ${AWAKE_FROM}–${AWAKE_TO} (Toshkent), har 9 daqiqada → ${base}/healthz`);
+  console.log(`Uyg‘oq ushlash: ish kunlari ${AWAKE_FROM}–${AWAKE_TO} (Toshkent; ping ${AWAKE_START} dan), har 9 daqiqada → ${base}/healthz`);
 }
 
 /* ---------- Ochiq katalog (loginsiz). O'quvchi ismlari HECH QACHON chiqmaydi ---------- */
