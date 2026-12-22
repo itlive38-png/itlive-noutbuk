@@ -165,6 +165,7 @@ const PHID = /^[a-z0-9]{8,40}$/;
 /* ---------- Telegram: kunlik zaxira va eslatmalar ---------- */
 const TZ = 5 * 3600e3;                                                  // Toshkent vaqti (UTC+5)
 const local = () => { const d = new Date(Date.now() + TZ); return { day: d.toISOString().slice(0, 10), hm: d.toISOString().slice(11, 16), wd: d.getUTCDay() }; };
+const prevDay = d => new Date(Date.parse(d + 'T12:00:00Z') - 864e5).toISOString().slice(0, 10);
 const tgRaw = () => (mem._tg && mem._tg.data) || {};
 const tgCfg = () => { const c = { ...tgRaw() }; if (!c.token && process.env.TG_TOKEN) { c.token = process.env.TG_TOKEN.trim(); c.envTok = 1; } if (!c.chat && process.env.TG_CHAT) c.chat = process.env.TG_CHAT.trim(); return c; };
 const tgSave = async c => { const keep = { ...c }; delete keep.envTok; if (keep.envTok === undefined && tgCfg().envTok && keep.token === (process.env.TG_TOKEN || '').trim()) delete keep.token; mem._tg = { ver: (mem._tg ? mem._tg.ver : 0) + 1, data: keep }; await persist('_tg'); };
@@ -202,7 +203,7 @@ const fdd = d => d ? d.split('-').reverse().join('.') : '';
 async function tgBackup(why) {
   const ex = exportAll(process.env.RENDER_EXTERNAL_HOSTNAME || 'server'); ex.photos = Object.fromEntries((await phAll()).map(([k, v]) => [k, v.toString('base64')]));
   const c = ex.counts, d = local().day, buf = Buffer.from(JSON.stringify(ex));
-  await tgCall('sendDocument', { chat_id: tgCfg().chat, caption: `🗄 IT Live — to'liq zaxira (${fdd(d)})\n${c.noutbuklar} noutbuk · ${c.berishlar} berish · ${c.xodimlar} xodim · ${c.kitoblar} kitob · ${Object.keys(ex.photos).length} rasm\n${why === 'auto' ? 'Avtomatik kunlik zaxira.' : 'Qo‘lda yuborildi.'} Tiklash: Sozlamalar → Zaxiradan tiklash` }, { name: `itlive-kochirish-${d}.json`, buf });
+  await tgCall('sendDocument', { chat_id: tgCfg().chat, caption: `🗄 IT Live — to'liq zaxira (${fdd(d)})\n${c.noutbuklar} noutbuk · ${c.berishlar} berish · ${c.xodimlar} xodim · ${c.kitoblar} kitob · ${Object.keys(ex.photos).length} rasm\n${why === 'auto' ? 'Avtomatik kunlik zaxira.' : why === 'late' ? 'Kechagi kunlik zaxira (kechqurun server uxlagan edi).' : 'Qo‘lda yuborildi.'} Tiklash: Sozlamalar → Zaxiradan tiklash` }, { name: `itlive-kochirish-${d}.json`, buf });
 }
 function remindText() {
   const nb = mem.nb ? mem.nb.data : {}, lib = mem.lib ? mem.lib.data : {}, d = local().day;
@@ -224,7 +225,8 @@ async function tgTick() {                       // har daqiqada va har so'rovda:
   try {
     const last = c.last || {}; let ch = false;
     if (c.remind !== false && L.hm >= (c.rtime || '17:30') && last.remind !== L.day && dayInfoS(L.day).w) { const t = remindText(); if (t) { await tgSend(t); for (const v of (c.viewers || []).filter(v => v.daily !== false)) await tgTo(v.id, t, KB).catch(e => console.error('Telegram (kuzatuvchi):', e.message)); } last.remind = L.day; ch = true; }
-    if (c.backup !== false && L.hm >= (c.btime || '21:00') && last.backup !== L.day) { await tgBackup('auto'); last.backup = L.day; ch = true; }
+    // zaxira: bugungi vaqti kelgan bo'lsa — bugungisi; kechqurun server uxlab qolib kechagisi yuborilmagan bo'lsa — ertalab uyg'onganda yuboriladi
+    if (c.backup !== false) { const due = L.hm >= (c.btime || '21:00') ? L.day : prevDay(L.day); if ((last.backup || '') < due) { await tgBackup(due === L.day ? 'auto' : 'late'); last.backup = due; ch = true; } }
     if (ch) { const raw = { ...tgRaw(), last }; delete raw.err; await tgSave(raw); }
   } catch (e) { const raw = { ...tgRaw(), err: new Date(Date.now() + TZ).toISOString().slice(0, 16).replace('T', ' ') + ' — ' + e.message }; mem._tg = { ver: (mem._tg ? mem._tg.ver : 0) + 1, data: raw }; console.error('Telegram:', e.message); }
   finally { tgBusy = false; }
@@ -337,6 +339,28 @@ async function tgHandle(m) {
     else if (t.length >= 3) out = bPerson(text) || `🔎 “${H(text)}” bo‘yicha hech narsa topilmadi.\n\n` + HELP;
     else out = HELP; }
   return tgTo(chat, out, KB);
+}
+
+/* ---------- Uyg'oq ushlash: Render bepul tarifida, pulsiz ----------
+   Render bepul serveri 15 daqiqa kiruvchi so'rov bo'lmasa uxlaydi, keyingi kirishda 30–50 soniya uyg'onadi (502 xatosi shundan).
+   Ish vaqtida server har 9 daqiqada o'zining tashqi manziliga (/healthz) so'rov yuboradi: so'rov Render orqali qaytib keladi
+   va kiruvchi trafik hisoblanadi, server uxlamaydi. Kechasi va dam olish kunlari (kalendar bo'yicha) ping yo'q — server uxlaydi,
+   bepul 750 soat/oy limiti tejaladi (~12 soat × 26 ish kuni ≈ 320 soat). Ertalab birinchi uyg'otishni GitHub Actions qiladi.
+   Sozlash (ixtiyoriy): AWAKE_FROM=07:30, AWAKE_TO=19:30 (Toshkent vaqti), o'chirish: KEEP_AWAKE=0 */
+const AWAKE_FROM = /^\d\d:\d\d$/.test(process.env.AWAKE_FROM || '') ? process.env.AWAKE_FROM : '07:30';
+const AWAKE_TO = /^\d\d:\d\d$/.test(process.env.AWAKE_TO || '') ? process.env.AWAKE_TO : '19:30';
+const awakeNow = () => { const L = local(); return L.hm >= AWAKE_FROM && L.hm < AWAKE_TO && dayInfoS(L.day).w; };
+function keepAwake() {
+  const base = (process.env.RENDER_EXTERNAL_URL || process.env.KEEP_AWAKE_URL || '').replace(/\/+$/, '');
+  if (!/^https?:\/\//.test(base) || process.env.KEEP_AWAKE === '0') return;          // kompyuterda (lokal) ishlamaydi
+  const mod = base.startsWith('https:') ? https : http;
+  const ping = () => {
+    if (!awakeNow()) return;
+    const rq = mod.get(base + '/healthz', { timeout: 20000, headers: { 'User-Agent': 'itlive-keepawake' } }, rs => rs.resume());
+    rq.on('timeout', () => rq.destroy(new Error('javob kelmadi'))); rq.on('error', e => console.error('Uyg‘oq ushlash:', e.message));
+  };
+  setInterval(ping, 9 * 60e3); setTimeout(ping, 30e3);
+  console.log(`Uyg‘oq ushlash: ish kunlari ${AWAKE_FROM}–${AWAKE_TO} (Toshkent), har 9 daqiqada → ${base}/healthz`);
 }
 
 /* ---------- Ochiq katalog (loginsiz). O'quvchi ismlari HECH QACHON chiqmaydi ---------- */
@@ -524,4 +548,4 @@ if (cli === '--import' || cli === '--export' || cli === '--verify') {
     process.exit(0);
   }).catch(e => { console.error('Xato:', e.message); process.exit(1); });
 } else
-storeInit().then(autoImport).then(() => { authInit(); setTimeout(snapDaily, 5000); setInterval(snapDaily, 3600e3); setTimeout(tgTick, 8000); setInterval(tgTick, 60e3); server.listen(PORT, () => console.log('IT Live: http://localhost:' + PORT)); }).catch(e => { console.error('Boshlanmadi:', e); process.exit(1); });
+storeInit().then(autoImport).then(() => { authInit(); setTimeout(snapDaily, 5000); setInterval(snapDaily, 3600e3); setTimeout(tgTick, 8000); setInterval(tgTick, 60e3); keepAwake(); server.listen(PORT, () => console.log('IT Live: http://localhost:' + PORT)); }).catch(e => { console.error('Boshlanmadi:', e); process.exit(1); });

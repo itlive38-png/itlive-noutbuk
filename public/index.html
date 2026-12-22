@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<!--build:2026122101-->
+<!--build:2026122201-->
 <html lang="uz">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>IT Live — Noutbuk nazorati</title>
-<meta name="theme-color" content="#141414">
+<meta name="theme-color" content="#f2f2f7">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png?v=4">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png?v=4">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="IT Live">
+<script>try{var r=document.documentElement,m=localStorage.getItem('itlive_theme'),g=localStorage.getItem('itlive_glass');if(m&&m!=='auto')r.setAttribute('data-theme',m);if(g&&g!=='default')r.setAttribute('data-glass',g)}catch(e){}</script>
 <style>
 .ic{display:inline-block;width:1.15em;height:1.15em;flex:none;vertical-align:-.2em;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}.btn .ic,.chip .ic{margin-right:2px}.btn.sm .ic{width:1.05em;height:1.05em}
 .ic-photo{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z'/%3E%3Ccircle cx='12' cy='13' r='4'/%3E%3C/svg%3E")}
@@ -34,6 +35,7 @@
 .ic-key{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='7.5' cy='15.5' r='4.5'/%3E%3Cpath d='M10.7 12.3L21 2M16 7l3 3M18.5 4.5l2 2'/%3E%3C/svg%3E")}
 .ic-clip{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='8' y='2' width='8' height='4' rx='1'/%3E%3Cpath d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 12h6M9 16h4'/%3E%3C/svg%3E")}
 .ic-db{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='5' rx='8' ry='3'/%3E%3Cpath d='M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3'/%3E%3C/svg%3E")}
+.ic-sun{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/%3E%3C/svg%3E")}
 :root{color-scheme:light dark;--brand:#F80000;--bg:#f6f6f7;--card:#fff;--inp:#fff;--hov:#efeff1;--tx:#141414;--mut:#68686f;--bd:#dcdce0;--pri:#d90000;--pri2:#ffeaea;--btn:#e10600;--okb:#1a7f37;--ok:#1a7f37;--ok2:#dafbe1;--wa:#9a6700;--wa2:#fff8c5;--er:#cf222e;--er2:#ffebe9;--mono:ui-monospace,"JetBrains Mono","SF Mono",Menlo,Consolas,"Liberation Mono",monospace;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0e10;--card:#18181b;--inp:#0e0e10;--hov:#25252a;--tx:#f2f2f3;--mut:#9d9da6;--bd:#303036;--pri:#ff4d4d;--pri2:#2c1414;--btn:#e10600;--okb:#238636;--ok:#3fb950;--ok2:#10281a;--wa:#d29922;--wa2:#2b2210;--er:#f85149;--er2:#2d1517}}
 :root[data-theme="dark"]{--bg:#0e0e10;--card:#18181b;--inp:#0e0e10;--hov:#25252a;--tx:#f2f2f3;--mut:#9d9da6;--bd:#303036;--pri:#ff4d4d;--pri2:#2c1414;--btn:#e10600;--okb:#238636;--ok:#3fb950;--ok2:#10281a;--wa:#d29922;--wa2:#2b2210;--er:#f85149;--er2:#2d1517}
@@ -266,7 +268,6 @@ body.lock #bb{display:none!important}
 .btn .ic,.chip .ic{flex:none}
 .btn:focus-visible,.chip:focus-visible,.lo:focus-visible,nav button:focus-visible,.lp:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
 .btn:disabled{opacity:.55;cursor:not-allowed;filter:none}
-.btn:not(.ghost):not(.er){box-shadow:0 1px 2px rgba(1,4,9,.12),inset 0 1px 0 rgba(255,255,255,.14)}
 .btn.ghost{box-shadow:0 1px 1px rgba(1,4,9,.04)}
 .card{transition:border-color .15s,box-shadow .15s}
 .lp{transition:border-color .15s,background .15s,transform .12s,box-shadow .15s}.lp:hover{box-shadow:0 4px 14px -6px rgba(1,4,9,.18)}.lp:active{transform:scale(.985)}
@@ -309,74 +310,6 @@ td>b:first-child{font-family:inherit;font-size:inherit}td>b.mono,td>b:first-chil
  .stat{padding:13px 14px}.stat b{font-size:26px}
 }
 
-/* ===================== 3D TUGMALAR: pastki qirra + yorug'lik + bosilish effekti ===================== */
-.btn{--edge:color-mix(in srgb,var(--btn) 58%,#000);position:relative;
- background-image:linear-gradient(180deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.06) 48%,rgba(0,0,0,.10) 100%)!important;
- box-shadow:0 3px 0 var(--edge),0 6px 12px -3px color-mix(in srgb,var(--edge) 60%,transparent),inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(0,0,0,.12)!important;
- transform:translateY(0);transition:transform .08s ease,box-shadow .08s ease,filter .15s!important;text-shadow:0 1px 0 rgba(0,0,0,.18)}
-.btn.ok{--edge:color-mix(in srgb,var(--okb) 55%,#000)}
-.btn.ghost{--edge:color-mix(in srgb,var(--bd) 70%,#000 18%);text-shadow:none;
- background-image:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,0) 60%,rgba(0,0,0,.035))!important;
- box-shadow:0 3px 0 var(--edge),0 6px 10px -4px rgba(1,4,9,.18),inset 0 1px 0 rgba(255,255,255,.9)!important}
-.btn.er{--edge:color-mix(in srgb,var(--er) 40%,var(--bd));text-shadow:none;background-image:linear-gradient(180deg,color-mix(in srgb,var(--er) 3%,var(--card)),color-mix(in srgb,var(--er) 8%,var(--card)))!important;
- box-shadow:0 3px 0 var(--edge),0 6px 10px -4px color-mix(in srgb,var(--er) 30%,transparent),inset 0 1px 0 rgba(255,255,255,.6)!important}
-:root[data-theme=dark] .btn.ghost,:root[data-theme=dark] .btn.er{--edge:#000;background-image:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 60%,rgba(0,0,0,.15))!important;box-shadow:0 3px 0 #000,0 6px 12px -4px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08)!important}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.ghost,:root:not([data-theme=light]) .btn.er{--edge:#000;background-image:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 60%,rgba(0,0,0,.15))!important;box-shadow:0 3px 0 #000,0 6px 12px -4px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08)!important}}
-@media (hover:hover){.btn:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 4px 0 var(--edge),0 9px 16px -4px color-mix(in srgb,var(--edge) 60%,transparent),inset 0 1px 0 rgba(255,255,255,.4)!important}}
-.btn:active:not(:disabled){transform:translateY(3px)!important;filter:brightness(.97);box-shadow:0 0 0 var(--edge),0 1px 3px rgba(1,4,9,.25),inset 0 2px 4px rgba(0,0,0,.18)!important;transition-duration:.03s!important}
-.btn:disabled{box-shadow:0 1px 0 var(--edge)!important;transform:none}
-/* filtr chiplari va pastki menyu — yengil 3D */
-.chip{box-shadow:0 2px 0 color-mix(in srgb,var(--bd) 80%,#000 12%),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .08s,box-shadow .08s}
-.chip:active{transform:translateY(2px);box-shadow:0 0 0 transparent,inset 0 1px 3px rgba(0,0,0,.15)}
-.chip.on,.chip.act{box-shadow:0 2px 0 color-mix(in srgb,var(--pri) 55%,#000),inset 0 1px 0 rgba(255,255,255,.4)}
-.lo{box-shadow:0 2px 0 color-mix(in srgb,var(--bd) 80%,#000 12%);transition:transform .08s,box-shadow .08s}.lo:active{transform:translateY(2px);box-shadow:none}
-h2>.btn,td .btn,.acts .btn,.row .btn{margin-bottom:3px}
-@media (prefers-reduced-motion:reduce){.btn,.chip,.lo{transition:none!important}.btn:hover,.btn:active{transform:none!important}}
-
-/* ===================== 3D — QOLGAN BARCHA TUGMALAR ===================== */
-.lo,.mh button,.pnbi,.phadd,.acct,.alrt .chs button,.accchip,.lp,.chip,.tag.tbtn,.qrc button,.sc button{
- --e:3px;--edge:color-mix(in srgb,var(--bd) 70%,#000 18%);
- background-image:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,0) 60%,rgba(0,0,0,.035));
- box-shadow:0 var(--e) 0 var(--edge),0 calc(var(--e) * 2) 10px -4px rgba(1,4,9,.18),inset 0 1px 0 rgba(255,255,255,.9)!important;
- transform:translateY(0);transition:transform .08s ease,box-shadow .08s ease,filter .15s,border-color .15s!important}
-.lo,.chip,.tag.tbtn,.accchip,.acct,.alrt .chs button,.sc button{--e:2px}
-.lp{--e:4px}
-.lo:active,.mh button:active,.pnbi:active,.phadd:active,.acct:active,.alrt .chs button:active,.accchip:active,.lp:active,.chip:active,.tag.tbtn:active,.qrc button:active,.sc button:active{
- transform:translateY(var(--e))!important;box-shadow:0 0 0 var(--edge),inset 0 2px 4px rgba(0,0,0,.14)!important;transition-duration:.03s!important}
-@media (hover:hover){.lo:hover,.mh button:hover,.pnbi:hover,.phadd:hover,.acct:hover,.alrt .chs button:hover,.lp:hover,.chip:hover,.tag.tbtn:hover,.sc button:hover{transform:translateY(-1px);box-shadow:0 calc(var(--e) + 1px) 0 var(--edge),0 calc(var(--e) * 3) 14px -5px rgba(1,4,9,.22),inset 0 1px 0 rgba(255,255,255,.9)!important}}
-.chip.on,.chip.act{--edge:color-mix(in srgb,var(--pri) 55%,#000);background-image:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 60%)}
-.acct{--edge:color-mix(in srgb,var(--ok) 45%,#000)}.acct.no{--edge:color-mix(in srgb,var(--er) 50%,#000)}
-.lp.out{--edge:color-mix(in srgb,var(--wa) 45%,var(--bd))}
-/* yon menyu: faol bo'lim bo'rtib turadi, qolganlari sichqoncha borganda ko'tariladi */
-@media (min-width:881px){
- nav button{transition:transform .08s,box-shadow .08s,background .15s!important}
- nav button.on{background-image:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));box-shadow:0 2px 0 color-mix(in srgb,var(--pri) 45%,#000),0 4px 10px -4px color-mix(in srgb,var(--pri) 50%,transparent),inset 0 1px 0 rgba(255,255,255,.6)!important}
- nav button:hover:not(.on){background:var(--card);box-shadow:0 2px 0 color-mix(in srgb,var(--bd) 70%,#000 18%),inset 0 1px 0 rgba(255,255,255,.8);transform:translateY(-1px)}
- nav button:active{transform:translateY(2px);box-shadow:inset 0 2px 4px rgba(0,0,0,.12)!important}
-}
-/* telefon menyusi: har bir bo'lim — 3D plitka */
-@media (max-width:880px){
- nav button{background-image:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,0) 60%,rgba(0,0,0,.035));box-shadow:0 3px 0 color-mix(in srgb,var(--bd) 70%,#000 18%),0 6px 10px -4px rgba(1,4,9,.16),inset 0 1px 0 rgba(255,255,255,.9)!important;transition:transform .08s,box-shadow .08s!important}
- nav button.on{box-shadow:0 3px 0 color-mix(in srgb,var(--pri) 50%,#000),0 6px 12px -4px color-mix(in srgb,var(--pri) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.7)!important}
- nav button:active{transform:translateY(3px);box-shadow:inset 0 2px 4px rgba(0,0,0,.14)!important}
- /* pastki panel */
- #bb button{transition:transform .08s,background .15s}
- #bb button:not(.fab):active{transform:translateY(2px)}
- #bb button.on:not(.fab){background:linear-gradient(180deg,color-mix(in srgb,var(--pri) 7%,transparent),color-mix(in srgb,var(--pri) 14%,transparent));box-shadow:inset 0 2px 4px color-mix(in srgb,var(--pri) 18%,transparent),inset 0 -1px 0 rgba(255,255,255,.5)}
-}
-.fab{background:linear-gradient(180deg,#ff4a42 0%,#e10600 55%,#c40000 100%)!important;box-shadow:0 5px 0 #8f0000,0 12px 22px -4px rgba(225,6,0,.55),inset 0 2px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.15)!important;transition:transform .08s,box-shadow .08s!important}
-.fab:active{transform:translateY(5px)!important;box-shadow:0 0 0 #8f0000,0 3px 8px rgba(225,6,0,.4),inset 0 3px 6px rgba(0,0,0,.25)!important}
-/* tungi rejim */
-:root[data-theme=dark] :is(.lo,.mh button,.pnbi,.phadd,.alrt .chs button,.accchip,.lp,.chip:not(.on):not(.act),.tag.tbtn,.qrc button,.sc button){--edge:#000;background-image:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 60%,rgba(0,0,0,.15));box-shadow:0 var(--e) 0 #000,0 calc(var(--e) * 2) 12px -4px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08)!important}
-:root[data-theme=dark] nav button:not(.on){background-image:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0))}
-@media (max-width:880px){:root[data-theme=dark] nav button:not(.on){box-shadow:0 3px 0 #000,inset 0 1px 0 rgba(255,255,255,.07)!important}}
-@media (prefers-color-scheme:dark){
- :root:not([data-theme=light]) :is(.lo,.mh button,.pnbi,.phadd,.alrt .chs button,.accchip,.lp,.chip:not(.on):not(.act),.tag.tbtn,.qrc button,.sc button){--edge:#000;background-image:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 60%,rgba(0,0,0,.15));box-shadow:0 var(--e) 0 #000,0 calc(var(--e) * 2) 12px -4px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08)!important}
- :root:not([data-theme=light]) nav button:not(.on){background-image:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0))}}
-@media (max-width:880px) and (prefers-color-scheme:dark){:root:not([data-theme=light]) nav button:not(.on){box-shadow:0 3px 0 #000,inset 0 1px 0 rgba(255,255,255,.07)!important}}
-.rg{padding-bottom:4px}
-@media (prefers-reduced-motion:reduce){.lo,.lp,.chip,.fab,nav button,#bb button{transition:none!important}}
-
 /* ===================== MAYDA DETALLAR: uzun ismlar, yozuvlar ro'yxati, kichik tugmalar ===================== */
 .alrt .chs button{white-space:normal;text-align:left;max-width:100%;line-height:1.3;justify-content:flex-start;flex-wrap:wrap;column-gap:6px;row-gap:2px}
 .alrt .chs button b{white-space:nowrap}.alrt .chs small{white-space:nowrap}
@@ -392,222 +325,356 @@ td,.card,.dl,dialog{overflow-wrap:anywhere}
 @media (min-width:881px){.btn.sm{min-height:30px;padding:5px 11px}.chip{min-height:30px}}
 
 /* =====================================================================
-   iOS USLUBI — Apple Human Interface uslubida yakuniy qatlam
-   SF shrift · guruhlangan oq bloklar · shishasimon panellar · katta sarlavhalar · iOS kalitlari
+   iOS 27 · LIQUID GLASS — yakuniy dizayn qatlami (2026-12)
+   • Shisha 3 uslubda — shaffof / standart / rangli (Sozlamalar → Ko‘rinish), iOS 27 dagi kabi
+   • Suzuvchi panellar: yon panel (kompyuter/iPad), kapsula tab-bar va alohida skaner tugmasi (telefon)
+   • Kapsula tugmalar, konsentrik burchaklar, guruhlangan ro‘yxatlar, SF shrifti, iOS kalitlari
+   • Prujinali animatsiyalar; "Shaffoflikni kamaytirish", "Kontrastni oshirish", "Harakatni kamaytirish" hurmat qilinadi
    ===================================================================== */
-:root{--sf:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
- --mono:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,sans-serif;
- --bg:#f2f2f7;--card:#fff;--inp:#fff;--hov:#e9e9ee;--tx:#000;--mut:#8a8a8e;--bd:rgba(60,60,67,.16);--sep:rgba(60,60,67,.29);--fill:rgba(118,118,128,.12);
- --pri:#e10600;--btn:#e10600;--pri2:#ffe9e8;--ok:#248a3d;--okb:#34c759;--ok2:#e4f8e9;--wa:#c27c00;--wa2:#fff4dc;--er:#ff3b30;--er2:#ffe9e8;--r:14px;--glass:rgba(249,249,251,.78)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--card:#1c1c1e;--inp:#1c1c1e;--hov:#2c2c2e;--tx:#fff;--mut:#98989f;--bd:rgba(84,84,88,.55);--sep:rgba(84,84,88,.65);--fill:rgba(118,118,128,.24);--pri:#ff453a;--pri2:#3a1715;--ok:#30d158;--okb:#30d158;--ok2:#0f2b17;--wa:#ffd60a;--wa2:#2e2706;--er:#ff453a;--er2:#3a1715;--glass:rgba(22,22,24,.78)}}
-:root[data-theme=dark]{--bg:#000;--card:#1c1c1e;--inp:#1c1c1e;--hov:#2c2c2e;--tx:#fff;--mut:#98989f;--bd:rgba(84,84,88,.55);--sep:rgba(84,84,88,.65);--fill:rgba(118,118,128,.24);--pri:#ff453a;--pri2:#3a1715;--ok:#30d158;--okb:#30d158;--ok2:#0f2b17;--wa:#ffd60a;--wa2:#2e2706;--er:#ff453a;--er2:#3a1715;--glass:rgba(22,22,24,.78)}
+:root{
+ --sf:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Inter","Segoe UI Variable Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+ --sfr:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI Variable Display","Segoe UI",Roboto,sans-serif;
+ --mono:var(--sf);
+ --bg:#f2f2f7;--card:#fff;--inp:rgba(120,120,128,.12);--hov:rgba(120,120,128,.08);--tx:#000;--mut:#6e6e73;
+ --bd:rgba(60,60,67,.12);--sep:rgba(60,60,67,.22);--fill:rgba(120,120,128,.12);--fill2:rgba(120,120,128,.2);
+ --pri:#e10600;--btn:#e10600;--pri2:#ffe8e6;--blue:#007aff;--ind:#5856d6;--orange:#ff9500;
+ --ok:#1d7a34;--okb:#34c759;--okbtn:#1e8e3e;--ok2:#e2f6e7;--wa:#9a5800;--wa2:#fff1d6;--er:#d70015;--er2:#ffe5e7;
+ --r:22px;--r-sm:13px;--r-lg:28px;--tbh:62px;
+ --ga:68%;--glass:color-mix(in srgb,var(--card) var(--ga),transparent);--blur:22px;--sat:185%;
+ --hi:rgba(255,255,255,.78);--rim:rgba(255,255,255,.5);
+ --spec:linear-gradient(165deg,rgba(255,255,255,.5),rgba(255,255,255,.06) 40%,rgba(255,255,255,0) 62%,rgba(255,255,255,.16));
+ --gsh:0 12px 36px -8px rgba(0,0,0,.18),0 2px 6px -1px rgba(0,0,0,.06),0 0 0 .5px rgba(0,0,0,.05);
+ --elev:0 1px 2px rgba(0,0,0,.035),0 0 0 .5px var(--bd);
+ --amb:radial-gradient(70% 50% at 100% -5%,color-mix(in srgb,var(--pri) 13%,transparent),transparent 70%),radial-gradient(60% 45% at -5% 10%,color-mix(in srgb,var(--blue) 9%,transparent),transparent 70%),radial-gradient(80% 50% at 50% 110%,color-mix(in srgb,var(--ind) 8%,transparent),transparent 70%);
+ --spring:cubic-bezier(.2,.9,.25,1);--sheet:cubic-bezier(.32,.72,0,1);--snap:cubic-bezier(.34,1.56,.64,1);--out:cubic-bezier(.4,0,1,1);
+ --knob:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='30'%3E%3Cdefs%3E%3Cfilter id='s' x='-20%25' y='-30%25' width='140%25' height='170%25'%3E%3CfeDropShadow dx='0' dy='1' stdDeviation='1' flood-color='%23000' flood-opacity='.22'/%3E%3C/filter%3E%3C/defs%3E%3Crect x='2' y='2.5' width='36' height='25' rx='12.5' fill='%23fff' filter='url(%23s)'/%3E%3C/svg%3E");
+ --knobw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='30'%3E%3Cdefs%3E%3Cfilter id='s' x='-20%25' y='-30%25' width='140%25' height='170%25'%3E%3CfeDropShadow dx='0' dy='1' stdDeviation='1.2' flood-color='%23000' flood-opacity='.24'/%3E%3C/filter%3E%3C/defs%3E%3Crect x='2' y='2.5' width='42' height='25' rx='12.5' fill='%23fff' filter='url(%23s)'/%3E%3C/svg%3E");
+}
+:root[data-theme=dark]{--bg:#000;--card:#1c1c1e;--inp:rgba(120,120,128,.24);--hov:rgba(120,120,128,.14);--tx:#fff;--mut:#98989f;--bd:rgba(84,84,88,.45);--sep:rgba(84,84,88,.6);--fill:rgba(120,120,128,.24);--fill2:rgba(120,120,128,.34);--pri:#ff453a;--btn:#e8231b;--pri2:#3b1714;--blue:#0a84ff;--ind:#5e5ce6;--orange:#ff9f0a;--ok:#30d158;--okb:#30d158;--ok2:#0e2a16;--wa:#ffb340;--wa2:#2e2208;--er:#ff6961;--er2:#3a1416;--ga:62%;--hi:rgba(255,255,255,.16);--rim:rgba(255,255,255,.1);--spec:linear-gradient(165deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 40%,rgba(255,255,255,0) 62%,rgba(255,255,255,.05));--gsh:0 14px 40px -8px rgba(0,0,0,.65),0 2px 8px rgba(0,0,0,.35),0 0 0 .5px rgba(0,0,0,.5);--elev:0 0 0 .5px var(--bd)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--card:#1c1c1e;--inp:rgba(120,120,128,.24);--hov:rgba(120,120,128,.14);--tx:#fff;--mut:#98989f;--bd:rgba(84,84,88,.45);--sep:rgba(84,84,88,.6);--fill:rgba(120,120,128,.24);--fill2:rgba(120,120,128,.34);--pri:#ff453a;--btn:#e8231b;--pri2:#3b1714;--blue:#0a84ff;--ind:#5e5ce6;--orange:#ff9f0a;--ok:#30d158;--okb:#30d158;--ok2:#0e2a16;--wa:#ffb340;--wa2:#2e2208;--er:#ff6961;--er2:#3a1416;--ga:62%;--hi:rgba(255,255,255,.16);--rim:rgba(255,255,255,.1);--spec:linear-gradient(165deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 40%,rgba(255,255,255,0) 62%,rgba(255,255,255,.05));--gsh:0 14px 40px -8px rgba(0,0,0,.65),0 2px 8px rgba(0,0,0,.35),0 0 0 .5px rgba(0,0,0,.5);--elev:0 0 0 .5px var(--bd)}}
+/* iOS 27 shisha uslublari: shaffof (clear) · standart · rangli (tinted) */
+:root[data-glass=clear]{--ga:30%;--blur:14px;--sat:170%}
+:root[data-glass=tinted]{--glass:color-mix(in srgb,var(--pri) 11%,color-mix(in srgb,var(--card) 84%,transparent));--blur:26px}
+@media (prefers-reduced-transparency:reduce){:root:root{--ga:97%;--blur:0px}:root:root[data-glass]{--glass:color-mix(in srgb,var(--card) 97%,transparent)}}
+@media (prefers-contrast:more){
+ :root:root{--bd:rgba(0,0,0,.3);--sep:rgba(0,0,0,.45);--mut:#3a3a3c;--rim:rgba(0,0,0,.22);--ga:94%}
+ :root:root[data-theme=dark]{--bd:rgba(255,255,255,.32);--sep:rgba(255,255,255,.45);--mut:#d1d1d6;--rim:rgba(255,255,255,.3)}
+ @media (prefers-color-scheme:dark){:root:root:not([data-theme=light]){--bd:rgba(255,255,255,.32);--sep:rgba(255,255,255,.45);--mut:#d1d1d6;--rim:rgba(255,255,255,.3)}}
+}
+@supports (transition-timing-function:linear(0,1)){:root{--snap:linear(0,.0018,.0069 1.15%,.0262 2.3%,.0642,.1143 5.18%,.2244 7.48%,.5881 13.24%,.6933,.7839,.8591,.9191 21.88%,.9693 24.74%,1.0044 27.61%,1.0234 29.92%,1.0358 32.22%,1.0434 35.68%,1.0446 38.56%,1.0404 42.01%,1.0094 54.67%,.9976 60.4%,.9944 65.03%,.9965 79.57%,1)}}
+
+/* ---------- asos ---------- */
+html{background:var(--bg)}
 html,body,button,input,select,textarea{font-family:var(--sf)}
-body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter-spacing:-.01em;font-feature-settings:"tnum" 1}
-body:before{display:none!important}
-/* katta sarlavhalar (Large Title) */
-#app>h2:first-child,#app>.hero h1,.hero h1{font-size:30px!important;font-weight:700!important;letter-spacing:-.025em!important;line-height:1.15}
-h2{font-weight:700;letter-spacing:-.02em}
-dialog h2{font-size:20px;font-weight:700}
-/* guruhlangan bloklar */
-.card{border:0!important;border-radius:var(--r);box-shadow:0 1px 2px rgba(0,0,0,.04),0 0 0 .5px var(--bd)}
-.stat{border-radius:18px}.stat b{font-weight:700;letter-spacing:-.03em}
-.hero{border:0!important;border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--pri) 12%,var(--card)),var(--card) 70%)!important;box-shadow:0 1px 2px rgba(0,0,0,.04),0 0 0 .5px var(--bd)}
-.pcl,.lbl,label{font-family:var(--sf);letter-spacing:0}
-.pcl{font-size:12.5px;font-weight:500;text-transform:uppercase;color:var(--mut);letter-spacing:.02em}
-dialog label{font-size:13px;font-weight:500;color:var(--mut);text-transform:none}
-/* ro'yxat qatorlari: iOS separatorlari */
+body{background:transparent;font-size:15px;line-height:1.47;letter-spacing:-.011em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-feature-settings:"tnum" 1;-webkit-tap-highlight-color:transparent}
+body:before{background:var(--amb);opacity:1}
+::selection{background:color-mix(in srgb,var(--blue) 26%,transparent)}
+h2{font-weight:700;font-size:21px;letter-spacing:-.022em;gap:10px}
+#app>h2:first-child{font:700 32px/1.12 var(--sf);letter-spacing:-.032em;margin:4px 0 18px}
+h2>.btn{margin-left:2px}
+label{font:500 13px/1.3 var(--sf);color:var(--mut);margin:14px 0 6px;letter-spacing:0}
+.mut{color:var(--mut)}
+.docno,.rlt,.m,.sn,.cl{font-family:var(--sf);font-variant-numeric:tabular-nums}
+.ic{vertical-align:-.18em}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:var(--sep);border-radius:8px;border:2px solid transparent;background-clip:content-box}
+:focus-visible,.btn:focus-visible,.chip:focus-visible,.lo:focus-visible,nav button:focus-visible,.lp:focus-visible,#bb button:focus-visible{outline:2.5px solid color-mix(in srgb,var(--blue) 75%,transparent);outline-offset:2px}
+
+/* ---------- kartalar, guruhlangan bloklar ---------- */
+.card{border:0;border-radius:var(--r);padding:18px;background:var(--card);box-shadow:var(--elev)}
+.card:not(.stat)>b:first-child{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:650;letter-spacing:-.015em}
+.card:not(.stat)>b:first-child .ic{color:var(--pri);width:1.2em;height:1.2em}
+.stat{border-radius:var(--r);padding:15px 17px 14px;gap:3px}
+.stat b{font:700 32px/1.05 var(--sfr);letter-spacing:-.02em}
+.stat span{font-size:13px;font-weight:500;color:var(--mut)}.stat small{font-size:12px}
+.hero{border:0;border-radius:var(--r-lg);padding:22px 22px 18px;margin-bottom:22px;position:relative;overflow:hidden;isolation:isolate;box-shadow:var(--elev);
+ background:radial-gradient(110% 130% at 100% 0%,color-mix(in srgb,var(--pri) 20%,transparent),transparent 58%),radial-gradient(80% 110% at 0% 100%,color-mix(in srgb,var(--blue) 10%,transparent),transparent 62%),var(--card)}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--spec);opacity:.55;pointer-events:none}
+.hero h1{font:700 32px/1.1 var(--sf);letter-spacing:-.032em;margin:2px 0 6px}
+.hero .hk{font-size:13.5px;font-weight:600;color:var(--pri);margin:0}
+.hero p{font:14px/1.45 var(--sf);color:var(--mut)}
+.hero .hm{gap:8px;margin-top:12px}
+.hero .hm span{border:0;padding:5px 12px;font-size:13px;color:var(--mut);background:color-mix(in srgb,var(--card) 62%,transparent);-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);box-shadow:inset 0 0 0 .5px var(--bd),inset 0 1px 0 var(--hi)}
+#app .xcard{border-radius:var(--r-lg)}
+.resp{border:0;border-radius:var(--r);background:var(--card);box-shadow:var(--elev);padding:14px 16px}
+.auto{font:13.5px/1.5 var(--sf);color:var(--tx);background:color-mix(in srgb,var(--blue) 7%,var(--card));border:0;border-left:3px solid color-mix(in srgb,var(--blue) 60%,transparent);border-radius:14px;padding:11px 14px}
+dialog .auto{background:color-mix(in srgb,var(--blue) 8%,var(--card))}
+.alrt{background:linear-gradient(180deg,color-mix(in srgb,var(--er) 7%,var(--card)),var(--card));box-shadow:0 0 0 .5px color-mix(in srgb,var(--er) 38%,transparent),0 1px 2px rgba(0,0,0,.04)}
+.alrt>b{font-weight:650}
+.alrt .chs{gap:8px}
+.alrt .chs button{border:0;background:var(--fill);border-radius:14px;padding:8px 12px;min-height:38px;font:500 13.5px var(--sf);color:var(--tx);transition:transform .45s var(--snap),background-color .2s}
+.alrt .chs button:hover{background:var(--fill2)}.alrt .chs button:active{transform:scale(.95)}
+.accw{box-shadow:0 0 0 .5px color-mix(in srgb,var(--orange) 45%,transparent),var(--elev)}
+.accl>div{border-top:.5px solid var(--bd)}
+.bar{height:7px;border-radius:999px;background:var(--fill)}.bar div{border-radius:999px;background:linear-gradient(90deg,color-mix(in srgb,var(--pri) 75%,#fff),var(--pri))}
+.av{border:0;border-radius:50%;background:linear-gradient(180deg,#a9aebb,#858a97);color:#fff;font:600 15px var(--sfr);letter-spacing:.02em}
+.av.sm{font-size:12px}
+.rl{border-radius:7px;background:var(--fill);padding:1px 7px}
+.tgwait,.tginvb,.accq{background:var(--fill);border-radius:16px}
+.tgwait code,.tgs code{background:var(--card);border-radius:6px}
+.asgbox{border:0;border-radius:18px;background:var(--fill)}
+.tgv{border-top:.5px solid var(--sep)}.tgvr{border-bottom:.5px solid var(--bd)}
+.okhead>span{background:var(--ok2);color:var(--ok)}
+.mv .steps li>span{background:var(--pri2);color:var(--pri);font:700 13px var(--sfr)}
+.lcat{border:0;border-radius:20px;background:var(--card);box-shadow:var(--elev)}
+.rlog{border:0;border-radius:16px;background:var(--fill)}.rli{border-bottom:.5px solid var(--bd)}.rlog>.mut{padding:11px 14px}
+.phs img{border:0;border-radius:14px;box-shadow:0 0 0 .5px var(--bd)}.phadd{border-radius:14px;border-color:var(--sep)}
+#phv img{border-radius:18px}#phv a{border-radius:999px;padding:7px 14px;background:rgba(255,255,255,.14);border:0;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.nbq .qrc{border:0;border-radius:18px;box-shadow:0 0 0 .5px var(--bd)}
+.qrc [data-q]{border-radius:10px}
+.vbc i{border-radius:7px 7px 3px 3px;background:color-mix(in srgb,var(--pri) 28%,var(--fill))}.vbc.cur i{background:var(--pri)}
+.hbt{border-radius:999px;background:var(--fill)}.hbt i{border-radius:999px;background:linear-gradient(90deg,color-mix(in srgb,var(--pri) 70%,#fff),var(--pri))}
+.vbc em,.vbv,.hbr b,.pcnt b,.pnbi b,.snr b,.sheet .lb b,.lp b{font-family:var(--sfr)}
+.pcl{font:600 12px var(--sf);text-transform:none;letter-spacing:0;color:var(--mut)}
+.pnbi{border:0;border-radius:14px;background:var(--fill);transition:transform .45s var(--snap),background-color .2s}.pnbi:hover{background:var(--fill2)}.pnbi:active{transform:scale(.95)}
+.pnbi.out{background:color-mix(in srgb,var(--orange) 14%,var(--card));box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--orange) 45%,transparent)}
+.accchip{border:0;border-radius:999px;background:var(--fill);padding:5px 5px 5px 13px}
+.accchip button{width:22px;height:22px;padding:0;border-radius:50%;background:var(--fill2);display:grid;place-items:center;font-size:14px}
+.acct{border:0;border-radius:999px;padding:8px 14px;font:600 13.5px var(--sf);background:color-mix(in srgb,var(--okb) 16%,var(--card));transition:transform .45s var(--snap),background-color .2s}
+.acct.no{background:color-mix(in srgb,var(--er) 14%,var(--card))}.acct:active{transform:scale(.94)}
+.tl:not(:last-child):before{width:2px;border-radius:2px;background:var(--fill2)}
+.tl .dot{border-color:var(--card)}
+
+/* ---------- ro‘yxatlar va jadvallar ---------- */
 table{border-collapse:separate;border-spacing:0}
-th{font:500 12.5px var(--sf)!important;text-transform:uppercase;letter-spacing:.02em!important;color:var(--mut)!important;background:transparent!important}
-td{border-color:var(--bd)!important}
-.sl>div,.rli,.feed>div,.tl>div{border-color:var(--bd)!important}
-/* maydonlar */
-input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{border:0;border-radius:11px;background:var(--fill);padding:11px 13px;min-height:44px;font-size:16px;transition:box-shadow .15s,background .15s}
-input:focus,select:focus,textarea:focus{outline:0;background:var(--card);box-shadow:0 0 0 2px color-mix(in srgb,var(--pri) 70%,transparent)}
-select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238a8a8e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:34px!important}
-/* iOS kaliti (switch) */
-input[type=checkbox]{-webkit-appearance:none;appearance:none;width:44px;height:27px;flex:none;border-radius:999px;background:var(--fill);position:relative;cursor:pointer;transition:background .2s;vertical-align:middle;margin:0;border:0}
-input[type=checkbox]:before{content:"";position:absolute;top:2px;left:2px;width:23px;height:23px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.18),0 0 0 .5px rgba(0,0,0,.04);transition:transform .22s cubic-bezier(.3,.7,.4,1)}
-input[type=checkbox]:checked{background:var(--okb)}input[type=checkbox]:checked:before{transform:translateX(17px)}
-input[type=checkbox]:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
-/* tugmalar — iOS shakli + yumshoq 3D */
-.btn{border-radius:12px!important;font-weight:600;letter-spacing:-.01em;min-height:40px;padding:9px 16px;border:0!important}
-.btn.sm{border-radius:10px!important;min-height:32px;padding:6px 12px}
-.btn.ghost{background-color:var(--card)!important;color:var(--pri)!important;box-shadow:0 2px 0 color-mix(in srgb,var(--bd) 90%,#000 10%),0 0 0 .5px var(--bd),0 4px 10px -4px rgba(0,0,0,.12)!important}
+th{font:600 12.5px var(--sf);text-transform:none;letter-spacing:0;color:var(--mut);background:transparent;padding:10px 14px;border-bottom:.5px solid var(--sep)}
+td{padding:11px 14px;border-bottom:.5px solid var(--bd)}
+table tr:hover td{background:var(--hov)}
+.sl>div{border-bottom:.5px solid var(--bd)}
+@media screen and (max-width:880px){
+ table.cards tr{border:0;border-radius:var(--r);padding:14px 16px;margin-bottom:10px;gap:10px 14px;background:var(--card);box-shadow:var(--elev)}
+ table.cards td.ct{font-size:16.5px;font-weight:650;letter-spacing:-.012em;border-bottom:.5px solid var(--bd);padding-bottom:10px}
+ table.cards td[data-l]:before{font:500 12px/1.3 var(--sf);text-transform:none;letter-spacing:0;color:var(--mut);margin-bottom:3px}
+ table.cards td.ca{padding-top:2px}
+}
+
+/* ---------- teglar ---------- */
+.tag{gap:5px;padding:3px 10px;border:0;border-radius:999px;font:600 12px/1.35 var(--sf);letter-spacing:0}
+.t-pr{background:var(--fill);color:var(--tx)}
+.tag.tbtn{transition:transform .45s var(--snap)}.tag.tbtn:active{transform:scale(.93)}
+.lp b .new{border-radius:999px;padding:3px 7px;background:var(--pri);font-family:var(--sf)}
+
+/* ---------- tugmalar: kapsula, shisha yorqinligi, prujina ---------- */
+.btn{--bc:var(--btn);display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 18px;border:0;border-radius:999px;
+ background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0) 55%),var(--bc);color:#fff;font:600 15px/1.2 var(--sf);letter-spacing:-.01em;text-shadow:none;cursor:pointer;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(0,0,0,.08),0 6px 16px -7px color-mix(in srgb,var(--bc) 75%,transparent);
+ transition:transform .5s var(--snap),filter .2s,box-shadow .25s,background-color .2s;-webkit-tap-highlight-color:transparent}
+.btn:hover{filter:brightness(1.07)}
+.btn:active:not(:disabled){transform:scale(.95);filter:brightness(.95);transition-duration:.12s,.12s,.2s,.2s}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;filter:none}
+.btn.ok{--bc:var(--okbtn)}.btn.dng{--bc:#d70015}
+.btn.ok,.btn.dng{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0) 55%),var(--bc)}
+.btn.ghost{background:var(--fill);color:var(--tx);box-shadow:inset 0 0 0 .5px var(--bd)}
+.btn.ghost:hover{background:var(--fill2);filter:none}
 .btn.ghost .ic{color:var(--pri)}
-.btn:not(.ghost):not(.er){box-shadow:0 2px 0 var(--edge),0 6px 14px -4px color-mix(in srgb,var(--edge) 55%,transparent),inset 0 1px 0 rgba(255,255,255,.28)!important}
-.btn.er{color:var(--er)!important;background-color:var(--card)!important}
-.btn:active:not(:disabled){transform:translateY(2px) scale(.98)!important;opacity:.85}
-.chip{border:0!important;border-radius:999px!important;background:var(--fill)!important;background-image:none!important;color:var(--tx);font:500 14px var(--sf)!important;padding:7px 14px;box-shadow:none!important}
-.chip.on,.chip.act{background:var(--tx)!important;color:var(--bg)!important;box-shadow:0 2px 6px rgba(0,0,0,.18)!important}
-.chip:active{transform:scale(.96)!important}
-.tag{border:0!important;border-radius:999px;font:500 12px var(--sf)!important;padding:3px 9px;letter-spacing:0!important}
-.lo{border:0!important;border-radius:11px!important;background:var(--fill)!important;background-image:none!important;box-shadow:none!important;font-family:var(--sf)}
-.lo:active{transform:scale(.95)!important;opacity:.8}
-/* xona kartalari — iOS plitkalari */
-.lp{border:0!important;border-radius:16px!important;background:var(--card)!important;background-image:none!important;box-shadow:0 1px 2px rgba(0,0,0,.05),0 0 0 .5px var(--bd),0 3px 0 color-mix(in srgb,var(--bd) 80%,#000 6%)!important}
-.lp:active{transform:translateY(2px) scale(.97)!important;box-shadow:0 0 0 .5px var(--bd)!important}
-.lp.out{background:color-mix(in srgb,var(--wa) 9%,var(--card))!important}
-.lp b{font-family:var(--sf);font-weight:700;letter-spacing:-.02em}
-/* yon panel (iPad sidebar) */
-@media (min-width:881px){
- header.side{background:color-mix(in srgb,var(--bg) 70%,var(--card))!important;border-right:.5px solid var(--sep)!important}
- nav button{border-radius:10px!important;font:500 15px var(--sf)!important;padding:8px 10px!important;box-shadow:none!important;background-image:none!important}
- nav button.on{background:var(--pri)!important;color:#fff!important;box-shadow:0 4px 12px -4px color-mix(in srgb,var(--pri) 60%,transparent)!important}
- nav button.on .ic{color:#fff!important}
- nav button:hover:not(.on){background:var(--fill)!important;transform:none!important;box-shadow:none!important}
- main{padding-top:28px}
-}
-/* telefon: shishasimon tepa va pastki panel */
-@media (max-width:880px){
- header.side{background:transparent!important;border-bottom:.5px solid var(--sep)!important;box-shadow:none!important;isolation:isolate}
- header.side:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);pointer-events:none}
- #bb{background:var(--glass)!important;-webkit-backdrop-filter:saturate(180%) blur(20px)!important;backdrop-filter:saturate(180%) blur(20px)!important;border-top:.5px solid var(--sep)!important}
- #bb button:not(.fab){font:500 10.5px var(--sf)!important;color:var(--mut)}
- #bb button.on:not(.fab){background:none!important;box-shadow:none!important;color:var(--pri)!important}
- #bb button.on:not(.fab) .ic{color:var(--pri)}
- #bb button:not(.fab):active{transform:scale(.9)!important}
- .fab{border-radius:50%!important}
- /* menyu — iOS sheet */
- nav{background:var(--bg)!important;border-radius:14px 14px 0 0!important}
- nav button{border-radius:14px!important;background:var(--card)!important;background-image:none!important;box-shadow:0 0 0 .5px var(--bd),0 2px 0 color-mix(in srgb,var(--bd) 80%,#000 6%)!important;font:500 14px var(--sf)!important}
- nav button.on{background:var(--pri)!important;color:#fff!important}nav button.on .ic{color:#fff!important}
- nav:before{content:"";display:block;grid-column:1/-1;width:36px;height:5px;border-radius:3px;background:var(--sep);margin:2px auto 4px}
- /* oynalar — pastdan chiqadigan iOS sheet */
- dialog:not(#ask){border:0!important;border-radius:14px 14px 0 0!important;background:var(--bg)!important;padding-top:26px!important;box-shadow:0 -10px 40px rgba(0,0,0,.25)!important}
- dialog:not(#ask):before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:36px;height:5px;border-radius:3px;background:var(--sep)}
- dialog[open]:not(#ask){animation:iosUp .34s cubic-bezier(.2,.8,.2,1)}
- #app>h2:first-child{font-size:28px!important}
-}
-@keyframes iosUp{from{transform:translateY(100%)}to{transform:none}}
-dialog{border:0!important;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
-dialog::backdrop{background:rgba(0,0,0,.32);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
-dialog .auto{background:var(--card)!important;border:0!important;border-radius:12px!important;box-shadow:0 0 0 .5px var(--bd)}
-/* iOS ogohlantirish oynasi (Alert) */
-#ask{width:min(290px,86vw)!important;padding:20px 0 0!important;border-radius:16px!important;background:var(--glass)!important;-webkit-backdrop-filter:saturate(180%) blur(30px);backdrop-filter:saturate(180%) blur(30px);margin:auto!important;animation:iosPop .22s cubic-bezier(.2,.9,.3,1.2)}
-#ask .aski{display:none}
-#ask h3{font:600 17px var(--sf);margin:0 16px 4px;letter-spacing:-.02em}
-#ask p{font:400 13.5px/1.35 var(--sf);margin:0 16px 14px;color:var(--tx);opacity:.85}
-#ask input{margin:0 16px 14px;width:calc(100% - 32px);min-height:36px;padding:7px 10px;border-radius:8px}
-#ask .acts{display:flex;gap:0!important;margin:0!important;border-top:.5px solid var(--sep);flex-direction:row}
-#ask .acts .btn{flex:1;margin:0!important;border-radius:0!important;background:none!important;background-image:none!important;box-shadow:none!important;color:#0a84ff!important;font:400 17px var(--sf)!important;min-height:44px;text-shadow:none;transform:none!important}
-#ask .acts .btn+.btn{border-left:.5px solid var(--sep)!important;font-weight:600!important}
-#ask .acts .btn.dng{color:var(--er)!important}
-#ask .acts .btn:active{background:var(--fill)!important}
-@keyframes iosPop{from{transform:scale(1.15);opacity:0}to{transform:none;opacity:1}}
-/* bildirishnoma — iOS Dynamic Island uslubidagi kapsula */
-.toast{font:600 14px var(--sf)!important;border-radius:999px!important;padding:11px 20px!important;background:rgba(28,28,30,.92)!important;color:#fff!important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 10px 30px rgba(0,0,0,.25)!important}
-/* kirish ekrani */
-.gbox{border:0!important;border-radius:22px!important;box-shadow:0 20px 50px -10px rgba(0,0,0,.18),0 0 0 .5px var(--bd)!important}
-/* aralash */
-.docno,.rlt,.m{font-family:var(--sf)!important;font-variant-numeric:tabular-nums}
-.av{border-radius:50%!important;font-family:var(--sf)!important;font-weight:600}
-.alrt{border:0!important;box-shadow:0 0 0 .5px color-mix(in srgb,var(--er) 45%,transparent),0 1px 2px rgba(0,0,0,.04)!important}
-.alrt .chs button{border:0!important;background:var(--fill)!important;background-image:none!important;box-shadow:none!important;border-radius:10px!important;min-height:36px;padding:7px 12px!important}
-.accs label{border:0!important;background:var(--fill)!important;border-radius:10px!important}
-.acct{border:0!important;border-radius:10px!important;box-shadow:none!important;background-image:none!important}
-::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:var(--sep);border-radius:8px}
+.btn.er{background:color-mix(in srgb,var(--er) 12%,transparent);color:var(--er);box-shadow:none}
+.btn.er:hover{background:color-mix(in srgb,var(--er) 18%,transparent);filter:none}
+.btn.sm{min-height:32px;padding:0 13px;font-size:13.5px;gap:5px}
+.btn.sm .ic{width:1.05em;height:1.05em}
+a.btn{text-decoration:none}
+.acts{gap:10px}
+.acts .btn,h2>.btn,td .btn,.row .btn{margin-bottom:0}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 15px;border:0;border-radius:999px;background:var(--fill);color:var(--tx);font:500 14px var(--sf);box-shadow:none;transition:background-color .25s,color .25s,box-shadow .25s,transform .5s var(--snap)}
+.chip:hover{background:var(--fill2);color:var(--tx)}
+.chip.on,.chip.act{background:var(--tx);color:var(--bg);box-shadow:0 5px 14px -6px rgba(0,0,0,.35)}
+.chip:active{transform:scale(.93);transition-duration:.25s,.25s,.25s,.12s}
+.lo{border:0;border-radius:999px;background:var(--fill);color:var(--tx);font:500 13px var(--sf);transition:transform .5s var(--snap),background-color .2s}
+.lo:hover{background:var(--fill2)}.lo:active{transform:scale(1.08)}
 
-/* =====================================================================
-   iOS ANIMATSIYALARI — prujinali (spring) egri chiziqlar, Apple uslubidagi vaqtlar
-   ===================================================================== */
-:root{--spring:cubic-bezier(.2,.9,.25,1);--sheet:cubic-bezier(.32,.72,0,1);--snap:cubic-bezier(.34,1.56,.64,1)}
-#app>*,.grid>*,.rg>*{animation:none}
-#app.enter>*{animation:iosIn .52s var(--spring) backwards}
-#app.enter>*:nth-child(2){animation-delay:.04s}#app.enter>*:nth-child(3){animation-delay:.08s}#app.enter>*:nth-child(4){animation-delay:.12s}#app.enter>*:nth-child(n+5){animation-delay:.15s}
-#app.enter .grid>*,#app.enter .rg>*{animation:iosIn .55s var(--spring) calc(.06s + var(--i,0)*22ms) backwards}
-@keyframes iosIn{from{opacity:0;transform:translateY(16px) scale(.98)}}
-/* oynalar: iOS sheet egri chizig'i bilan chiqadi va yopiladi */
-dialog[open]:not(#ask){animation:iosCard .42s var(--spring)}
-@keyframes iosCard{from{opacity:0;transform:translateY(24px) scale(.96)}}
-dialog.out{animation:iosCardOut .23s cubic-bezier(.4,0,1,1) forwards!important}
-dialog.out::backdrop{animation:bdOut .23s forwards}
-@keyframes iosCardOut{to{opacity:0;transform:translateY(18px) scale(.97)}}
-@keyframes bdOut{to{opacity:0}}
-dialog[open]::backdrop{animation:bdIn .35s ease}
-@keyframes bdIn{from{opacity:0}}
-@media (max-width:880px){
- dialog[open]:not(#ask){animation:iosSheet .5s var(--sheet)}
- dialog.out:not(#ask){animation:iosSheetOut .26s cubic-bezier(.4,0,1,1) forwards!important}
- @keyframes iosSheet{from{transform:translateY(100%)}}
- @keyframes iosSheetOut{to{transform:translateY(100%)}}
- body.menu nav{animation:iosSheet .5s var(--sheet)!important}
- body.menu nav button{animation:iosIn .45s var(--spring) backwards}
- body.menu nav button:nth-of-type(n+3){animation-delay:.04s}body.menu nav button:nth-of-type(n+6){animation-delay:.08s}body.menu nav button:nth-of-type(n+10){animation-delay:.12s}
-}
-#ask[open]{animation:iosPop .32s var(--snap)!important}
-@keyframes iosPop{from{transform:scale(1.18);opacity:0}to{transform:none;opacity:1}}
-/* bildirishnoma — Dynamic Island'dan tushadi */
-.toast{top:calc(10px + env(safe-area-inset-top,0px))!important;bottom:auto!important;animation:island .55s var(--snap) both!important;transform-origin:50% 0}
-.toast.bye{animation:islandOut .32s cubic-bezier(.4,0,1,1) forwards!important}
-@keyframes island{from{opacity:0;transform:translate(-50%,-14px) scale(.55,.6);filter:blur(4px)}to{opacity:1;transform:translate(-50%,0) scale(1);filter:none}}
-@keyframes islandOut{to{opacity:0;transform:translate(-50%,-12px) scale(.7,.6);filter:blur(3px)}}
-/* bosish: iOS'dagi kabi yumshoq siqilish va prujina bilan qaytish */
-.btn,.chip,.lp,.lo,nav button,#bb button,.acct,.alrt .chs button,.tag.tbtn{transition:transform .38s var(--snap),box-shadow .2s,opacity .2s,background-color .2s,filter .2s!important}
-.btn:active,.chip:active,.lp:active,.lo:active,nav button:active,#bb button:active,.acct:active,.alrt .chs button:active{transition-duration:.08s!important}
-#bb button.on:not(.fab) .ic{animation:tabPop .45s var(--snap)}
-@keyframes tabPop{40%{transform:scale(.8)}}
-.fab:active{transform:scale(.9)!important}
-input[type=checkbox]:before{transition:transform .32s var(--snap),width .2s!important}
-input[type=checkbox]:active:before{width:28px}input[type=checkbox]:checked:active:before{transform:translateX(12px)}
-.chip{transition:background-color .25s,color .25s,transform .38s var(--snap)!important}
-/* kirish ekrani */
-.gbox{animation:iosIn .6s var(--spring) backwards}
-@media (prefers-reduced-motion:reduce){#app.enter>*,#app.enter .grid>*,#app.enter .rg>*,dialog[open],dialog.out,.toast,.gbox,body.menu nav,body.menu nav button{animation:none!important}}
-
-/* ish kunlari */
-.wday{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--card) 75%,transparent);box-shadow:0 0 0 .5px var(--bd)}
-.wday b{display:block;font-size:14.5px}.wday small{display:block;color:var(--mut);font-size:12.5px;margin-top:1px}
-.wday.off{background:color-mix(in srgb,#5e5ce6 12%,var(--card));box-shadow:0 0 0 .5px color-mix(in srgb,#5e5ce6 40%,transparent)}
-.wsw{display:flex!important;align-items:center;gap:8px;margin:0!important;font-size:13px!important;font-weight:600;color:var(--tx)!important;flex:none;cursor:pointer}
-.offb{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:0 0 10px;border-radius:14px;background:color-mix(in srgb,#5e5ce6 13%,var(--card));box-shadow:0 0 0 .5px color-mix(in srgb,#5e5ce6 40%,transparent)}
-.offb .offi{font-size:22px}.offb>div{flex:1;min-width:0}.offb b{display:block;font-size:14px}.offb small{display:block;color:var(--mut);font-size:12.5px}.offb .btn{flex:none;margin:0}
-.wdc{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:3px;border-radius:11px;background:var(--fill);margin:6px 0 4px}
-.wdc button{border:0;border-radius:8px;background:none;font:600 13.5px var(--sf);color:var(--mut);padding:8px 0;cursor:pointer;transition:background .25s,color .25s,transform .35s var(--snap),box-shadow .25s}
-.wdc button.on{background:var(--card);color:var(--tx);box-shadow:0 3px 8px rgba(0,0,0,.12),0 0 0 .5px var(--bd)}
-.wdc button:active{transform:scale(.92)}
-.holl{border-radius:12px;background:var(--bg);box-shadow:0 0 0 .5px var(--bd);max-height:260px;overflow:auto;margin-top:6px}
-.holl>div{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 12px;border-bottom:.5px solid var(--bd)}.holl>div:last-child{border-bottom:0}
-.holl .hd{font-weight:650;font-size:14px;min-width:86px;font-variant-numeric:tabular-nums}.holl .hd small{display:block;font-weight:400;color:var(--mut);font-size:11.5px}
-.holl .hn{flex:1;min-width:0;font-size:14px}.holl .btn{min-height:30px;padding:2px 10px!important;font-size:17px;margin:0}
-.grid2{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important}.grid2>*{min-width:0}.grid2 input,.grid2 select{min-width:0;max-width:100%}
-
-/* ===================== TUZATISH: iOS kaliti (Safari'da ham), menyuni yopish tugmasi ===================== */
-/* Kalit: tutqich psevdo-element emas, fon qatlami bilan chiziladi — iPhone Safari'da ham aniq ishlaydi */
-input[type=checkbox]{-webkit-appearance:none!important;appearance:none!important;box-sizing:border-box!important;width:51px!important;height:31px!important;min-width:51px;min-height:0!important;max-width:none!important;padding:0!important;margin:0!important;border:0!important;border-radius:999px!important;flex:none!important;display:inline-block;vertical-align:middle;cursor:pointer;
- background-color:rgba(120,120,128,.16)!important;
- background-image:radial-gradient(circle at center,#fff 0 13.5px,rgba(0,0,0,.13) 14px,rgba(0,0,0,.05) 15px,transparent 15.5px)!important;
- background-size:31px 31px!important;background-repeat:no-repeat!important;background-position:0 0!important;
- transition:background-position .3s cubic-bezier(.34,1.4,.64,1),background-color .25s ease!important;box-shadow:none!important;outline-offset:2px}
-input[type=checkbox]:checked{background-color:#34c759!important;background-position:20px 0!important}
+/* ---------- maydonlar ---------- */
+input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),select,textarea{min-height:44px;padding:10px 14px;border:0;border-radius:var(--r-sm);background-color:var(--fill);color:var(--tx);font-size:16px;transition:background-color .2s,box-shadow .25s}
+textarea{line-height:1.45}
+::placeholder{color:var(--mut);opacity:.75}
+input:focus,select:focus,textarea:focus{outline:0;background-color:var(--card);box-shadow:0 0 0 1px color-mix(in srgb,var(--blue) 65%,transparent),0 0 0 4px color-mix(in srgb,var(--blue) 22%,transparent)}
+select{-webkit-appearance:none;appearance:none;padding-right:36px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='16' viewBox='0 0 10 16'%3E%3Cpath d='M1.5 5.5L5 2l3.5 3.5M1.5 10.5L5 14l3.5-3.5' fill='none' stroke='%238e8e93' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:10px 16px}
+.snr input{min-height:36px!important;padding:6px 11px!important;font-size:14px!important}
+select.bad,input.bad{box-shadow:0 0 0 1.5px var(--er)!important}
+/* iOS 27 kaliti: kapsula tutqich, bosganda cho‘ziladi (Safari'da ham — fon qatlami bilan) */
+input[type=checkbox]{-webkit-appearance:none!important;appearance:none!important;box-sizing:border-box!important;width:58px!important;height:30px!important;min-width:58px!important;min-height:0!important;max-width:none!important;padding:0!important;margin:0!important;border:0!important;border-radius:999px!important;flex:none!important;display:inline-block;vertical-align:middle;cursor:pointer;
+ background-color:rgba(120,120,128,.18)!important;background-image:var(--knob)!important;background-size:40px 30px!important;background-repeat:no-repeat!important;background-position:0 0!important;box-shadow:none!important;
+ transition:background-position .5s var(--snap),background-color .3s ease!important}
+input[type=checkbox]:checked{background-color:var(--okb)!important;background-position:18px 0!important}
+input[type=checkbox]:active:not(:disabled){background-image:var(--knobw)!important;background-size:46px 30px!important}
+input[type=checkbox]:checked:active:not(:disabled){background-position:12px 0!important}
 input[type=checkbox]:before,input[type=checkbox]:after{content:none!important;display:none!important}
 input[type=checkbox]:disabled{opacity:.5;cursor:not-allowed}
-:root[data-theme=dark] input[type=checkbox]:not(:checked){background-color:rgba(120,120,128,.36)!important}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) input[type=checkbox]:not(:checked){background-color:rgba(120,120,128,.36)!important}}
-input[type=checkbox]:checked{background-color:var(--okb,#34c759)!important}
-/* kalit yonidagi yozuv bilan tekislash */
-label:has(>input[type=checkbox]){display:flex!important;align-items:center;gap:10px;cursor:pointer}
-.accs label:has(>input[type=checkbox]){justify-content:space-between;min-height:44px;padding:6px 8px 6px 12px!important}
-/* menyuni yopish — iOS'dagi kulrang doira */
-nav .mh button,nav .mh button:hover{width:30px!important;height:30px!important;min-height:0!important;padding:0!important;border:0!important;border-radius:50%!important;background:rgba(120,120,128,.16)!important;background-image:none!important;box-shadow:none!important;color:var(--mut)!important;display:grid!important;place-items:center;transform:none!important}
-nav .mh button:active{transform:scale(.88)!important;background:rgba(120,120,128,.28)!important}
-nav .mh button svg{width:13px;height:13px;stroke-width:3}nav .mh button svg,nav .mh button svg *{stroke:var(--mut)!important;color:var(--mut)!important;fill:none!important}
-nav .mh{padding:4px 4px 6px!important}nav .mh b,nav .mh span{font-size:20px;font-weight:700;letter-spacing:-.02em}
-/* old qatlamdagi qor menyu va oynalar ustiga chiqmasin */
+:root[data-theme=dark] input[type=checkbox]:not(:checked){background-color:rgba(120,120,128,.34)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) input[type=checkbox]:not(:checked){background-color:rgba(120,120,128,.34)!important}}
+label:has(>input[type=checkbox]){display:flex!important;align-items:center;gap:12px;cursor:pointer}
+label:has(>input[type=checkbox])>input[type=checkbox]{order:2}
+/* iOS qatorlari: yozuv chapda, kalit o‘ngda */
+.accs{display:grid!important;gap:0!important;border-radius:16px;background:var(--card);box-shadow:0 0 0 .5px var(--bd);overflow:hidden}
+.accs label:has(>input[type=checkbox]){width:100%;justify-content:space-between;margin:0!important;background:transparent!important;border:0!important;border-radius:0!important;border-bottom:.5px solid var(--bd)!important;color:var(--tx)!important;font-size:15px!important;font-weight:400;min-height:50px;padding:6px 12px 6px 16px!important}
+.accs label:has(>input[type=checkbox]):last-child{border-bottom:0!important}
+.accs label>span{order:1;color:var(--tx)}
+.accq .accs,.accs:has(.acct),.accs:has(.accchip){display:flex!important;flex-wrap:wrap;gap:8px!important;background:none;box-shadow:none;border-radius:0;overflow:visible}
+dialog label:has(>input[type=checkbox]):not(.accs label){justify-content:space-between;width:100%;min-height:52px;padding:8px 12px 8px 16px!important;margin-top:12px!important;background:var(--fill);border-radius:16px;color:var(--tx)!important;font-size:15px!important;font-weight:400;line-height:1.35}
+dialog label:has(>input[type=checkbox]):not(.accs label) *{color:inherit}
+dialog label:has(>input[type=checkbox])+label:has(>input[type=checkbox]){margin-top:2px!important}
+/* segment boshqaruvi (hafta kunlari, mavzu, shisha) */
+.wdc{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;padding:3px;border-radius:14px;background:var(--fill);margin:6px 0 4px}
+.wdc.seg3{grid-template-columns:repeat(3,1fr)}
+.wdc button{border:0;border-radius:11px;background:none;font:600 13.5px var(--sf);color:var(--mut);padding:8px 0;min-height:34px;cursor:pointer;transition:background-color .25s,color .25s,box-shadow .25s,transform .45s var(--snap)}
+.wdc button.on{background:var(--card);color:var(--tx);box-shadow:0 3px 8px rgba(0,0,0,.12),0 0 0 .5px var(--bd)}
+:root[data-theme=dark] .wdc button.on{background:#636366}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .wdc button.on{background:#636366}}
+.wdc button:active{transform:scale(.92)}
+
+/* ---------- ish kunlari ---------- */
+.wday{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:10px 12px 10px 14px;border-radius:18px;background:color-mix(in srgb,var(--card) 62%,transparent);-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);box-shadow:inset 0 0 0 .5px var(--bd),inset 0 1px 0 var(--hi)}
+.wday b{display:block;font-size:15px}.wday small{display:block;color:var(--mut);font-size:12.5px;margin-top:1px}
+.wday.off{background:color-mix(in srgb,var(--ind) 12%,var(--card));box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--ind) 40%,transparent)}
+.wsw{display:flex!important;align-items:center;gap:10px;margin:0!important;font-size:13.5px!important;font-weight:600;color:var(--tx)!important;flex:none;cursor:pointer}
+.offb{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:0 0 12px;border-radius:var(--r);background:color-mix(in srgb,var(--ind) 12%,var(--card));box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--ind) 40%,transparent)}
+.offb .offi{font-size:22px}.offb>div{flex:1;min-width:0}.offb b{display:block;font-size:14.5px}.offb small{display:block;color:var(--mut);font-size:12.5px}.offb .btn{flex:none;margin:0}
+.holl{border-radius:16px;background:var(--fill);max-height:260px;overflow:auto;margin-top:6px}
+.holl>div{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 14px;border-bottom:.5px solid var(--bd)}.holl>div:last-child{border-bottom:0}
+.holl .hd{font-weight:650;font-size:14px;min-width:86px;font-variant-numeric:tabular-nums}.holl .hd small{display:block;font-weight:400;color:var(--mut);font-size:11.5px}
+.holl .hn{flex:1;min-width:0;font-size:14px}.holl .btn{min-height:30px;padding:0 11px;font-size:17px;margin:0}
+.grid2{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important}.grid2>*{min-width:0}.grid2 input,.grid2 select{min-width:0;max-width:100%}
+
+/* ---------- xona plitkalari ---------- */
+.lp{position:relative;border:0;border-radius:20px;padding:13px 14px;background:var(--card);box-shadow:var(--elev);transition:transform .5s var(--snap),box-shadow .25s,background-color .2s}
+.lp:after{content:"";position:absolute;top:15px;right:14px;width:9px;height:9px;border-radius:50%;background:var(--okb);box-shadow:0 0 0 3px color-mix(in srgb,var(--okb) 22%,transparent)}
+.lp.out{background:color-mix(in srgb,var(--orange) 9%,var(--card))}
+.lp.out:after{background:var(--orange);box-shadow:0 0 0 3px color-mix(in srgb,var(--orange) 24%,transparent)}
+.lp.bad:after{background:var(--er);box-shadow:0 0 0 3px color-mix(in srgb,var(--er) 22%,transparent)}
+.lp:hover{background-color:var(--card);box-shadow:var(--elev),0 10px 24px -12px rgba(0,0,0,.28)}
+.lp.out:hover{background:color-mix(in srgb,var(--orange) 12%,var(--card))}
+.lp:active{transform:scale(.95);transition-duration:.12s,.25s,.2s}
+.lp b{font-weight:700;font-size:16px;letter-spacing:-.01em;padding-right:16px}
+
+/* ---------- yon panel: kompyuter / iPad (suzuvchi shisha) ---------- */
+@media (min-width:881px){
+ body{grid-template-columns:278px minmax(0,1fr)}
+ header.side{top:12px;margin:12px 0 12px 12px;height:calc(100vh - 24px);height:calc(100dvh - 24px);border:0;border-radius:30px;padding:18px 12px 12px;z-index:5;
+  background:var(--spec),var(--glass);-webkit-backdrop-filter:blur(var(--blur)) saturate(var(--sat));backdrop-filter:blur(var(--blur)) saturate(var(--sat));box-shadow:inset 0 1px 0 var(--hi),inset 0 0 0 .5px var(--rim),var(--gsh)}
+ .logo{padding:2px 10px 12px}
+ .ng{font:600 12px var(--sf);text-transform:none;letter-spacing:0;color:var(--mut);padding:16px 12px 4px}
+ nav{gap:1px}
+ nav button{gap:11px;padding:8px 12px;border-radius:12px;color:var(--tx);font:500 14.5px var(--sf);letter-spacing:-.01em;transition:background-color .2s,color .2s,transform .45s var(--snap)}
+ nav button svg{width:19px;height:19px;color:var(--pri)}
+ nav button:hover{background:var(--fill);color:var(--tx)}
+ nav button.on{background:color-mix(in srgb,var(--pri) 13%,transparent);color:var(--pri);font-weight:600;box-shadow:none}
+ nav button:active{transform:scale(.97)}
+ .sf{border-top:.5px solid var(--sep);padding-top:12px}
+ .clock{border:0;border-radius:16px;background:var(--fill);padding:10px 12px;font-family:var(--sf)}
+ .clock b{font:600 22px var(--sfr);letter-spacing:-.01em}.clock em{font-size:14px}.clock small{font-size:12px}
+ .sfb .lo{min-height:34px}
+ main.wrap{padding:30px 36px 80px}
+}
+
+/* ---------- telefon: shisha sarlavha, suzuvchi kapsula tab-bar, menyu ---------- */
+@media (max-width:880px){
+ header.side{background:transparent;border:0;box-shadow:none;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 10px;isolation:isolate;z-index:30}
+ header.side:before{content:"";position:absolute;inset:0 0 -16px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 90%,transparent),color-mix(in srgb,var(--bg) 55%,transparent) 62%,transparent);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);-webkit-mask-image:linear-gradient(#000 58%,transparent);mask-image:linear-gradient(#000 58%,transparent)}
+ .clock,.sfb .lo{background:var(--spec),var(--glass);-webkit-backdrop-filter:blur(var(--blur)) saturate(var(--sat));backdrop-filter:blur(var(--blur)) saturate(var(--sat));box-shadow:inset 0 1px 0 var(--hi),inset 0 0 0 .5px var(--rim),0 4px 14px -4px rgba(0,0,0,.14);border:0}
+ .clock{border-radius:999px;padding:8px 14px;font-family:var(--sf)}.clock b{font:600 15px var(--sfr)}
+ .sfb .lo{width:40px;height:40px;min-height:40px;border-radius:50%}
+ main.wrap{padding:8px 14px calc(var(--tbh) + 44px + env(safe-area-inset-bottom,0px))}
+ #app>h2:first-child,.hero h1{font-size:30px}
+ /* tab-bar: chapda shisha kapsula, o‘ngda alohida skaner tugmasi (iOS 26/27 dagi kabi) */
+ #bb{left:0;right:0;bottom:0;z-index:45;padding:0 14px calc(12px + env(safe-area-inset-bottom,0px)) 20px;gap:0;justify-content:flex-start;align-items:center;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;isolation:isolate;pointer-events:none}
+ #bb:before{content:"";position:absolute;left:14px;right:calc(24px + var(--tbh));top:0;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:-1;border-radius:999px;pointer-events:auto;
+  background:var(--spec),var(--glass);-webkit-backdrop-filter:blur(var(--blur)) saturate(var(--sat));backdrop-filter:blur(var(--blur)) saturate(var(--sat));box-shadow:inset 0 1px 0 var(--hi),inset 0 0 0 .5px var(--rim),var(--gsh)}
+ #bb button{pointer-events:auto;flex:1;height:calc(var(--tbh) - 12px);min-height:0;padding:0;gap:2px;border-radius:999px;color:var(--tx);font:500 10.5px var(--sf);letter-spacing:0;transition:transform .5s var(--snap),color .2s,background-color .25s}
+ #bb button svg{width:24px;height:24px;stroke-width:1.75}
+ #bb button.on:not(.fab){color:var(--pri);background:color-mix(in srgb,var(--tx) 8%,transparent)}
+ #bb button.on:not(.fab) svg{stroke-width:2.1;animation:tabPop .55s var(--snap)}
+ #bb button:not(.fab):active{transform:scale(.9);transition-duration:.12s}
+ #bb .fab{order:9;flex:none;width:var(--tbh);height:var(--tbh);margin:0 0 0 16px;border-radius:50%;color:#fff;
+  background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 55%),color-mix(in srgb,var(--btn) 90%,transparent);-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 .5px rgba(255,255,255,.25),0 12px 26px -8px color-mix(in srgb,var(--btn) 70%,transparent)}
+ #bb .fab svg{width:27px;height:27px;stroke-width:2.1}
+ #bb .fab:active{transform:scale(1.1);filter:brightness(1.08);transition-duration:.15s}
+ /* menyu: tab-bar ustida suzuvchi shisha varaq */
+ nav{left:10px;right:10px;bottom:calc(var(--tbh) + 22px + env(safe-area-inset-bottom,0px));border-radius:30px;padding:8px 12px 14px;gap:8px;max-height:calc(100vh - var(--tbh) - 120px);max-height:calc(100dvh - var(--tbh) - 110px - env(safe-area-inset-bottom,0px));transform-origin:88% 100%;
+  background:var(--spec),color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);box-shadow:inset 0 1px 0 var(--hi),inset 0 0 0 .5px var(--rim),0 24px 60px -12px rgba(0,0,0,.38)}
+ .mh{padding:8px 4px 4px}.mh:before{display:none}
+ nav .mh b{font-size:20px;font-weight:700;letter-spacing:-.022em}
+ nav .mh button,nav .mh button:hover{width:30px;height:30px;min-height:0;padding:0;border:0;border-radius:50%;background:var(--fill);color:var(--mut);display:grid;place-items:center}
+ nav .mh button:active{transform:scale(.88);background:var(--fill2)}
+ nav .mh button svg{width:13px;height:13px;stroke:var(--mut);stroke-width:3}
+ .ng{font:600 12.5px var(--sf);text-transform:none;letter-spacing:0;color:var(--mut);padding:10px 6px 0}
+ nav button{border:0;border-radius:18px;min-height:54px;padding:10px 12px;background:color-mix(in srgb,var(--tx) 5%,transparent);color:var(--tx);font:500 14px/1.25 var(--sf);transition:transform .5s var(--snap),background-color .2s}
+ nav button svg{width:20px;height:20px;color:var(--pri)}
+ nav button.on{background:var(--pri);color:#fff;box-shadow:0 8px 18px -8px color-mix(in srgb,var(--pri) 70%,transparent)}nav button.on svg{color:#fff}
+ nav button:active{transform:scale(.95)}
+ body.menu #mbg{background:rgba(0,0,0,.22);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+ /* oynalar: pastdan chiqadigan suzuvchi varaq */
+ dialog:not(#ask):not(#phv){margin:auto 8px calc(8px + env(safe-area-inset-bottom,0px));width:calc(100vw - 16px);max-width:none;max-height:calc(100vh - 28px);max-height:calc(100dvh - 20px - env(safe-area-inset-bottom,0px));border-radius:34px;padding:30px 18px 20px}
+ dialog:not(#ask):not(#phv):before{content:"";position:absolute;top:9px;left:50%;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:var(--sep)}
+ .acts .btn{flex:1;min-height:46px}
+ .btn{min-height:42px}.btn.sm{min-height:34px}.chip{min-height:36px}
+ .stat b{font-size:28px}
+ .toast{top:calc(8px + env(safe-area-inset-top,0px))}
+}
+
+/* ---------- oynalar (dialog), ogohlantirish (alert), bildirishnoma ---------- */
+dialog{border:0;border-radius:32px;padding:24px;background:var(--card);color:var(--tx);box-shadow:0 30px 80px -12px rgba(0,0,0,.38),0 0 0 .5px var(--bd)}
+dialog::backdrop{background:rgba(0,0,0,.26);-webkit-backdrop-filter:blur(6px) saturate(120%);backdrop-filter:blur(6px) saturate(120%)}
+dialog h2{font-size:21px;font-weight:700;letter-spacing:-.022em;margin:0 0 12px}
+#ask{width:min(320px,88vw);margin:auto;padding:22px 18px 16px;border-radius:32px;text-align:left;
+ background:var(--spec),color-mix(in srgb,var(--card) 84%,transparent);-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);box-shadow:inset 0 1px 0 var(--hi),inset 0 0 0 .5px var(--rim),0 30px 70px -10px rgba(0,0,0,.4)}
+#ask .aski{display:none}
+#ask h3{margin:0 0 6px;font:600 17px/1.3 var(--sf);letter-spacing:-.02em}
+#ask p{margin:0;font-size:14.5px;line-height:1.42;color:var(--tx);opacity:.72}
+#ask input{margin-top:14px;text-align:left;letter-spacing:.04em}
+#ask .acts{display:flex;gap:10px;margin-top:20px;justify-content:stretch;flex-wrap:nowrap}
+#ask .acts .btn{flex:1;min-height:48px;padding:6px 12px;font-size:16px;white-space:normal;line-height:1.2}
+#ask .acts .btn:not(.ghost):not(.dng){--bc:var(--blue)}
+#ask .acts .btn.ghost{background:var(--fill2);box-shadow:none}
+.toast{top:calc(10px + env(safe-area-inset-top,0px));bottom:auto;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);padding:12px 20px;border-radius:999px;text-align:center;z-index:200;
+ background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,0)),rgba(18,18,20,.88);color:#fff;font:600 14.5px/1.3 var(--sf);letter-spacing:-.01em;
+ -webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 .5px rgba(255,255,255,.1),0 14px 34px -8px rgba(0,0,0,.45);
+ animation:island .6s var(--snap) both;transform-origin:50% 0}
+.toast.bye{animation:islandOut .34s var(--out) forwards}
+#wake{top:calc(10px + env(safe-area-inset-top,0px));border:0;border-radius:999px;padding:10px 18px 10px 12px;
+ background:var(--spec),var(--glass);-webkit-backdrop-filter:blur(var(--blur)) saturate(var(--sat));backdrop-filter:blur(var(--blur)) saturate(var(--sat));box-shadow:inset 0 1px 0 var(--hi),inset 0 0 0 .5px var(--rim),var(--gsh);
+ transition:transform .6s var(--snap),opacity .3s}
 #snowf{z-index:30!important}
 
-/* iOS qatori: yozuv chapda, kalit o'ngda */
-.accs{display:grid!important;gap:0!important;border-radius:12px;background:var(--card);box-shadow:0 0 0 .5px var(--bd);overflow:hidden}
-.accs label:has(>input[type=checkbox]){width:100%;justify-content:space-between;background:transparent!important;border-radius:0!important;border-bottom:.5px solid var(--bd)!important;color:var(--tx)!important;font-size:15px!important;font-weight:400;min-height:48px;padding:6px 12px 6px 14px!important}
-.accs label:has(>input[type=checkbox]):last-child{border-bottom:0!important}
-.accs label>input[type=checkbox]{order:2}.accs label>span{order:1;color:var(--tx)}
-.accq .accs,.accs:has(.acct),.accs:has(.accchip){display:flex!important;gap:6px!important;background:none;box-shadow:none;border-radius:0;overflow:visible}
-/* fokus: yumshoq halqa (xatoga o'xshamasin) */
-input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px color-mix(in srgb,#0a84ff 35%,transparent)!important;background:var(--card)}
+/* ---------- kirish ekrani ---------- */
+#gate{background:var(--amb),var(--bg)}
+.gbox{border:0;border-radius:34px;padding:34px 26px 26px;gap:12px;
+ background:var(--spec),color-mix(in srgb,var(--card) 78%,transparent);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);box-shadow:inset 0 1px 0 var(--hi),inset 0 0 0 .5px var(--rim),0 30px 70px -20px rgba(0,0,0,.28)}
+.gbox p{color:var(--mut);font-size:14.5px}
+.gbox .btn{min-height:50px;font-size:16.5px;margin-top:4px}
+.gwm{height:56px}
+.pwe{border-radius:50%}.pwe:hover{background:var(--fill)}
 
-label:has(>input[type=checkbox])>input[type=checkbox]{order:2}
-dialog label:has(>input[type=checkbox]):not(.accs label){justify-content:space-between;width:100%;min-height:50px;padding:8px 12px 8px 14px!important;margin-top:12px!important;background:var(--card);border-radius:12px;box-shadow:0 0 0 .5px var(--bd);color:var(--tx)!important;font-size:14.5px!important;line-height:1.35;text-transform:none!important}
-dialog label:has(>input[type=checkbox]):not(.accs label) *{color:inherit}
-dialog label:has(>input[type=checkbox])+label:has(>input[type=checkbox]){margin-top:-1px!important;border-top-left-radius:0;border-top-right-radius:0}
+/* ---------- animatsiyalar: prujina, iOS vaqtlari ---------- */
+#app>*,.grid>*,.rg>*{animation:none}
+#app.enter>*{animation:pgIn .62s var(--spring) backwards}
+#app.enter>*:nth-child(2){animation-delay:.035s}#app.enter>*:nth-child(3){animation-delay:.07s}#app.enter>*:nth-child(4){animation-delay:.1s}#app.enter>*:nth-child(n+5){animation-delay:.13s}
+#app.enter .grid>*,#app.enter .rg>*{animation:itIn .6s var(--spring) calc(.06s + var(--i,0)*18ms) backwards}
+@keyframes pgIn{from{opacity:0;transform:translateY(14px) scale(.985);filter:blur(5px)}}
+@keyframes itIn{from{opacity:0;transform:translateY(12px) scale(.96)}}
+dialog[open]{animation:dlgIn .5s var(--spring)}
+dialog[open]::backdrop{animation:bdIn .35s ease}
+dialog.out{animation:dlgOut .22s var(--out) forwards!important}
+dialog.out::backdrop{animation:bdOut .22s forwards}
+@keyframes dlgIn{from{opacity:0;transform:translateY(22px) scale(.94)}}
+@keyframes dlgOut{to{opacity:0;transform:translateY(14px) scale(.96)}}
+@keyframes bdIn{from{opacity:0}}@keyframes bdOut{to{opacity:0}}
+#ask[open]{animation:alIn .45s var(--snap)}
+@keyframes alIn{from{opacity:0;transform:scale(1.14)}}
+@media (max-width:880px){
+ dialog[open]:not(#ask):not(#phv){animation:shIn .56s var(--sheet)}
+ dialog.out:not(#ask){animation:shOut .22s var(--out) forwards!important}
+ body.menu nav{animation:menuIn .5s var(--spring)}
+ body.menu nav>*{animation:itIn .5s var(--spring) backwards}
+ body.menu nav>:nth-child(n+4){animation-delay:.03s}body.menu nav>:nth-child(n+8){animation-delay:.06s}body.menu nav>:nth-child(n+13){animation-delay:.09s}
+ body.menu #mbg{animation:bdIn .3s ease}
+}
+@keyframes shIn{from{transform:translateY(calc(100% + 30px))}}
+@keyframes shOut{to{transform:translateY(calc(100% + 30px))}}
+@keyframes menuIn{from{opacity:0;transform:translateY(18px) scale(.88)}}
+@keyframes island{from{opacity:0;transform:translate(-50%,-16px) scale(.5,.55);filter:blur(6px)}to{opacity:1;transform:translate(-50%,0) scale(1);filter:none}}
+@keyframes islandOut{to{opacity:0;transform:translate(-50%,-14px) scale(.62,.55);filter:blur(4px)}}
+@keyframes tabPop{0%{transform:scale(.72)}}
+.gbox{animation:pgIn .7s var(--spring) backwards}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media print{body:before{display:none}.card,.hero,table.cards tr{box-shadow:none!important;background:#fff!important}}
 </style>
 </head>
 <body class="lock booting">
@@ -674,8 +741,17 @@ dialog label:has(>input[type=checkbox])+label:has(>input[type=checkbox]){margin-
 
 <script>
 let OFF=0;function nd(){return new Date(Date.now()+OFF)}   // server soatiga tuzatilgan joriy vaqt (qurilma soati noto‘g‘ri bo‘lsa ham)
-const THM=['auto','light','dark'];function applyTheme(){let m='auto';try{m=localStorage.getItem('itlive_theme')||'auto'}catch(e){}if(m==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',m);const b=document.getElementById('th');if(b){b.querySelector('span').textContent={auto:'Avto',light:'Kunduz',dark:'Tun'}[m];b.title='Tema: '+b.querySelector('span').textContent}}
-function cycTheme(){let m='auto';try{m=localStorage.getItem('itlive_theme')||'auto'}catch(e){}m=THM[(THM.indexOf(m)+1)%3];try{localStorage.setItem('itlive_theme',m)}catch(e){}applyTheme()}
+const THM=['auto','light','dark'],lsGet=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+/* mavzu (avto/kunduz/tun) va iOS 27 shisha uslubi (shaffof/standart/rangli) */
+function applyTheme(){const r=document.documentElement,m=lsGet('itlive_theme','auto'),g=lsGet('itlive_glass','default');
+ if(m==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',m);if(g==='default')r.removeAttribute('data-glass');else r.setAttribute('data-glass',g);
+ const dk=m==='dark'||(m==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches),tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=dk?'#000000':'#f2f2f7';
+ const b=document.getElementById('th');if(b){b.querySelector('span').textContent={auto:'Avto',light:'Kunduz',dark:'Tun'}[m];b.title='Tema: '+b.querySelector('span').textContent}
+ document.querySelectorAll('[data-thm]').forEach(x=>x.classList.toggle('on',x.dataset.thm===m));document.querySelectorAll('[data-gls]').forEach(x=>x.classList.toggle('on',x.dataset.gls===g))}
+function setThm(m){lsSet('itlive_theme',m);applyTheme()}
+function setGlass(g){lsSet('itlive_glass',g);applyTheme()}
+function cycTheme(){setThm(THM[(THM.indexOf(lsGet('itlive_theme','auto'))+1)%3])}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme)}catch(e){}
 applyTheme();
 const K='itlive_nb_v1';
 const GR={room:'Xonada (umumiy)',t1:'',t2:'',emp:'Hodimlar'};
@@ -1017,7 +1093,7 @@ function libHist(){const E=libFl(),{from,to}=lf,inR=d=>d&&(!from||d>=from)&&(!to
  <select class="keep" onchange="lf.s=this.value;render()">${[['','Hammasi'],['o','Qaytarilmaganlar'],['r','Qaytarilganlar']].map(([v,t])=>`<option value="${v}" ${v===lf.s?'selected':''}>${t}</option>`).join('')}</select>
  <button class="btn ghost sm keep" onclick="lf={from:'',to:'',p:'',s:''};render()">Tozalash</button></div></div>
  <div class="card tw" style="padding:6px"><table><tr><th>№</th><th>Kitob</th><th>Kim</th><th>Olingan</th><th>Topshirilgan</th><th>Holat</th><th></th></tr>${rows||'<tr><td colspan="7" class="mut">Yozuv topilmadi</td></tr>'}</table></div>${E.length>500?'<p class="mut">Dastlabki 500 ta ko‘rsatildi. To‘liq ro‘yxat uchun PDF yoki Excel yuklang.</p>':''}`}
-function pdfLibH(){const E=libFl();pdf('kutubxona-tarixi.pdf','Kutubxona tarixi','Sana: '+today()+'   Filtr: '+(lf.from?fd(lf.from):'...')+' - '+(lf.to?fd(lf.to):'...')+'   Yozuvlar: '+E.length+'   Qaytarilmagan: '+E.filter(l=>!l.bdate).length,['Olingan','Kod','Kitob','Kim','Topshirilgan','Holat'],E.map(l=>[fd(l.date)+' '+(l.t||''),l.code,l.title||'',l.person+(l.note?' ('+l.note+')':''),l.bdate?fd(l.bdate)+' '+(l.bt||''):'-',l.bdate?'Qaytarilgan':'Qo‘lda']),sg())}
+function pdfLibH(){const E=libFl();pdf('kutubxona-tarixi.pdf','Kutubxona tarixi','Sana: '+today()+'   Filtr: '+(lf.from?fd(lf.from):'...')+' - '+(lf.to?fd(lf.to):'...')+'   Yozuvlar: '+E.length+'   Qaytarilmagan: '+E.filter(l=>!l.bdate).length,['Olingan','Kod','Kitob','Kim','Topshirilgan','Holat'],E.map(l=>[fd(l.date)+' '+(l.t||''),l.code,l.title||'',l.person+(l.note?' ('+l.note+')':''),l.bdate?fd(l.bdate)+' '+(l.bt||''):'-',l.bdate?'Qaytarilgan':'O‘quvchida']),sg())}
 function csvLibH(){dl('kutubxona-tarixi.csv',[LHd,...libFl().map(lhr)])}
 function pdfBooks(){const R=LIB.books.slice().sort((a,b)=>a.code.localeCompare(b.code));pdf('kutubxona-kitoblar.pdf','Kutubxona kitoblari','Sana: '+today()+'    Kitoblar: '+R.length+'    O‘quvchilarda: '+R.filter(b=>libOpen(b.code)).length,['Kod','Kitob','Muallif','Izoh','Holati'],R.map(b=>{const o=libOpen(b.code);return[b.code,b.title,b.author||'-',b.note||'',o?o.person+' ('+fd(o.date)+')':'Javonda']}),sg())}
 function csvBooks(){dl('kutubxona-kitoblar.csv',[['Kod','Kitob','Muallif','Janr','Yil','Til','Javon','Izoh','Holati','Kimda','Olingan sana','Muddat'],...LIB.books.slice().sort((a,b)=>a.code.localeCompare(b.code)).map(b=>{const o=libOpen(b.code);return[b.code,b.title,b.author||'',b.cat||'',b.year||'',b.lang||'',b.shelf||'',b.note||'',o?'O‘quvchida':'Javonda',o?o.person:'',o?o.date:'',o&&o.due?o.due:'']})])}
@@ -1098,7 +1174,7 @@ function cardify(){document.querySelectorAll('#app table:not(.cards)').forEach(t
  document.querySelectorAll('#app table.cards').forEach(t=>{const h=[...t.querySelector('tr.hr').children].map(x=>x.textContent.trim());const ti=h[0]==='№'?1:0;
   t.querySelectorAll('tr:not(.hr):not([data-c])').forEach(r=>{r.dataset.c=1;[...r.children].forEach((c,i)=>{if(c.colSpan>1)return;if(i===ti)c.classList.add('ct');else if(h[0]==='№'&&i===0)c.classList.add('cn');else if(!h[i])c.classList.add('ca');else c.dataset.l=h[i]})})})}
 new MutationObserver(()=>{if(!cardify.p){cardify.p=1;requestAnimationFrame(()=>{cardify.p=0;cardify()})}}).observe(document.getElementById('app'),{childList:true,subtree:true});
-function render(){const a=document.getElementById('app');a.innerHTML=({home,list,room,common,staff:people,hist,day,lib,repair,ust,mas,qr,rep,set,stat})[tab]();if(tab==='list')bindList();if(tab==='home'){const ac=accCard();if(ac)a.querySelector('.xslot')?a.querySelector('.xslot').insertAdjacentHTML('afterend',ac):a.insertAdjacentHTML('afterbegin',ac);a.insertAdjacentHTML('beforeend',feed())}anim();if(tab==='qr'||tab==='lib')fillQR();if(tab==='set')tgLoad().then(()=>{if(tgS&&tgS.hasTok&&!tgS.set)tgPoll();fillQR()})}
+function render(){const a=document.getElementById('app');document.querySelectorAll('#nav button[data-t],#bb button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));a.innerHTML=({home,list,room,common,staff:people,hist,day,lib,repair,ust,mas,qr,rep,set,stat})[tab]();if(tab==='list')bindList();if(tab==='home'){const ac=accCard();if(ac)a.querySelector('.xslot')?a.querySelector('.xslot').insertAdjacentHTML('afterend',ac):a.insertAdjacentHTML('afterbegin',ac);a.insertAdjacentHTML('beforeend',feed())}anim();if(tab==='qr'||tab==='lib')fillQR();if(tab==='set')tgLoad().then(()=>{if(tgS&&tgS.hasTok&&!tgS.set)tgPoll();fillQR()})}
 const MODELS=['HP — Oq','HP — Qora','Lenovo'];
 const mopt=cur=>'<option value="">— Modelni tanlang —</option>'+MODELS.map(m=>`<option ${m===cur?'selected':''}>${m}</option>`).join('');
 function mtag(m){if(!m)return'<span class="tag t-er">Model tanlanmagan</span>';const c=m==='HP — Oq'?'#f3f4f6':m==='HP — Qora'?'#1b1f2a':'#e2231a';return`<span class="mdl"><i style="background:${c}"></i>${esc(m)}</span>`}
@@ -1169,7 +1245,7 @@ function calDel(d){const c=cal();c.hol=c.hol.filter(h=>h.d!==d);save();render();
 
 function anim(){polish();const ap=document.getElementById('app');if(pageIn&&!RM()){pageIn=false;ap.classList.remove('enter');void ap.offsetWidth;ap.classList.add('enter');clearTimeout(anim.t);anim.t=setTimeout(()=>ap.classList.remove('enter'),1100);
  ap.querySelectorAll('.stat b').forEach(b=>{const m=/^(\d{1,5})$/.exec(b.textContent.trim());if(!m||+m[1]<2)return;const n=+m[1],t0=performance.now(),D=650;b.textContent='0';const st=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);b.textContent=Math.round(n*e);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)})}else pageIn=false;document.querySelectorAll('.grid,.rg').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--i',Math.min(i,20))));
- document.querySelectorAll('.stat b').forEach(b=>{const t=parseInt(b.textContent);if(isNaN(t)||t<1)return;const s=performance.now();(function f(n){const p=Math.min(1,(n-s)/800);b.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(s)})}
+}
 
 function home(){
  const L=S.laptops,c=g=>L.filter(x=>x.group===g).length,out=S.loans.filter(l=>!l.back).length;
@@ -1177,7 +1253,7 @@ function home(){
  const stat=(n,t,col)=>`<div class="card stat"><b style="color:${col||'inherit'}">${n}</b><span>${t}</span></div>`;
  const bars=['room','t1','t2','emp'].map(g=>`<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between"><span>${esc(gname(g))}</span><b>${c(g)} ta</b></div><div class="bar"><div style="width:${c(g)/L.length*100}%"></div></div></div>`).join('');
  const todayL=S.loans.filter(l=>l.date===today()).length;
- const late=S.loans.filter(l=>!l.back&&(l.date<today()||new Date().getHours()>=18));
+ const late=S.loans.filter(l=>!l.back&&(l.date<today()||nd().getHours()>=18));
  return`<div class="xslot"></div><div class="hero"><div class="hk">${(()=>{const d=nd(),h=d.getHours();return(h<5?'Xayrli tun':h<11?'Xayrli tong':h<18?'Xayrli kun':'Xayrli kech')+' · '+DAY[d.getDay()]+', '+d.getDate()+'-'+MON[d.getMonth()]})()}</div><h1>Boshqaruv paneli</h1><div class="hm">${MODELS.map(m=>`<span>${esc(m)} <b>${L.filter(x=>x.model===m).length}</b></span>`).join('')}<span>Jami <b>${L.length}</b></span></div>${wdayBox()}</div><h2>Umumiy holat</h2>
  <div class="grid g4">${stat(L.length,'Jami noutbuk')}${stat(c('room')-S.loans.filter(l=>!l.back&&L.find(x=>x.id===l.id&&x.group==='room')).length,'Xonada hozir mavjud','var(--ok)')}${stat(out,'Xonadan berilgan (qaytmagan)','var(--wa)')}${stat(todayL,'Bugun berilganlar')}${stat(bad,'Ta’mir / nosoz','var(--er)')}</div>
  ${late.length?`<div class="card alrt" style="margin-top:12px"><b>⚠ Qaytmagan noutbuklar · ${late.length}</b><div class="chs">${late.map(l=>`<button onclick="roomAct('${l.id}')"><b>${esc(l.id)}</b> ${esc(l.person)} <small>${l.date===today()?'bugun '+l.t:fd(l.date)}</small></button>`).join('')}</div></div>`:''}
@@ -1238,7 +1314,7 @@ function roomAct(id){const o=open(id),x=S.laptops.find(l=>l.id===id);if(inRepair
   <label>Qaytgandagi holati</label><select id="f1">${CONDS.map(c=>`<option ${c===x.cond?'selected':''}>${c}</option>`).join('')}</select>
   ${accs().length?`<label>Aksessuarlar qaytdimi?</label><div class="accs" id="gba">${accs().map(a=>`<label><input type="checkbox" checked value="${esc(a)}"> <span>${esc(a)}</span></label>`).join('')}</div>`:''}
   <div class="acts"><button class="btn ghost" onclick="closeD()">Bekor</button><button class="btn ok" onclick="giveBack('${id}')">Qaytarib olindi</button></div>`);
- else dlg(`<h2>${id} — berish</h2><p class="auto"><i class="ic ic-clock"></i> Berilish vaqti tugma bosilganda <b>avtomatik</b> yoziladi</p><label>Kimga (ro‘yxatdan tanlang)</label><select id="f1">${nopt('')}</select>${(S.persons||[]).some(p=>!p.resp)?'':'<p class="auto">⚠ Ro‘yxat bo‘sh. Avval “Ustozlar (QR bilan oladi)” bo‘limiga ism qo‘shing.</p>'}
+ else dlg(`<h2>${id} — berish</h2><p class="auto"><i class="ic ic-clock"></i> Berilish vaqti tugma bosilganda <b>avtomatik</b> yoziladi</p><label>Kimga (ro‘yxatdan tanlang)</label><select id="f1">${nopt('')}</select>${(S.persons||[]).some(p=>!p.resp)?'':'<p class="auto">⚠ Ro‘yxat bo‘sh. Avval “Xodimlar ro‘yxati” bo‘limiga ism qo‘shing.</p>'}
   <label>Maqsad / sinf (ixtiyoriy)</label><input id="f2" placeholder="Masalan: 3-dars, 9-A sinf">
   <div class="acts"><button class="btn ghost" onclick="closeD()">Bekor</button><button class="btn" onclick="giveOut('${id}')">Berish</button></div>
   <div class="asgbox"><div><b>Doimiy foydalanishga berasizmi?</b><div class="mut" style="font-size:12.5px">Xodimga mas’ul shaxs sifatida biriktiriladi — noutbuk xonadan chiqadi.</div></div><button class="btn ghost" onclick="asgS('${id}')"><i class="ic ic-user"></i> Xodimga biriktirish</button></div>`)}
@@ -1412,6 +1488,10 @@ function set(){return`<h2>Sozlamalar</h2><div class="two"><div class="card"><lab
  <label>1-o‘qituvchi (10 ta noutbuk)</label><input id="s1" value="${esc(S.names.t1)}"><label>2-o‘qituvchi (4 ta noutbuk)</label><input id="s2" value="${esc(S.names.t2)}">
  <div class="acts"><button class="btn" onclick="saveSet()">Saqlash</button></div></div>
  <div class="card"><b><i class="ic ic-lock"></i> Login va parolni o‘zgartirish</b><label>Joriy parol</label><input id="a0" type="password" autocomplete="current-password"><label>Login</label><input id="a1" value="${esc(me||'admin')}" autocomplete="username"><label>Yangi parol (kamida 6 belgi; o‘zgarmasa bo‘sh qoldiring)</label><input id="a2" type="password" autocomplete="new-password"><label>Yangi parolni takrorlang</label><input id="a3" type="password" autocomplete="new-password"><div class="acts"><button class="btn" onclick="saveAuth()">Yangilash</button></div></div>
+ <div class="card"><b><i class="ic ic-sun"></i> Ko‘rinish</b>
+ <label>Mavzu</label><div class="wdc seg3">${[['auto','Avto'],['light','Kunduz'],['dark','Tun']].map(([k,t])=>`<button type="button" data-thm="${k}" class="${lsGet('itlive_theme','auto')===k?'on':''}" onclick="setThm('${k}')">${t}</button>`).join('')}</div>
+ <label>Shisha (Liquid Glass)</label><div class="wdc seg3">${[['clear','Shaffof'],['default','Standart'],['tinted','Rangli']].map(([k,t])=>`<button type="button" data-gls="${k}" class="${lsGet('itlive_glass','default')===k?'on':''}" onclick="setGlass('${k}')">${t}</button>`).join('')}</div>
+ <p class="mut" style="font-size:12.5px;margin:10px 0 0">iOS 27 uslubidagi shisha panellar. Telefonda “Shaffoflikni kamaytirish” yoqilgan bo‘lsa, panellar avtomatik to‘q rangga o‘tadi.</p></div>
  ${calSet()}
  ${accSet()}
  <div class="card"><b><i class="ic ic-sync"></i> Telegram: avtomatik zaxira va eslatmalar</b><div id="tgc"><p class="mut">Yuklanmoqda…</p></div></div>
@@ -1489,8 +1569,8 @@ function snSave(){let n=0;document.querySelectorAll('.sngrid input').forEach(i=>
 /* ================= STATISTIKA ================= */
 let statP='m3';
 const ym=d=>d.slice(0,7),SMON=['Yan','Fev','Mar','Apr','May','Iyun','Iyul','Avg','Sen','Okt','Noy','Dek'],SWD=['Ya','Du','Se','Ch','Pa','Ju','Sh'];
-function statFrom(){const d=new Date();if(statP==='m1')return today().slice(0,8)+'01';if(statP==='m3'){d.setMonth(d.getMonth()-2);return d.toISOString().slice(0,8)+'01'}if(statP==='y')return today().slice(0,5)+'01-01';return'0000'}
-function last12(){const a=[],d=new Date();d.setDate(1);for(let i=11;i>=0;i--){const x=new Date(d.getFullYear(),d.getMonth()-i,1);a.push(x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0'))}return a}
+function statFrom(){const d=nd();if(statP==='m1')return today().slice(0,8)+'01';if(statP==='m3'){d.setMonth(d.getMonth()-2);return d.toISOString().slice(0,8)+'01'}if(statP==='y')return today().slice(0,5)+'01-01';return'0000'}
+function last12(){const a=[],d=nd();d.setDate(1);for(let i=11;i>=0;i--){const x=new Date(d.getFullYear(),d.getMonth()-i,1);a.push(x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0'))}return a}
 function topN(arr,key,n=8){const c={};arr.forEach(x=>{const k=key(x);if(k)c[k]=(c[k]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,n)}
 function vbars(items,unit){const mx=Math.max(1,...items.map(i=>i[1]));return`<div class="vb">${items.map(([l,v],i)=>`<div class="vbc${i===items.length-1?' cur':''}" title="${esc(l)}: ${v} ${unit}"><span class="vbv">${v||''}</span><i style="height:${Math.max(v?3:0,v/mx*100)}%"></i><em>${esc(l)}</em></div>`).join('')}</div>`}
 function hbars(items,unit,empty){if(!items.length)return`<p class="mut" style="margin:6px 0">${empty||'Ma’lumot yo‘q'}</p>`;const mx=Math.max(...items.map(i=>i[1]));
