@@ -1,5 +1,6 @@
 /* IT Live — Yangi yil bezagi. 1-dekabrdan 14-yanvargacha o'zi yonadi, keyin o'zi o'chadi.
-   Qor: yengil canvas, yashirin tabda to'xtaydi, "kamroq harakat" sozlamasini hurmat qiladi, tugma bilan o'chiriladi.
+   Qor: yengil canvas (faqat kartochkalar ortida), yashirin tabda to'xtaydi, "kamroq harakat" sozlamasini hurmat qiladi, tugma bilan o'chiriladi.
+   Tugmalar ustida uyilgan qor qalpoqchalari — faqat CSS fon rasmi: bosish, matn va o'lchamlarga tegmaydi, chop etishda ko'rinmaydi.
    Sinash uchun: ?xmas=1 (majburan yoqish) yoki ?xmas=0 (o'chirish). */
 (function () {
   var q = location.search, d = new Date(), m = d.getMonth(), dd = d.getDate();
@@ -7,14 +8,15 @@
   if (!on) return;
   var RED = '#F80000', reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var store = { get: function (k) { try { return localStorage.getItem(k) } catch (e) { return null } }, set: function (k, v) { try { localStorage.setItem(k, v) } catch (e) {} } };
-  document.documentElement.classList.add('xmas');
+  var root = document.documentElement; root.classList.add('xmas');
+  if (store.get('itl-snow') === '0') root.classList.add('xnosnow');
 
   var css = '' +
     '.garland{position:fixed;left:0;right:0;top:0;height:30px;z-index:102;pointer-events:none;overflow:hidden}' +
     '.garland svg{position:absolute;left:0;top:0;width:100%;height:30px}' +
-    '.garland i{position:absolute;top:0;width:9px;height:14px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;transform-origin:50% -4px;animation:gl 2.4s ease-in-out infinite}' +
+    '.garland i{position:absolute;top:0;width:9px;height:14px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;transform-origin:50% -4px;animation:gl 3.8s ease-in-out infinite}' +
     '.garland i:before{content:"";position:absolute;left:2px;top:-3px;width:5px;height:4px;border-radius:1px;background:#3a3a3a}' +
-    '@keyframes gl{0%,100%{opacity:1;filter:brightness(1.15)}50%{opacity:.45;filter:brightness(.8)}}' +
+    '@keyframes gl{0%,100%{opacity:1;filter:brightness(1.1)}50%{opacity:.62;filter:brightness(.86)}}' +
     '.xhat{position:absolute;pointer-events:none;width:32px;height:28px;transform:rotate(-18deg);filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}' +
     '#snow{z-index:-1!important}html.xmas body{background:transparent!important}' +
     'html.xmas{background:radial-gradient(1100px 520px at 50% -160px,rgba(110,150,215,.13),transparent 70%) fixed,var(--bg)}' +
@@ -25,6 +27,7 @@
     '.xcard .xc{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.xcard .xc span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:6px 10px;font:600 12px/1.2 ui-monospace,Menlo,monospace;text-align:center;min-width:54px}.xcard .xc span em{display:block;font-style:normal;font-size:18px;color:#fff}' +
     '.xcard svg.tree{flex:none;width:64px;height:76px}.xcard:after{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.55) 1px,transparent 1.6px);background-size:26px 26px;opacity:.25;pointer-events:none}' +
     '.xtgl{display:inline-flex;align-items:center;justify-content:center}.xtgl.off{opacity:.45}' +
+    '@media print{.garland,#snow,.xhat,.xcard{display:none!important}}' +
     '@media(max-width:880px){.garland{top:env(safe-area-inset-top,0px)}html.xmas header.side{padding-top:calc(26px + env(safe-area-inset-top,0px))}html.xmas main{margin-top:0}.xcard{padding:16px}.xcard svg.tree{width:48px;height:58px}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -35,7 +38,7 @@
     for (var i = 0; i < n; i++) { var x = i * gap; path += ' Q' + (x + gap / 2) + ' 14 ' + (x + gap) + ' 2'; }
     for (var j = 0; j < n; j++) {
       var cx = j * gap + gap / 2, c = cols[j % cols.length];
-      h += '<i style="left:' + (cx - 4.5) + 'px;top:10px;background:' + c + ';box-shadow:0 0 8px 2px ' + c + '99;animation-delay:' + ((j % 5) * .45) + 's"></i>';
+      h += '<i style="left:' + (cx - 4.5) + 'px;top:10px;background:' + c + ';box-shadow:0 0 6px 1px ' + c + '88;animation-delay:' + ((j % 5) * .7) + 's"></i>';
     }
     g.innerHTML = '<svg viewBox="0 0 ' + w + ' 30" preserveAspectRatio="none"><path d="' + path + '" fill="none" stroke="#2b2b2b" stroke-width="1.4" opacity=".7"/></svg>' + h;
     if (reduce) g.querySelectorAll('i').forEach(function (e) { e.style.animation = 'none' });
@@ -51,6 +54,95 @@
       var place = function () { var r = wm.getBoundingClientRect(), pr = p.getBoundingClientRect(), s = r.height * .62; h.style.width = s * 1.15 + 'px'; h.style.height = s + 'px'; h.style.left = (r.left - pr.left - s * .2) + 'px'; h.style.top = (r.top - pr.top - s * .62) + 'px'; };
       place(); addEventListener('resize', place); setTimeout(place, 400);
     });
+  }
+
+
+  /* ---------- Qor qalpoqchalari: har bir tugma ustida uyilgan qor ----------
+     Har bir tugma uchun qor uning aniq eni, balandligi va burchak radiusiga qarab chiziladi (SVG, ::before foni):
+     tekis joyda qalin uyum, yumaloq yelkalarda yupqalashib osilib tushadi, katta tugmalarda bir-ikki tomchi.
+     Naqsh tugma matnidan olinadi — bir tugma har safar bir xil, qo'shnilari har xil. Tugma o'lchami, bosilishi va matniga tegmaydi,
+     barmoq/sichqoncha qorni sezmaydi (pointer-events:none), chop etishda ko'rinmaydi. Sahifa ochilganda qor asta uyiladi (bir marta). */
+  var CE = 9, CAP_SEL = '.btn,.chip,.acts button,#msg button,.alrt .chs button,.pnbi,nav button:not(.mh button),#bb .fab,.bk,#th', capCache = new Map(), capRO = null, capped = new Set();
+  function rng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; }
+  function r1(v) { return Math.round(v * 10) / 10; }
+  function capSvg(W, Hb, r, seed, dark, drips) {
+    var key = [W, Hb, r, seed, dark ? 1 : 0, drips ? 1 : 0].join('|'), hit = capCache.get(key); if (hit) return hit;
+    var R = rng(seed + 1), rr = Math.max(0, Math.min(r, Hb / 2, W / 2)), ch = Math.ceil(CE + rr * .4 + 8);
+    var n = Math.max(1, Math.round(W / 22)), B = [], D = [], base = 2.9 + R() * .8, i, x;
+    for (i = 0; i < n; i++) B.push([(i + .5) / n * W + (R() - .5) * W / n * .7, 1 + R() * 2.3, 5 + R() * 7]);
+    if (drips && Hb >= 38 && W >= 70) {
+      var k = W > 170 ? 2 : 1, lo = rr + 8, hi = W - rr - 8;
+      for (i = 0; i < k; i++) D.push([lo + (hi - lo) * ((i + .25 + R() * .5) / k), 2 + R() * 1.6, 1.5 + R() * .5]);
+    }
+    var step = W > 220 ? 1.5 : 1, xs = [], T = [], Bt = [];
+    for (x = 0; x <= W + .01; x += step) {
+      var xx = Math.min(x, W), dx = xx < rr ? rr - xx : xx > W - rr ? xx - (W - rr) : 0, cy = Math.sqrt(Math.max(0, rr * rr - dx * dx)),
+        ye = rr - cy, ca = rr ? cy / rr : 1, tp = Math.min(1, Math.max(0, (ca - .6) / .36)); tp = tp * tp * (3 - 2 * tp);
+      var h = base; for (i = 0; i < B.length; i++) h += B[i][1] * Math.exp(-Math.pow(xx - B[i][0], 2) / (2 * B[i][2] * B[i][2]));
+      var d = 1.45 + .45 * Math.sin(xx * .19 + seed % 7) + .25 * Math.sin(xx * .53 + seed % 5);
+      for (i = 0; i < D.length; i++) d += D[i][1] * Math.exp(-Math.pow(xx - D[i][0], 2) / (2 * D[i][2] * D[i][2]));
+      h = Math.min(h, CE - .4) * Math.pow(tp, .8); d *= Math.pow(tp, .9);
+      xs.push(xx); T.push(CE + ye - h); Bt.push(CE + ye + d);
+    }
+    var top = '', path = '';
+    for (i = 0; i < xs.length; i++) top += (i ? 'L' : 'M') + r1(xs[i]) + ' ' + r1(T[i]);
+    path = top; for (i = xs.length - 1; i >= 0; i--) path += 'L' + r1(xs[i]) + ' ' + r1(Bt[i]); path += 'Z';
+    var c = dark ? { s: ['#f1f5fa', '#e4ebf4', '#c4d1e1', '#a9bad0'], halo: 'rgba(0,0,0,.35)', sh: 'rgba(0,0,0,.55)', rim: 'rgba(255,255,255,.9)' }
+                 : { s: ['#ffffff', '#f9fbfe', '#dce6f2', '#c3d1e4'], halo: 'rgba(55,85,135,.42)', sh: 'rgba(24,52,95,.30)', rim: 'rgba(255,255,255,1)', line: 'rgba(110,140,185,.45)' };
+    var e = CE / ch, svg = "<svg xmlns='http://www.w3.org/2000/svg' width='" + W + "' height='" + ch + "' viewBox='0 0 " + W + ' ' + ch + "' preserveAspectRatio='none'><defs>" +
+      "<linearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='0' y2='" + ch + "'><stop offset='0' stop-color='" + c.s[0] + "'/><stop offset='" + r1(e * .95 * 100) / 100 + "' stop-color='" + c.s[1] + "'/><stop offset='" + r1((e + 2.6 / ch) * 100) / 100 + "' stop-color='" + c.s[2] + "'/><stop offset='1' stop-color='" + c.s[3] + "'/></linearGradient>" +
+      "<filter id='b' x='-10%' y='-60%' width='120%' height='220%'><feGaussianBlur stdDeviation='.85'/></filter></defs>" +
+      "<path d='" + path + "' fill='" + c.halo + "' filter='url(#b)'/><path d='" + path + "' fill='" + c.sh + "' filter='url(#b)' transform='translate(0 1.4)'/>" +
+      "<path d='" + path + "' fill='url(#g)'" + (c.line ? " stroke='" + c.line + "' stroke-width='.5'" : '') + "/><path d='" + top + "' fill='none' stroke='" + c.rim + "' stroke-width='.7' stroke-linecap='round' opacity='.85'/></svg>";
+    var out = { u: 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")', h: ch };
+    if (capCache.size > 600) capCache.clear(); capCache.set(key, out); return out;
+  }
+  function capBar(el, dark) {                         // telefondagi pastki tab-bar: shisha kapsula (::before) ustiga bitta uzun qor
+    var cs = getComputedStyle(el, '::before'), W = Math.round(parseFloat(cs.width)), H = Math.round(parseFloat(cs.height));
+    if (!(W > 40 && H > 20)) return;
+    var c = capSvg(W, H, Math.round(H / 2), 7, dark, false);
+    el.style.setProperty('--xcap', c.u); el.style.setProperty('--xch', c.h + 'px'); el.style.setProperty('--xbl', cs.left); el.style.setProperty('--xbw', W + 'px');
+  }
+  function capOne(el, dark) {
+    if (!el.isConnected) { capRO && capRO.unobserve(el); capped.delete(el); return; }
+    if (el.id === 'bb') return capBar(el, dark);
+    var W = Math.round(el.offsetWidth), H = Math.round(el.offsetHeight); if (W < 16 || H < 12) return;
+    var r = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, idx = 0, p = el; while ((p = p.previousElementSibling)) idx++;
+    var seed = hash((el.textContent || '').trim().slice(0, 40) + '|' + el.className + '|' + idx) % 24;
+    var big = H >= 38 && H <= 64 && !el.classList.contains('sm') && !el.classList.contains('chip'), c = capSvg(W, H, Math.round(r), seed, dark, big);
+    if (el.dataset.xcap === c.u.length + ':' + W + ':' + dark) return;
+    el.style.setProperty('--xcap', c.u); el.style.setProperty('--xch', c.h + 'px'); el.style.setProperty('--xd', ((seed % 6) * .45).toFixed(2) + 's');
+    el.dataset.xcap = c.u.length + ':' + W + ':' + dark;
+  }
+  function capWatch(n) {
+    if (!capRO || n.nodeType !== 1) return;
+    if (n.matches && n.matches(CAP_SEL)) { capRO.observe(n); capped.add(n); }
+    if (n.querySelectorAll) n.querySelectorAll(CAP_SEL).forEach(function (b) { capRO.observe(b); capped.add(b); });
+  }
+  function capDrop(n) { if (n.nodeType !== 1 || !capRO) return; if (capped.has(n)) { capRO.unobserve(n); capped.delete(n); } if (n.querySelectorAll) n.querySelectorAll('[data-xcap]').forEach(function (b) { capRO.unobserve(b); capped.delete(b); }); }
+  function capAll() { var dark = isDark(); capped.forEach(function (el) { capOne(el, dark); }); }
+  function caps() {
+    if (!window.ResizeObserver) return;
+    var on = 'html.xmas:not(.xnosnow) ', L = CAP_SEL.split(','), A = function (tail) { return L.map(function (x) { return on + x + tail; }).join(','); };
+    var st = document.createElement('style'); st.id = 'xcaps';
+    st.textContent = '@media screen{' + A('') + '{position:relative}' +
+      A('::before') + '{content:"";position:absolute;left:0;right:0;top:' + (-CE) + 'px;height:var(--xch,20px);pointer-events:none;background:var(--xcap,none) 0 0/100% 100% no-repeat;transform-origin:50% ' + CE + 'px;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}' +
+      A(':active::before') + '{transform:scaleY(.8);transition-duration:.12s}' +
+      on + '.btn:disabled::before{opacity:.65}' +
+      on + '#bb::after{content:"";position:absolute;left:var(--xbl,14px);width:var(--xbw,0);top:' + (-CE) + 'px;height:var(--xch,20px);pointer-events:none;background:var(--xcap,none) 0 0/100% 100% no-repeat}' +
+      on + '.chips{padding-top:' + (CE + 2) + 'px;margin-top:-' + CE + 'px}' +        // gorizontal aylanadigan qatorda qor kesilmasin
+      '@keyframes xpile{0%{transform:scale(.8,0);opacity:0}15%{opacity:1}100%{transform:none;opacity:1}}' +
+      L.map(function (x) { return 'html.xmas.xfresh ' + x + '::before'; }).join(',') + '{animation:xpile 6s cubic-bezier(.22,.6,.3,1) var(--xd,0s) both}' +
+      '}@media screen and (min-width:881px){' + on + 'nav button:not(.on)::before{content:none!important}}' +       // kompyuterda yon menyu zich ro'yxat: qor faqat tanlangan bo'limda
+      '@media (prefers-reduced-motion:reduce){html.xmas.xfresh *::before{animation:none!important}}';
+    document.head.appendChild(st);
+    capRO = new ResizeObserver(function (en) { var dark = isDark(); en.forEach(function (e) { capOne(e.target, dark); }); });
+    capWatch(document.body); var bb = document.getElementById('bb'); if (bb) { capRO.observe(bb); capped.add(bb); }
+    new MutationObserver(function (ms) { ms.forEach(function (m) { m.removedNodes.forEach(capDrop); m.addedNodes.forEach(capWatch); }); }).observe(document.body, { childList: true, subtree: true });
+    if (!reduce) { root.classList.add('xfresh'); setTimeout(function () { root.classList.remove('xfresh'); }, 11000); }
+    new MutationObserver(capAll).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    var mq = matchMedia('(prefers-color-scheme: dark)'); if (mq.addEventListener) mq.addEventListener('change', capAll); else if (mq.addListener) mq.addListener(capAll);
   }
 
   /* Qor — haqiqiy kristall qor parchalari: orqa fonda (kartochkalar ortida) uch qatlam chuqurlik + oldinda bir nechta katta xira parcha.
@@ -93,11 +185,10 @@
       rot: Math.random() * 6.28, vr: (Math.random() - .5) * (d >= 2 ? .02 : .01), a: [.55, .75, .85, .26][d] * (.7 + Math.random() * .3), dark: isDark() };
   }
   function fill() {
-    var area = innerWidth * innerHeight, m = innerWidth < 700 ? .9 : 1, B = L[0], F = L[1];
-    B.f = []; F.f = [];
-    var n0 = Math.round(area / 9000 * m), n1 = Math.round(area / 22000 * m), n2 = Math.round(area / 60000 * m), n3 = Math.max(2, Math.round(area / 260000 * m));
+    var area = innerWidth * innerHeight, m = innerWidth < 700 ? .85 : 1, B = L[0];
+    B.f = [];
+    var n0 = Math.round(area / 9000 * m), n1 = Math.round(area / 22000 * m), n2 = Math.round(area / 60000 * m), n3 = 0;
     for (var i = 0; i < Math.min(n0, 140); i++) B.f.push(mk(0)); for (i = 0; i < Math.min(n1, 70); i++) B.f.push(mk(1)); for (i = 0; i < Math.min(n2, 28); i++) B.f.push(mk(2));
-    for (i = 0; i < Math.min(n3, 4); i++) F.f.push(mk(3));
   }
   function frame(t) {
     var dt = Math.min(3, last ? (t - last) / 16.67 : 1); last = t;
@@ -123,7 +214,7 @@
   }
   function startSnow() {
     if (!L.length) {
-      L = [layer('snow', 0), layer('snowf', 101)];
+      L = [layer('snow', 0)];
       size(); var rz; addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { size(); fill(); }, 250); });
     }
     L.forEach(function (l) { l.r = Math.min(devicePixelRatio || 1, 2); l.cv.style.display = ''; });
@@ -131,7 +222,7 @@
   }
   function stopSnow() { cancelAnimationFrame(raf); raf = 0; L.forEach(function (l) { l.cv.style.display = 'none'; }); }
   document.addEventListener('visibilitychange', function () { if (!snowOn) return; if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else { last = 0; raf = requestAnimationFrame(frame); } });
-  window.xmasSnow = function (v) { snowOn = v === undefined ? !snowOn : v; store.set('itl-snow', snowOn ? '1' : '0'); snowOn ? startSnow() : stopSnow(); document.querySelectorAll('.xtgl').forEach(function (b) { b.classList.toggle('off', !snowOn); b.title = snowOn ? 'Qorni o‘chirish' : 'Qorni yoqish' }); };
+  window.xmasSnow = function (v) { var was = !root.classList.contains('xnosnow'); v = v === undefined ? !was : v; snowOn = v && !reduce; store.set('itl-snow', v ? '1' : '0'); root.classList.toggle('xnosnow', !v); snowOn ? startSnow() : stopSnow(); document.querySelectorAll('.xtgl').forEach(function (b) { b.classList.toggle('off', !v); b.title = v ? 'Qorni o‘chirish' : 'Qorni yoqish' }); };
 
   /* Tabrik kartochkasi: <div class="xslot"></div> bo'lgan joyga qo'yiladi */
   var TREE = '<svg class="tree" viewBox="0 0 64 76" xmlns="http://www.w3.org/2000/svg"><path d="M32 4l10 16h-5l11 16h-6l12 18H10l12-18h-6l11-16h-5z" fill="#1fa463"/><path d="M32 4l10 16h-5l11 16h-6l12 18H32z" fill="#178a52"/><rect x="27" y="54" width="10" height="12" rx="2" fill="#7a4a2a"/><path d="M32 0l2.6 5.4 5.9.8-4.3 4.1 1 5.8L32 13.4 26.8 16l1-5.8-4.3-4.1 5.9-.8z" fill="#ffd23f"/><circle cx="26" cy="30" r="2.6" fill="' + RED + '"/><circle cx="39" cy="40" r="2.6" fill="#ffd23f"/><circle cx="24" cy="47" r="2.6" fill="#fff"/><circle cx="42" cy="50" r="2.6" fill="' + RED + '"/><circle cx="33" cy="22" r="2.2" fill="#fff"/></svg>';
@@ -146,8 +237,8 @@
   function cards() { document.querySelectorAll('.xslot').forEach(function (s) { if (!s.firstChild || s.dataset.t !== String(Math.floor(Date.now() / 6e4))) { s.className = 'xslot xcard'; s.innerHTML = card(); s.dataset.t = Math.floor(Date.now() / 6e4); } }); }
 
   function go() {
-    garland(); hats(); cards(); if (snowOn) startSnow();
-    document.querySelectorAll('.xtgl').forEach(function (b) { b.hidden = false; b.classList.toggle('off', !snowOn); });
+    garland(); hats(); cards(); caps(); if (snowOn) startSnow();
+    document.querySelectorAll('.xtgl').forEach(function (b) { var v = !root.classList.contains('xnosnow'); b.hidden = false; b.classList.toggle('off', !v); b.title = v ? 'Qorni o‘chirish' : 'Qorni yoqish'; });
     var rz; addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(garland, 200) });
     new MutationObserver(function () { hats(); cards(); }).observe(document.body, { childList: true, subtree: true });
     setInterval(cards, 30e3);
