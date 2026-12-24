@@ -87,6 +87,18 @@ function merge(key, cur, inc) {
     r.repairs = union(cur.repairs, inc.repairs, x => [x.id, x.sent, x.issue].join('|'), (o, x) => (x.back && !o.back ? x : o));
     r.persons = union(cur.persons, inc.persons, p => p.name.toLowerCase(), (o, x) => x);
     r.reports = union(cur.reports, inc.reports, x => x.date, (o, x) => x);
+    // kompyuterlar: o'chirish vaqti (pcDel) dan keyin o'zgartirilgani qoladi, ikkalasida bo'lsa keyinroq o'zgartirilgani ustun;
+    // muammolar har ikki qurilmadan yig'iladi (u — oxirgi o'zgarish vaqti)
+    if (cur.pcs || inc.pcs || cur.pcDel || inc.pcDel) {
+      const del = { ...(cur.pcDel || {}) };
+      Object.entries(inc.pcDel || {}).forEach(([k, v]) => { if (!(del[k] >= v)) del[k] = v; });
+      r.pcDel = del;
+      r.pcs = union(cur.pcs, inc.pcs, x => x.id, (o, x) => {
+        const n = (x.mt || 0) >= (o.mt || 0) ? x : o;
+        return { ...n, issues: union(o.issues, x.issues, i => i.k, (a, b) => ((b.u || 0) >= (a.u || 0) ? b : a)) };
+      }).filter(x => (x.mt || 0) > (del[x.id] || 0))
+        .sort((a, b) => String(a.id).localeCompare(String(b.id), 'en', { numeric: true }));
+    }
     return r;
   }
   const r = { ...inc };
@@ -110,7 +122,7 @@ function snapDaily() {
 
 
 /* ---------- Ko'chirish: bitta fayl bilan eksport / import (boshqa serverga o'tish uchun) ---------- */
-const counts = (nb, lib) => ({ noutbuklar: nb ? (nb.laptops || []).length : 0, berishlar: nb ? (nb.loans || []).length : 0, xodimlar: nb ? (nb.persons || []).length : 0, tamir: nb ? (nb.repairs || []).length : 0, hisobotlar: nb ? (nb.reports || []).length : 0, jurnal: nb ? (nb.hist || []).length : 0, kitoblar: lib ? (lib.books || []).length : 0, kitob_berishlar: lib ? (lib.loans || []).length : 0 });
+const counts = (nb, lib) => ({ noutbuklar: nb ? (nb.laptops || []).length : 0, berishlar: nb ? (nb.loans || []).length : 0, xodimlar: nb ? (nb.persons || []).length : 0, tamir: nb ? (nb.repairs || []).length : 0, kompyuterlar: nb ? (nb.pcs || []).length : 0, hisobotlar: nb ? (nb.reports || []).length : 0, jurnal: nb ? (nb.hist || []).length : 0, kitoblar: lib ? (lib.books || []).length : 0, kitob_berishlar: lib ? (lib.loans || []).length : 0 });
 function exportAll(host) {
   const nb = mem.nb ? mem.nb.data : null, lib = mem.lib ? mem.lib.data : null;
   return { app: 'itlive', format: 1, exported: new Date().toISOString(), from: host || '', counts: counts(nb, lib), nb, lib };

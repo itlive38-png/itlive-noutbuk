@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!--build:2026122301-->
+<!--build:2026122401-->
 <html lang="uz">
 <head>
 <meta charset="utf-8">
@@ -31,6 +31,7 @@
 .ic-globe{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18'/%3E%3C/svg%3E")}
 .ic-inbox{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12h-6l-2 3h-4l-2-3H2'/%3E%3Cpath d='M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z'/%3E%3C/svg%3E")}
 .ic-user{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21a8 8 0 0 1 16 0'/%3E%3C/svg%3E")}
+.ic-wrench{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z'/%3E%3C/svg%3E")}
 .ic-laptop{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='16' height='11' rx='2'/%3E%3Cpath d='M2 19h20'/%3E%3C/svg%3E")}
 .ic-key{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='7.5' cy='15.5' r='4.5'/%3E%3Cpath d='M10.7 12.3L21 2M16 7l3 3M18.5 4.5l2 2'/%3E%3C/svg%3E")}
 .ic-clip{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='8' y='2' width='8' height='4' rx='1'/%3E%3Cpath d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 12h6M9 16h4'/%3E%3C/svg%3E")}
@@ -677,6 +678,42 @@ dialog.out::backdrop{animation:bdOut .22s forwards}
 .gbox{animation:pgIn .7s var(--spring) backwards}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 @media print{body:before{display:none}.card,.hero,table.cards tr{box-shadow:none!important;background:#fff!important}}
+/* ===================== KOMPYUTERLAR bo'limi ===================== */
+#nav .nbad{margin-left:auto;font:700 11px/1 var(--sf);font-style:normal;color:#fff;background:var(--er);border-radius:999px;padding:3px 7px;min-width:20px;text-align:center}
+.pcg{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));margin-top:4px}
+.lp.pct{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:1px;min-height:122px}
+.pct .pcd{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:10px}
+.pct .pcd small{min-height:0}
+.pcb{font:700 10.5px/1 var(--sf);letter-spacing:.01em;color:#fff;background:var(--er);border-radius:999px;padding:3px 7px;margin-left:7px;vertical-align:2px;font-style:normal;white-space:nowrap}
+.pi{display:inline-flex;align-items:center;justify-content:center;flex:none;width:28px;height:28px;border-radius:9px;background:var(--fill);color:var(--mut);font-style:normal;vertical-align:middle}
+.pi svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pi.ok{background:color-mix(in srgb,var(--ok) 13%,transparent);color:var(--ok)}
+.pi.wa{background:color-mix(in srgb,var(--wa) 17%,transparent);color:var(--wa)}
+.pi.er{background:color-mix(in srgb,var(--er) 15%,transparent);color:var(--er)}
+dialog h2 .pi{width:34px;height:34px;border-radius:11px;margin-right:4px}dialog h2 .pi svg{width:19px;height:19px}
+.pcil{display:grid;border-radius:16px;background:var(--card);box-shadow:0 0 0 .5px var(--bd);overflow:hidden}
+.pcr{display:flex;align-items:center;gap:11px;padding:10px 12px;border-bottom:.5px solid var(--bd)}
+.pcr:last-child{border-bottom:0}
+.pcr>div{flex:1;min-width:0}
+.pcr>div>b{display:block;font-weight:600;font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+.pcr>div>small{display:block;color:var(--mut);font-size:12.5px;line-height:1.35;overflow-wrap:anywhere}
+.pcr .phs{margin-top:6px}
+.pcr .btn{flex:none}
+.pce{display:grid;grid-template-columns:28px minmax(110px,1.15fr) minmax(90px,1.2fr) minmax(90px,1fr) minmax(98px,.9fr) 30px;gap:6px;align-items:center;margin-bottom:6px}
+.pce input,.pce select{min-width:0;width:100%}
+.pex{width:30px;height:30px;border:0;border-radius:50%;background:var(--fill);color:var(--mut);font:400 19px/1 var(--sf);cursor:pointer;padding:0}
+.pex:hover{background:color-mix(in srgb,var(--er) 15%,transparent);color:var(--er)}
+.pcadd,.pqk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pcempty{text-align:center;padding:36px 20px}
+.pcempty .pi{width:64px;height:64px;border-radius:20px;margin:0 auto 14px;display:flex}
+.pcempty .pi svg{width:32px;height:32px}
+.pcempty h3{margin:0 0 6px;font-size:19px;letter-spacing:-.015em}
+.pcempty p{max-width:470px;margin:0 auto 18px}
+@media (min-width:881px){dialog:has(.pce){width:min(760px,94vw)}}
+@media (max-width:640px){.pcg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lp.pct{min-height:116px}.pct .pi{width:25px;height:25px;border-radius:8px}.pct .pi svg{width:14px;height:14px}
+ .pce{grid-template-columns:1.2fr 1fr 30px;padding:8px;border-radius:14px;background:var(--fill);margin-bottom:8px}.pce>.pi{display:none}.pce .pe-t{grid-area:1/1}.pce .pe-st{grid-area:1/2}.pce .pex{grid-area:1/3}.pce .pe-m{grid-area:2/1}.pce .pe-s{grid-area:2/2/3/4}.pce input,.pce select{background-color:var(--card)!important}.pce select{padding-left:11px!important;padding-right:26px!important;background-position:right 9px center!important}}
+td.ca .btn.pcx,.btn.pcx{flex:0 0 44px!important;min-width:44px;max-width:44px;padding-left:0!important;padding-right:0!important;font-size:18px}
+@media print{.pcg{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body class="lock booting">
@@ -727,6 +764,9 @@ dialog.out::backdrop{animation:bdOut .22s forwards}
   <button data-t="rep">Kunlik hisobot</button>
   <button data-t="repair">Ta’mir</button>
   <button data-t="stat">Statistika</button>
+  <span class="ng">Kompyuterlar</span>
+  <button data-t="pc">Kompyuterlar</button>
+  <button data-t="pcis">Muammolar<em class="nbad" id="pcn" hidden></em></button>
   <span class="ng">Kutubxona</span>
   <button data-t="lib">Kitoblar</button>
   <span class="ng">Tizim</span>
@@ -1176,12 +1216,12 @@ function cardify(){document.querySelectorAll('#app table:not(.cards)').forEach(t
  document.querySelectorAll('#app table.cards').forEach(t=>{const h=[...t.querySelector('tr.hr').children].map(x=>x.textContent.trim());const ti=h[0]==='№'?1:0;
   t.querySelectorAll('tr:not(.hr):not([data-c])').forEach(r=>{r.dataset.c=1;[...r.children].forEach((c,i)=>{if(c.colSpan>1)return;if(i===ti)c.classList.add('ct');else if(h[0]==='№'&&i===0)c.classList.add('cn');else if(!h[i])c.classList.add('ca');else c.dataset.l=h[i]})})})}
 new MutationObserver(()=>{if(!cardify.p){cardify.p=1;requestAnimationFrame(()=>{cardify.p=0;cardify()})}}).observe(document.getElementById('app'),{childList:true,subtree:true});
-function render(){const a=document.getElementById('app');document.querySelectorAll('#nav button[data-t],#bb button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));a.innerHTML=({home,list,room,common,staff:people,hist,day,lib,repair,ust,mas,qr,rep,set,stat})[tab]();if(tab==='list')bindList();if(tab==='home'){const ac=accCard();if(ac)a.querySelector('.xslot')?a.querySelector('.xslot').insertAdjacentHTML('afterend',ac):a.insertAdjacentHTML('afterbegin',ac);a.insertAdjacentHTML('beforeend',feed())}anim();if(tab==='qr'||tab==='lib')fillQR();if(tab==='set')tgLoad().then(()=>{if(tgS&&tgS.hasTok&&!tgS.set)tgPoll();fillQR()})}
+function render(){const a=document.getElementById('app');document.querySelectorAll('#nav button[data-t],#bb button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));a.innerHTML=({home,list,room,common,staff:people,hist,day,lib,repair,ust,mas,qr,rep,set,stat,pc,pcis})[tab]();if(tab==='list')bindList();if(tab==='pc')bindPc();pcBadge();if(tab==='home'){const ac=accCard();if(ac)a.querySelector('.xslot')?a.querySelector('.xslot').insertAdjacentHTML('afterend',ac):a.insertAdjacentHTML('afterbegin',ac);a.insertAdjacentHTML('beforeend',feed())}anim();if(tab==='qr'||tab==='lib')fillQR();if(tab==='set')tgLoad().then(()=>{if(tgS&&tgS.hasTok&&!tgS.set)tgPoll();fillQR()})}
 const MODELS=['HP — Oq','HP — Qora','Lenovo'];
 const mopt=cur=>'<option value="">— Modelni tanlang —</option>'+MODELS.map(m=>`<option ${m===cur?'selected':''}>${m}</option>`).join('');
 function mtag(m){if(!m)return'<span class="tag t-er">Model tanlanmagan</span>';const c=m==='HP — Oq'?'#f3f4f6':m==='HP — Qora'?'#1b1f2a':'#e2231a';return`<span class="mdl"><i style="background:${c}"></i>${esc(m)}</span>`}
 function ask(msg,o={}){return new Promise(res=>{const d=document.getElementById('ask');
- d.innerHTML=`<div class="aski${o.danger?' dn':''}"><svg viewBox="0 0 24 24">${o.danger?'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>':'<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/>'}</svg></div><h3>${esc(msg)}</h3>${o.sub?`<p>${esc(o.sub)}</p>`:''}${o.input?`<input id="askv" autocomplete="off" autocapitalize="characters" placeholder="${esc(o.input)}">`:''}<div class="acts">${o.info?'':'<button class="btn ghost" data-v="0">Bekor qilish</button>'}<button class="btn${o.danger?' dng':''}" data-v="1">${esc(o.ok||'Ha')}</button></div>`;
+ d.innerHTML=`<div class="aski${o.danger?' dn':''}"><svg viewBox="0 0 24 24">${o.danger?'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>':'<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/>'}</svg></div><h3>${esc(msg)}</h3>${o.sub?`<p>${esc(o.sub)}</p>`:''}${o.input?`<input id="askv" autocomplete="off" autocapitalize="${o.ac||'characters'}" placeholder="${esc(o.input)}">`:''}<div class="acts">${o.info?'':'<button class="btn ghost" data-v="0">Bekor qilish</button>'}<button class="btn${o.danger?' dng':''}" data-v="1">${esc(o.ok||'Ha')}</button></div>`;
  let done=0;const fin=v=>{if(done)return;done=1;d.close();res(v)};
  d.onclick=e=>{const b=e.target.closest('button[data-v]');if(b)fin(b.dataset.v==='1'?(o.input?document.getElementById('askv').value.trim():true):false);else if(e.target===d)fin(false)};
  d.oncancel=e=>{e.preventDefault();fin(false)};d.showModal();const i=document.getElementById('askv');if(i){i.focus();i.onkeydown=e=>{if(e.key==='Enter')fin(i.value.trim())}}})}
@@ -1258,10 +1298,10 @@ function home(){
  const late=S.loans.filter(l=>!l.back&&(l.date<today()||nd().getHours()>=18));
  return`<div class="xslot"></div><div class="hero"><div class="hk">${(()=>{const d=nd(),h=d.getHours();return(h<5?'Xayrli tun':h<11?'Xayrli tong':h<18?'Xayrli kun':'Xayrli kech')+' · '+DAY[d.getDay()]+', '+d.getDate()+'-'+MON[d.getMonth()]})()}</div><h1>Boshqaruv paneli</h1><div class="hm">${MODELS.map(m=>`<span>${esc(m)} <b>${L.filter(x=>x.model===m).length}</b></span>`).join('')}<span>Jami <b>${L.length}</b></span></div>${wdayBox()}</div><h2>Umumiy holat</h2>
  <div class="grid g4">${stat(L.length,'Jami noutbuk')}${stat(c('room')-S.loans.filter(l=>!l.back&&L.find(x=>x.id===l.id&&x.group==='room')).length,'Xonada hozir mavjud','var(--ok)')}${stat(out,'Xonadan berilgan (qaytmagan)','var(--wa)')}${stat(todayL,'Bugun berilganlar')}${stat(bad,'Ta’mir / nosoz','var(--er)')}</div>
- ${late.length?`<div class="card alrt" style="margin-top:12px"><b>⚠ Qaytmagan noutbuklar · ${late.length}</b><div class="chs">${late.map(l=>`<button onclick="roomAct('${l.id}')"><b>${esc(l.id)}</b> ${esc(l.person)} <small>${l.date===today()?'bugun '+l.t:fd(l.date)}</small></button>`).join('')}</div></div>`:''}
+ ${late.length?`<div class="card alrt" style="margin-top:12px"><b>⚠ Qaytmagan noutbuklar · ${late.length}</b><div class="chs">${late.map(l=>`<button onclick="roomAct('${l.id}')"><b>${esc(l.id)}</b> ${esc(l.person)} <small>${l.date===today()?'bugun '+l.t:fd(l.date)}</small></button>`).join('')}</div></div>`:''}${pcAlert()}
  <div class="two" style="margin-top:14px"><div class="card"><h2 style="font-size:16px">Taqsimot</h2>${bars}</div>
  <div class="card"><h2 style="font-size:16px">Tezkor harakatlar</h2>
- <div class="grid"><button class="btn" onclick="scanOpen()"><i class="ic ic-cam"></i> QR skaner: chiqarish / qabul</button><button class="btn ghost" onclick="setTab('day')"><i class="ic ic-cal"></i> Kunlik tarix (kirdi / chiqdi)</button><button class="btn ghost" onclick="setTab('room')"><i class="ic ic-key"></i> Xona (QR bilan berish / qabul)</button><button class="btn ghost" onclick="setTab('rep')"><i class="ic ic-clip"></i> Bugungi hisobotni ochish</button><button class="btn ghost" onclick="setTab('list')"><i class="ic ic-laptop"></i> Barcha noutbuklar</button></div>
+ <div class="grid"><button class="btn" onclick="scanOpen()"><i class="ic ic-cam"></i> QR skaner: chiqarish / qabul</button><button class="btn ghost" onclick="setTab('day')"><i class="ic ic-cal"></i> Kunlik tarix (kirdi / chiqdi)</button><button class="btn ghost" onclick="setTab('room')"><i class="ic ic-key"></i> Xona (QR bilan berish / qabul)</button><button class="btn ghost" onclick="setTab('rep')"><i class="ic ic-clip"></i> Bugungi hisobotni ochish</button><button class="btn ghost" onclick="setTab('list')"><i class="ic ic-laptop"></i> Barcha noutbuklar</button>${(S.pcs||[]).length?'<button class="btn ghost" onclick="pcIssue()"><i class="ic ic-wrench"></i> Kompyuter muammosini yozish</button>':''}</div>
  <p class="mut" style="margin-top:14px">Mas’ul shaxs: <b>${esc(S.resp||'Sozlamalarda kiriting')}</b></p></div></div>`}
 
 function list(){
@@ -1659,10 +1699,170 @@ async function tgVdel(id,name){if(!(await ask(name+' botdan uzilsinmi?',{sub:'U 
 function exp(){dlRaw('noutbuk-zaxira-'+today()+'.json',JSON.stringify(S))}
 function imp(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.laptops)throw 0;d.loans=d.loans||[];d.hist=d.hist||[];d.repairs=d.repairs||[];d.reports=d.reports||[];d.persons=d.persons||[];d.names=d.names||{t1:'1-o‘qituvchi',t2:'2-o‘qituvchi'};S=d;migResp();fixLaptops();save();render();toast('✔ Zaxira yuklandi')}catch(e){toast('⚠ Fayl noto‘g‘ri')}};r.readAsText(f)}
 
+/* ================= KOMPYUTERLAR: xodimlar kompyuterlari, ularning qurilmalari va muammolari ================= */
+const PT=['Sistema bloki','Monoblok','Monitor','Klaviatura','Sichqoncha','Quloqchin','Veb-kamera','Kolonka','Mikrofon','UPS','Printer','Boshqa'];
+const PDEF=['Sistema bloki','Monitor','Klaviatura','Sichqoncha'],PST=['Ishlaydi','Ta’mirda','Nosoz'];
+const PIC={'Sistema bloki':'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 6h4M10 9.5h4"/><circle cx="12" cy="17" r="1"/>',
+ 'Monoblok':'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M2 13.5h20M9 21l1-4h4l1 4M7.5 21h9"/>',
+ 'Monitor':'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
+ 'Klaviatura':'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7.5 14h9"/>',
+ 'Sichqoncha':'<rect x="6" y="2" width="12" height="20" rx="6"/><path d="M12 6v4"/>',
+ 'Quloqchin':'<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/>',
+ 'Veb-kamera':'<circle cx="12" cy="10" r="7"/><circle cx="12" cy="10" r="2.6"/><path d="M8 21h8M12 17v4"/>',
+ 'Kolonka':'<rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="14" r="3.6"/><path d="M12 6.5h.01"/>',
+ 'Mikrofon':'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8.5 22h7"/>',
+ 'UPS':'<rect x="5" y="3" width="14" height="19" rx="2"/><path d="M13 7l-3 5h4l-3 5"/>',
+ 'Printer':'<path d="M6 9V2h12v7"/><rect x="2" y="9" width="20" height="8" rx="2"/><path d="M6 14h12v8H6z"/>',
+ 'Boshqa':'<circle cx="12" cy="12" r="9"/><path d="M8 12h.01M12 12h.01M16 12h.01"/>',
+ pc:'<rect x="2" y="4" width="13" height="10" rx="1.6"/><path d="M5.5 18h6M8.5 14v4"/><rect x="17.5" y="4" width="4.5" height="16" rx="1.2"/><path d="M19.75 8h.01"/>'};
+const PQK={'Sistema bloki':['Yonmayapti','Sekin ishlayapti','O‘zi o‘chib qolyapti','Shovqin chiqaryapti','Windows ochilmayapti','Internet yo‘q'],
+ 'Monoblok':['Yonmayapti','Ekran ko‘rsatmayapti','Sekin ishlayapti','Internet yo‘q'],
+ 'Monitor':['Yonmayapti','Tasvir yo‘q','Chiziqlar bor','Miltillayapti','Kabel nosoz'],
+ 'Klaviatura':['Ishlamayapti','Ba’zi tugmalar bosilmayapti','Ulanmayapti','Kabel nosoz'],
+ 'Sichqoncha':['Ishlamayapti','G‘ildiragi ishlamayapti','Tugmasi bosilmayapti','Kursor sakrayapti'],
+ 'Printer':['Chop etmayapti','Qog‘oz tiqilyapti','Kartrij tugagan','Ulanmayapti']};
+const pSvg=t=>'<svg viewBox="0 0 24 24">'+(PIC[t]||PIC.Boshqa)+'</svg>',pStK=s=>s==='Nosoz'?'er':s==='Ta’mirda'?'wa':'ok';
+const pTag=s=>`<span class="tag t-${pStK(s)}">${esc(s||'Ishlaydi')}</span>`;
+const jq=s=>esc(String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'"));
+const pcUid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const pcs=()=>(S.pcs=S.pcs||[]),pcFind=id=>pcs().find(p=>p.id===id);
+const pcOpen=p=>(p.issues||[]).filter(i=>!i.del&&i.st!=='fixed');
+const pcBad=p=>pcOpen(p).length>0||(p.items||[]).some(it=>it.st&&it.st!=='Ishlaydi');
+const pLabel=it=>it.t+(it.model?' ('+it.model+')':'');
+const pcId=n=>'PC '+String(n).padStart(2,'0');
+const pcNum=id=>{const m=String(id).match(/^PC (\d{1,3})$/);return m?+m[1]:0};
+const nextPC=()=>pcId(Math.max(0,...pcs().map(p=>pcNum(p.id)))+1);
+const pcClean=s=>String(s||'').replace(/['"\\<>`]/g,'').replace(/\s+/g,' ').trim();
+const pcNorm=s=>{const m=pcClean(s).match(/^(?:pc)?\s*-?\s*(\d{1,3})$/i);return m?pcId(+m[1]):pcClean(s)};
+const pcIssues=()=>pcs().flatMap(p=>(p.issues||[]).filter(i=>!i.del).map(i=>({...i,pc:p.id}))).sort((a,b)=>(b.d+(b.t||'')).localeCompare(a.d+(a.t||'')));
+const pcText=p=>[p.id,p.user,p.room,p.note,...(p.items||[]).flatMap(it=>[it.t,it.model,it.sn])].join(' ').toLowerCase();
+const pcPeople=()=>`<datalist id="pcpl">${[...new Set([...(S.persons||[]).map(x=>x.name),...pcs().map(p=>p.user)].filter(Boolean))].sort().map(n=>`<option value="${esc(n)}">`).join('')}</datalist>`;
+const pcRooms=()=>`<datalist id="pcrl">${[...new Set(pcs().map(p=>p.room).filter(Boolean))].sort().map(n=>`<option value="${esc(n)}">`).join('')}</datalist>`;
+const pst=(n,t,c)=>`<div class="card stat"><b style="color:${c||'inherit'}">${n}</b><span>${t}</span></div>`;
+let pcF='all',pcQ='',isF='open',pcEd=null;
+
+function pc(){const P=pcs();
+ if(!P.length)return`<h2>Kompyuterlar</h2><div class="card pcempty"><i class="pi">${pSvg('pc')}</i><h3>Hali kompyuter qo‘shilmagan</h3><p class="mut">Xodimlar kompyuterlarini qo‘shing — har biriga sistema bloki, monitor, klaviatura, sichqoncha va boshqa qurilmalar yoziladi. Biror qurilma buzilsa, muammoni shu yerda qayd etasiz.</p><button class="btn" onclick="pcAdd()">+ Kompyuter qo‘shish</button></div>`;
+ const bad=P.filter(pcBad).length,O=P.reduce((n,p)=>n+pcOpen(p).length,0),ql=pcQ.toLowerCase();
+ const L=P.filter(p=>(pcF==='all'||(pcF==='bad')===pcBad(p))&&(!ql||pcText(p).includes(ql)));
+ const chips=[['all','Hammasi'],['bad','Muammoli'],['ok','Soz']].map(([k,t])=>`<button class="chip ${pcF===k?'on':''}" onclick="pcF='${k}';render()">${t}</button>`).join('');
+ return`<h2>Kompyuterlar — ${P.length} ta <button class="btn ghost sm keep" onclick="pcAdd()">+ Kompyuter qo‘shish</button> <button class="btn ghost sm keep" onclick="pcIssue()">+ Muammo</button> <button class="btn ghost sm keep" onclick="pcPdf()"><i class="ic ic-pdf"></i> PDF</button> <button class="btn ghost sm keep" onclick="pcCsv()">Excel</button></h2>
+ <div class="grid g4">${pst(P.length,'Jami kompyuter')}${pst(P.length-bad,'Soz ishlayapti','var(--ok)')}${pst(bad,'Muammoli','var(--er)')}${pst(O,'Ochiq muammolar','var(--wa)')}</div>
+ <div class="row" style="margin-top:14px"><input id="pcq" style="flex:1;min-width:220px" placeholder="Qidirish: PC 05, xodim, xona, model, S/N…" value="${esc(pcQ)}">${chips}</div>
+ <div class="pcg">${L.map(pcTile).join('')||'<p class="mut">Topilmadi</p>'}</div>`}
+function pcTile(p){const o=pcOpen(p).length;
+ return`<button class="lp pct ${pcBad(p)?'bad':''}" onclick="pcInfo('${jq(p.id)}')"><b>${esc(p.id)}${o?`<em class="pcb">${o} muammo</em>`:''}</b><small>${esc(p.user||'Xodim biriktirilmagan')}</small><small>${esc(p.room||'')}</small><span class="pcd">${(p.items||[]).map(it=>`<i class="pi ${pStK(it.st)}" title="${esc(pLabel(it))}: ${esc(it.st||'Ishlaydi')}">${pSvg(it.t)}</i>`).join('')||'<small>Qurilmalar kiritilmagan</small>'}</span></button>`}
+function bindPc(){const i=document.getElementById('pcq');if(!i)return;i.oninput=()=>{pcQ=i.value;const p=i.selectionStart;render();const n=document.getElementById('pcq');n.focus();n.setSelectionRange(p,p)}}
+
+/* bir yoki bir nechta kompyuter qo'shish (standart qurilmalar to'plami bilan) */
+function pcAdd(){const nx=nextPC();
+ dlg(`<h2><i class="pi">${pSvg('pc')}</i> Kompyuter qo‘shish</h2>
+ <p class="mut" style="margin:0 0 6px">Bir yo‘la bir nechta kompyuter qo‘shish mumkin. Har biriga tanlangan qurilmalar yoziladi, model va S/N ni keyin alohida kiritasiz.</p>
+ <div class="row" style="margin:0"><div style="flex:2;min-width:120px"><label>Raqami</label><input id="pa0" value="${nx}" autocomplete="off" oninput="paPrev()"></div><div style="flex:1;min-width:90px"><label>Soni</label><input id="pa1" type="number" inputmode="numeric" min="1" max="100" value="1" oninput="paPrev()"></div></div>
+ <div id="pa2b"><label>Xodim (kimning kompyuteri)</label><input id="pa2" list="pcpl" autocomplete="off" placeholder="Masalan: Aliyev Vali">${pcPeople()}</div>
+ <label>Xona / bo‘lim <span class="mut">— ixtiyoriy</span></label><input id="pa3" list="pcrl" autocomplete="off" placeholder="Masalan: 2-qavat, buxgalteriya">${pcRooms()}
+ <label>Qurilmalar</label><div class="pqk" id="paa">${PT.filter(t=>t!=='Boshqa').map(t=>`<button type="button" class="chip ${PDEF.includes(t)?'on':''}" data-v="${t}" onclick="this.classList.toggle('on');paPrev()">${t}</button>`).join('')}</div>
+ <p class="auto" id="pap" style="margin-top:12px"></p>
+ <div class="acts"><button class="btn ghost" onclick="closeD()">Bekor</button><button class="btn" id="paok" onclick="pcAddSave()">Qo‘shish</button></div>`);paPrev()}
+function paParse(){const raw=pcClean(pa0.value),cnt=Math.floor(+pa1.value||0),m=raw.match(/^(?:pc)?\s*-?\s*(\d{1,3})$/i);
+ if(!raw)return{err:'Raqamini kiriting'};if(cnt<1||cnt>100)return{err:'Soni 1 dan 100 gacha bo‘lsin'};
+ let ids;if(m){const n=+m[1];if(n<1)return{err:'Raqam 1 dan katta bo‘lsin'};if(n+cnt-1>999)return{err:'Raqam 999 dan oshmasin'};ids=Array.from({length:cnt},(_,k)=>pcId(n+k))}
+ else{if(cnt>1)return{err:'Bir nechta qo‘shish uchun raqam PC 05 ko‘rinishida bo‘lsin'};ids=[raw]}
+ const busy=ids.filter(id=>pcFind(id));if(busy.length)return{err:busy.slice(0,4).join(', ')+(busy.length>4?'…':'')+' allaqachon bor. Bo‘sh raqam: '+nextPC()};return{ids}}
+function paPrev(){const p=document.getElementById('pap');if(!p)return;const r=paParse(),T=[...document.querySelectorAll('#paa .chip.on')].map(b=>b.dataset.v);
+ document.getElementById('pa2b').style.display=+pa1.value>1?'none':'';document.getElementById('paok').disabled=!!r.err;
+ p.innerHTML=r.err?`<span style="color:var(--er)">⚠ ${esc(r.err)}</span>`:'Qo‘shiladi: <b>'+(r.ids.length>1?r.ids[0]+' – '+r.ids[r.ids.length-1]+' ('+r.ids.length+' ta)':esc(r.ids[0]))+'</b> · '+(T.length?T.length+' ta qurilma bilan':'qurilmasiz')}
+function pcAddSave(){const r=paParse();if(r.err){toast('⚠ '+r.err);return}
+ const T=[...document.querySelectorAll('#paa .chip.on')].map(b=>b.dataset.v),user=r.ids.length===1?pa2.value.trim():'',room=pa3.value.trim(),now=Date.now();
+ r.ids.forEach(id=>pcs().push({id,user,room,note:'',added:today(),mt:now,items:T.map(t=>({i:pcUid(),t,model:'',sn:'',st:'Ishlaydi'})),issues:[]}));
+ S.pcs.sort((a,b)=>a.id.localeCompare(b.id,'en',{numeric:true}));save();
+ if(r.ids.length===1){pcEdit(r.ids[0]);toast('✔ '+r.ids[0]+' qo‘shildi — qurilmalar ma’lumotini kiriting')}else{closeD();render();toast('✔ '+r.ids.length+' ta kompyuter qo‘shildi')}}
+
+/* kompyuter kartasi: qurilmalar, ochiq va hal qilingan muammolar */
+function pcIsRow(p,i){const f=i.st==='fixed';
+ return`<div class="pcr"><i class="pi ${f?'ok':'er'}">${pSvg(i.ty||'Boshqa')}</i><div><b>${esc(i.text)}</b><small>${esc(i.item||'Umumiy')} · ${fd(i.d)} ${i.t||''}${i.by?' · '+esc(i.by):''}</small>${f?`<small>✔ ${fd(i.fd)} ${i.ft||''}${i.fix?' — '+esc(i.fix):''}${i.fby?' · '+esc(i.fby):''}</small>`:''}${(i.ph||[]).length?`<div class="phs sm">${i.ph.map(x=>`<img src="/api/photo/${x}" loading="lazy" alt="" onclick="phView('${x}')">`).join('')}</div>`:''}</div>${f?'<span class="tag t-ok">Hal qilindi</span>':`<button class="btn ok sm" onclick="pcFix('${jq(p.id)}','${i.k}')">Hal qilindi</button>`}</div>`}
+function pcInfo(id){const p=pcFind(id);if(!p)return;const O=pcOpen(p),F=(p.issues||[]).filter(i=>!i.del&&i.st==='fixed').slice(-5).reverse();
+ dlg(`<h2><i class="pi ${pcBad(p)?'er':'ok'}">${pSvg('pc')}</i> ${esc(p.id)}</h2>
+ <p class="mut" style="margin:-4px 0 4px">${[esc(p.user||'Xodim biriktirilmagan'),p.room&&esc(p.room)].filter(Boolean).join(' · ')}</p>
+ <label>Qurilmalar (${(p.items||[]).length})</label><div class="pcil">${(p.items||[]).map(it=>`<div class="pcr"><i class="pi ${pStK(it.st)}">${pSvg(it.t)}</i><div><b>${esc(it.t)}</b><small>${esc([it.model,it.sn&&'S/N '+it.sn].filter(Boolean).join(' · ')||'Model kiritilmagan')}</small></div>${it.st&&it.st!=='Ishlaydi'?pTag(it.st):''}<button class="btn ghost sm" onclick="pcIssue('${jq(p.id)}','${it.i}')">Muammo</button></div>`).join('')||'<div class="pcr"><div><small>Qurilmalar kiritilmagan — “Tahrirlash” orqali qo‘shing</small></div></div>'}</div>
+ ${O.length?`<label>Ochiq muammolar (${O.length})</label><div class="pcil">${O.map(i=>pcIsRow(p,i)).join('')}</div>`:''}
+ ${F.length?`<label>Oxirgi hal qilinganlar</label><div class="pcil">${F.map(i=>pcIsRow(p,i)).join('')}</div>`:''}
+ ${p.note?`<label>Izoh</label><p style="margin:0">${esc(p.note)}</p>`:''}
+ <div class="acts"><button class="btn ghost" style="margin-right:auto" onclick="pcEdit('${jq(p.id)}')">Tahrirlash</button><button class="btn ghost" onclick="closeD()">Yopish</button><button class="btn" onclick="pcIssue('${jq(p.id)}')">+ Muammo qo‘shish</button></div>`)}
+
+/* tahrirlash: raqami, xodim, xona va qurilmalar ro'yxati */
+function pcEdit(id){const p=pcFind(id);if(!p)return;pcEd={id:p.id,items:JSON.parse(JSON.stringify(p.items||[]))};
+ dlg(`<h2>${esc(p.id)} — tahrirlash</h2>
+ <div class="row" style="margin:0"><div style="flex:1;min-width:110px"><label>Raqami / nomi</label><input id="pe0" value="${esc(p.id)}" autocomplete="off"></div><div style="flex:2;min-width:170px"><label>Xodim</label><input id="pe1" list="pcpl" value="${esc(p.user||'')}" autocomplete="off" placeholder="Kimning kompyuteri">${pcPeople()}</div></div>
+ <label>Xona / bo‘lim</label><input id="pe2" list="pcrl" value="${esc(p.room||'')}" autocomplete="off" placeholder="Masalan: 2-qavat, buxgalteriya">${pcRooms()}
+ <label>Qurilmalar</label><div id="pei">${pcEdRows()}</div>
+ <div class="pcadd">${PT.map(t=>`<button type="button" class="chip" onclick="pcEdAdd('${t}')">+ ${t}</button>`).join('')}</div>
+ <label>Izoh</label><textarea id="pe3" rows="2">${esc(p.note||'')}</textarea>
+ <div class="acts"><button class="btn er" style="margin-right:auto" onclick="pcRemove('${jq(p.id)}')">O‘chirish</button><button class="btn ghost" onclick="closeD()">Bekor</button><button class="btn" onclick="pcSave()">Saqlash</button></div>`)}
+const pcEdRows=()=>pcEd.items.map(it=>`<div class="pce" data-i="${it.i}"><i class="pi ${pStK(it.st)}">${pSvg(it.t)}</i><select class="pe-t" aria-label="Qurilma turi" onchange="this.previousElementSibling.innerHTML=pSvg(this.value)">${PT.map(t=>`<option ${t===it.t?'selected':''}>${t}</option>`).join('')}</select><input class="pe-m" aria-label="Model" value="${esc(it.model||'')}" placeholder="Model / brend" autocomplete="off"><input class="pe-s" aria-label="Seriya raqami" value="${esc(it.sn||'')}" placeholder="S/N yoki inv. №" autocomplete="off"><select class="pe-st" aria-label="Holati" onchange="this.parentNode.querySelector('.pi').className='pi '+pStK(this.value)">${PST.map(s=>`<option ${s===(it.st||'Ishlaydi')?'selected':''}>${s}</option>`).join('')}</select><button type="button" class="pex" onclick="pcEdRm('${it.i}')" aria-label="Olib tashlash" title="Olib tashlash">×</button></div>`).join('')||'<p class="mut" style="margin:0">Qurilma yo‘q — pastdan qo‘shing</p>';
+function pcEdSync(){document.querySelectorAll('#pei .pce').forEach(r=>{const it=pcEd.items.find(x=>x.i===r.dataset.i);if(!it)return;it.t=r.querySelector('.pe-t').value;it.model=r.querySelector('.pe-m').value.trim();it.sn=r.querySelector('.pe-s').value.trim();it.st=r.querySelector('.pe-st').value})}
+function pcEdDraw(){document.getElementById('pei').innerHTML=pcEdRows();try{polish()}catch(e){}}
+function pcEdAdd(t){pcEdSync();const it={i:pcUid(),t,model:'',sn:'',st:'Ishlaydi'};pcEd.items.push(it);pcEdDraw();const r=document.querySelector(`#pei .pce[data-i="${it.i}"] .pe-m`);if(r)r.focus()}
+function pcEdRm(i){pcEdSync();pcEd.items=pcEd.items.filter(x=>x.i!==i);pcEdDraw()}
+function pcSave(){const p=pcFind(pcEd.id);if(!p){closeD();return}pcEdSync();const nid=pcNorm(pe0.value);
+ if(!nid){pe0.focus();toast('⚠ Raqamini kiriting');return}if(nid!==p.id&&pcFind(nid)){pe0.focus();toast('⚠ '+nid+' allaqachon bor');return}
+ const now=Date.now();if(nid!==p.id){S.pcDel=S.pcDel||{};S.pcDel[p.id]=now;p.id=nid;S.pcs.sort((a,b)=>a.id.localeCompare(b.id,'en',{numeric:true}))}
+ p.user=pe1.value.trim();p.room=pe2.value.trim();p.note=pe3.value.trim();p.items=pcEd.items;p.mt=now+1;save();closeD();render();toast('✔ '+p.id+' saqlandi')}
+async function pcRemove(id){const p=pcFind(id);if(!p)return;const n=(p.issues||[]).filter(i=>!i.del).length;
+ if(!await ask(id+' o‘chirilsinmi?',{sub:'Kompyuter, uning '+(p.items||[]).length+' ta qurilmasi'+(n?' va '+n+' ta muammo yozuvi':'')+' o‘chiriladi.',ok:'O‘chirish',danger:1}))return;
+ S.pcs=pcs().filter(x=>x.id!==id);S.pcDel=S.pcDel||{};S.pcDel[id]=Date.now();save();closeD();render();toast(id+' o‘chirildi')}
+
+/* muammo qo'shish va hal qilish */
+function pcIssue(id,ii){const P=pcs();if(!P.length){toast('Avval kompyuter qo‘shing');setTab('pc');return}delete phPend.pc;const p=pcFind(id)||P[0];
+ dlg(`<h2>Muammo qo‘shish</h2>
+ <label>Kompyuter</label><select id="pi0" onchange="piItems()">${P.map(x=>`<option value="${esc(x.id)}" ${x.id===p.id?'selected':''}>${esc(x.id)}${x.user?' — '+esc(x.user):''}</option>`).join('')}</select>
+ <label>Qaysi qurilmada?</label><select id="pi1" onchange="piQuick()"></select>
+ <label>Muammo tavsifi</label><textarea id="pi2" rows="3" placeholder="Masalan: monitor yonmayapti, sichqoncha g‘ildiragi ishlamayapti…"></textarea><div class="pqk" id="piq"></div>
+ <label>Qurilma holati</label><select id="pi3"><option>Nosoz</option><option>Ta’mirda</option><option value="">O‘zgartirmaslik</option></select>
+ <div class="acts"><button class="btn ghost" type="button" id="pcph" style="margin-right:auto" onclick="phPick('pc')"><i class="ic ic-photo"></i> Rasm</button><button class="btn ghost" onclick="closeD()">Bekor</button><button class="btn" onclick="pcIssueSave()">Saqlash</button></div>`);
+ piItems(ii);setTimeout(()=>{const e=document.getElementById('pi2');e&&!matchMedia('(pointer:coarse)').matches&&e.focus()},80)}
+function piItems(ii){const p=pcFind(pi0.value),s=document.getElementById('pi1');if(!p||!s)return;
+ s.innerHTML=(p.items||[]).map(it=>`<option value="${it.i}" ${it.i===ii?'selected':''}>${esc(pLabel(it))}${it.sn?' · S/N '+esc(it.sn):''}</option>`).join('')+'<option value="">Umumiy (dastur, internet va h.k.)</option>';piQuick()}
+function piQuick(){const p=pcFind(pi0.value),it=p&&(p.items||[]).find(x=>x.i===pi1.value),Q=(it&&PQK[it.t])||['Ishlamayapti','Ulanmayapti','Singan','Yo‘qolgan','Internet yo‘q'];
+ document.getElementById('pi3').disabled=!it;document.getElementById('piq').innerHTML=Q.map(q=>`<button type="button" class="chip" onclick="pi2.value=pi2.value.trim()?pi2.value.trim()+', '+this.textContent.toLowerCase():this.textContent;pi2.focus()">${q}</button>`).join('')}
+function pcIssueSave(){const p=pcFind(pi0.value),t=pi2.value.trim();if(!p)return;if(!t){pi2.focus();toast('⚠ Muammoni yozing');return}
+ const it=(p.items||[]).find(x=>x.i===pi1.value),ph=phTake('pc');
+ (p.issues=p.issues||[]).push({k:pcUid(),d:today(),t:nowT(),ii:it?it.i:'',ty:it?it.t:'',item:it?pLabel(it):'Umumiy',text:t,st:'open',by:who(),u:Date.now(),ph});
+ if(it&&pi3.value)it.st=pi3.value;p.mt=Date.now();save();closeD();render();toast('✔ '+p.id+': muammo yozildi')}
+async function pcFix(id,k){const p=pcFind(id),i=p&&(p.issues||[]).find(x=>x.k===k);if(!i)return;const wasOpen=document.getElementById('dlg').open;
+ const v=await ask('Muammo hal qilindimi?',{sub:(i.item||'Umumiy')+': '+i.text,input:'Nima qilindi? (ixtiyoriy)',ac:'sentences',ok:'Hal qilindi'});if(v===false)return;
+ i.st='fixed';i.fd=today();i.ft=nowT();i.fby=who();i.fix=v||'';i.u=Date.now();
+ const it=(p.items||[]).find(x=>x.i===i.ii);if(it&&!pcOpen(p).some(x=>x.ii===it.i))it.st='Ishlaydi';
+ p.mt=Date.now();save();render();if(wasOpen)pcInfo(id);toast('✔ Hal qilindi')}
+async function pcIsDel(id,k){const p=pcFind(id),i=p&&(p.issues||[]).find(x=>x.k===k);if(!i)return;
+ if(!await ask('Muammo yozuvi o‘chirilsinmi?',{sub:id+' · '+i.text,ok:'O‘chirish',danger:1}))return;
+ i.del=1;i.u=Date.now();const it=(p.items||[]).find(x=>x.i===i.ii);if(it&&i.st!=='fixed'&&!pcOpen(p).some(x=>x.ii===it.i))it.st='Ishlaydi';p.mt=Date.now();save();render()}
+
+/* barcha kompyuterlar bo'yicha muammolar jurnali */
+function pcis(){const A=pcIssues(),O=A.filter(i=>i.st!=='fixed'),mo=today().slice(0,7);
+ if(!pcs().length)return`<h2>Kompyuter muammolari</h2><div class="card pcempty"><i class="pi">${pSvg('Boshqa')}</i><h3>Avval kompyuterlarni qo‘shing</h3><p class="mut">Muammolar har bir kompyuter va uning qurilmasiga bog‘lab yoziladi.</p><button class="btn" onclick="setTab('pc')">Kompyuterlar bo‘limiga o‘tish</button></div>`;
+ const L=A.filter(i=>isF==='all'||(isF==='open')===(i.st!=='fixed')),cnt={};A.forEach(i=>{const k=i.ty||'Umumiy';cnt[k]=(cnt[k]||0)+1});const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+ const chips=[['open','Ochiq ('+O.length+')'],['fixed','Hal qilingan'],['all','Hammasi']].map(([k,t])=>`<button class="chip ${isF===k?'on':''}" onclick="isF='${k}';render()">${t}</button>`).join('');
+ const rows=L.map(i=>`<tr><td><b>${esc(i.pc)}</b></td><td>${esc(i.item||'Umumiy')}</td><td>${esc(i.text)}${(i.ph||[]).length?`<div class="phs sm">${i.ph.map(x=>`<img src="/api/photo/${x}" loading="lazy" alt="" onclick="phView('${x}')">`).join('')}</div>`:''}</td><td>${fd(i.d)} ${i.t||''}</td><td>${i.st==='fixed'?`<span class="tag t-ok">${fd(i.fd)}</span>${i.fix?`<div class="sn">${esc(i.fix)}</div>`:''}`:'<span class="tag t-er">Ochiq</span>'}</td><td>${i.st==='fixed'?'':`<button class="btn ok sm" onclick="pcFix('${jq(i.pc)}','${i.k}')">Hal qilindi</button> `}<button class="btn ghost sm pcx" onclick="pcIsDel('${jq(i.pc)}','${i.k}')" aria-label="O‘chirish" title="O‘chirish">×</button></td></tr>`).join('');
+ return`<h2>Kompyuter muammolari <button class="btn sm keep" onclick="pcIssue()">+ Muammo qo‘shish</button> <button class="btn ghost sm keep" onclick="pcIsPdf()"><i class="ic ic-pdf"></i> PDF</button></h2>
+ <div class="grid g4">${pst(O.length,'Ochiq muammolar','var(--er)')}${pst(A.length-O.length,'Hal qilingan','var(--ok)')}${pst(A.filter(i=>i.d.startsWith(mo)).length,'Shu oy kiritilgan')}${pst(top?esc(top[0]):'—','Eng ko‘p muammo'+(top?' · '+top[1]+' marta':''))}</div>
+ <div class="row" style="margin-top:14px">${chips}</div>
+ <div class="card tw" style="padding:6px"><table><tr><th>Kompyuter</th><th>Qurilma</th><th>Muammo</th><th>Sana</th><th>Holati</th><th></th></tr>${rows||`<tr><td colspan="6" class="mut">${isF==='open'?'Ochiq muammo yo‘q — hammasi joyida ✔':'Yozuv yo‘q'}</td></tr>`}</table></div>`}
+function pcBadge(){const e=document.getElementById('pcn');if(!e)return;const n=pcIssues().filter(i=>i.st!=='fixed').length;e.hidden=!n;e.textContent=n}
+function pcAlert(){const O=pcIssues().filter(i=>i.st!=='fixed');if(!O.length)return'';const cut=s=>s.length>38?s.slice(0,36)+'…':s;
+ return`<div class="card alrt" style="margin-top:12px"><b>⚠ Kompyuter muammolari · ${O.length}</b><div class="chs">${O.slice(0,12).map(i=>`<button onclick="pcInfo('${jq(i.pc)}')"><b>${esc(i.pc)}</b> ${esc(cut((i.ty||'Umumiy')+': '+i.text))} <small>${i.d===today()?'bugun':fd(i.d)}</small></button>`).join('')}${O.length>12?`<button onclick="isF='open';setTab('pcis')">yana ${O.length-12} ta…</button>`:''}</div></div>`}
+function pcPdf(){const P=pcs();pdf('kompyuterlar.pdf','Kompyuterlar','Sana: '+fd(today())+'   Jami: '+P.length+' ta   Muammoli: '+P.filter(pcBad).length,['Kompyuter','Xodim','Xona','Qurilmalar','Ochiq muammolar'],
+ P.map(p=>[p.id,p.user||'-',p.room||'-',(p.items||[]).map(it=>pLabel(it)+(it.sn?' S/N '+it.sn:'')+(it.st&&it.st!=='Ishlaydi'?' ['+it.st+']':'')).join('; ')||'-',pcOpen(p).map(i=>(i.ty||'Umumiy')+': '+i.text).join('; ')||'-']),sg())}
+function pcCsv(){const R=[];pcs().forEach(p=>{const I=p.items&&p.items.length?p.items:[{}];I.forEach(it=>R.push([p.id,p.user||'',p.room||'',it.t||'',it.model||'',it.sn||'',it.t?it.st||'Ishlaydi':'',pcOpen(p).filter(i=>i.ii&&i.ii===it.i).map(i=>i.text).join('; ')]))});
+ dl('kompyuterlar.csv',[['Kompyuter','Xodim','Xona','Qurilma','Model','S/N','Holati','Ochiq muammo'],...R])}
+function pcIsPdf(){const L=pcIssues().filter(i=>isF==='all'||(isF==='open')===(i.st!=='fixed'));
+ pdf('kompyuter-muammolari.pdf','Kompyuter muammolari','Sana: '+fd(today())+'   Filtr: '+({open:'ochiq',fixed:'hal qilingan',all:'hammasi'})[isF]+'   Yozuvlar: '+L.length,['Sana','Kompyuter','Qurilma','Muammo','Holati','Hal qilindi','Kiritgan'],
+ L.map(i=>[fd(i.d)+' '+(i.t||''),i.pc,i.item||'Umumiy',i.text,i.st==='fixed'?'Hal qilindi':'Ochiq',i.st==='fixed'?fd(i.fd)+(i.fix?' - '+i.fix:''):'-',i.by||'']),sg())}
+
 let dlgT=0;
 function dlg(h){if(!canW){toast('Faqat ko‘rish rejimi');return}const d=document.getElementById('dlg');clearTimeout(dlgT);const was=d.open&&!d.classList.contains('out');d.classList.remove('out');d.innerHTML=h;if(!d.open)d.showModal();else if(!was){d.close();d.showModal()}try{polish()}catch(e){}}
 function closeD(){scanStop();const d=document.getElementById('dlg');if(!d.open)return;if(RM()){d.close();return}d.classList.add('out');clearTimeout(dlgT);dlgT=setTimeout(()=>{if(d.classList.contains('out')){d.classList.remove('out');d.close()}},230)}
-const IC={stat:'<path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/>',mas:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',home:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',list:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',room:'<path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',common:'<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/>',staff:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',ust:'<path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M17 11l2 2 4-4"/>',qr:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>',hist:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',day:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',repair:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',rep:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/>',lib:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',set:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>'};
+const IC={pc:'<rect x="2" y="4" width="13" height="10" rx="1.6"/><path d="M5.5 18h6M8.5 14v4"/><rect x="17.5" y="4" width="4.5" height="16" rx="1.2"/><path d="M19.75 8h.01"/>',pcis:'<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',stat:'<path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/>',mas:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',home:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',list:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',room:'<path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',common:'<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/>',staff:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',ust:'<path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M17 11l2 2 4-4"/>',qr:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>',hist:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',day:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',repair:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',rep:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/>',lib:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',set:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>'};
 (function(){/* iPhone Safari: sarlavha ichidagi position:fixed menyu kesilib, ko'rinmay qolardi — telefonda menyu <body> ga ko'chiriladi */const mq=matchMedia('(max-width:880px)'),nv=document.getElementById('nav'),hd=nv.parentElement,nx=nv.nextSibling;const fit=()=>{if(mq.matches){if(nv.parentElement!==document.body)document.body.appendChild(nv)}else if(nv.parentElement!==hd){hd.insertBefore(nv,nx);menuT(false)}};fit();if(mq.addEventListener)mq.addEventListener('change',fit);else mq.addListener(fit)})();
 document.querySelectorAll('#nav button[data-t]').forEach(b=>b.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24">'+(IC[b.dataset.t]||'')+'</svg>'));document.querySelectorAll('#bb svg[data-i]').forEach(v=>v.innerHTML=IC[v.dataset.i]||'');applyTheme();
 load();migResp();fixLaptops();loadLib();render();tick();setInterval(tick,1000);boot();document.getElementById('dlg').addEventListener('close',scanStop);window.addEventListener('hashchange',()=>{if(!document.body.classList.contains('lock'))hashGo()});

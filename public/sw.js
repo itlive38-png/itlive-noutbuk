@@ -1,8 +1,8 @@
-// build:2026122301
+// build:2026122401
 // Render bepul tarifida server uxlaydi: uyg'onish paytida Render 502/503 qaytarishi mumkin.
 // Shuning uchun: xato javoblar keshga yozilmaydi va foydalanuvchiga ko'rsatilmaydi — o'rniga keshdagi ilova ochiladi,
 // ilovaning o'zi esa "Server uyg'onmoqda…" ekranini ko'rsatib, server tayyor bo'lguncha qayta urinadi.
-const V='itlive-v37',SHELL=['/','/index.html','/manifest.webmanifest','/icon-192.png?v=4'];
+const V='itlive-v38',SHELL=['/','/index.html','/manifest.webmanifest','/icon-192.png?v=4'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 const good=n=>n&&n.ok&&n.type!=='opaqueredirect';
